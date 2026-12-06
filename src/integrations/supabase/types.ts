@@ -26,6 +26,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -61,6 +62,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -121,6 +124,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -146,19 +150,20 @@ export type Database = {
           featured_product_name: string
           id: string
           image_url: string | null
-          ingredients: Json
-          instructions: Json
+          ingredients: NonNullable<Json>
+          instructions: NonNullable<Json>
           is_approved: boolean
           is_featured: boolean
           occasion: string
           prep_time: string
-          product_handles: Json
+          product_handles: NonNullable<Json>
           servings: number
           slug: string
           tagline: string | null
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -167,13 +172,13 @@ export type Database = {
           featured_product_name: string
           id?: string
           image_url?: string | null
-          ingredients?: Json
-          instructions?: Json
+          ingredients?: NonNullable<Json>
+          instructions?: NonNullable<Json>
           is_approved?: boolean
           is_featured?: boolean
           occasion: string
           prep_time?: string
-          product_handles?: Json
+          product_handles?: NonNullable<Json>
           servings?: number
           slug: string
           tagline?: string | null
@@ -188,13 +193,13 @@ export type Database = {
           featured_product_name?: string
           id?: string
           image_url?: string | null
-          ingredients?: Json
-          instructions?: Json
+          ingredients?: NonNullable<Json>
+          instructions?: NonNullable<Json>
           is_approved?: boolean
           is_featured?: boolean
           occasion?: string
           prep_time?: string
-          product_handles?: Json
+          product_handles?: NonNullable<Json>
           servings?: number
           slug?: string
           tagline?: string | null
@@ -223,6 +228,7 @@ export type Database = {
           status: string
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -268,19 +274,20 @@ export type Database = {
           fetched_at: string
           maps_uri: string | null
           slug: string
-          weekday_text: Json
+          weekday_text: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           fetched_at?: string
           maps_uri?: string | null
           slug: string
-          weekday_text?: Json
+          weekday_text?: NonNullable<Json>
         }
         Update: {
           fetched_at?: string
           maps_uri?: string | null
           slug?: string
-          weekday_text?: Json
+          weekday_text?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -293,6 +300,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -326,6 +334,7 @@ export type Database = {
           tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           celebration_date?: string | null
@@ -365,6 +374,7 @@ export type Database = {
           is_approved: boolean
           text: string
         }
+        ComputedFields: never
         Insert: {
           author_location?: string | null
           author_name: string
@@ -391,6 +401,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -414,6 +425,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -446,6 +458,7 @@ export type Database = {
           updated_at: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           additional_notes?: string | null
           business_type: string
@@ -497,6 +510,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           application_id?: string | null
           business_type: string
@@ -545,6 +559,7 @@ export type Database = {
           variant_id: string | null
           wholesale_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -579,6 +594,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           business_type?: string | null
           company_name?: string | null
@@ -609,7 +625,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -630,7 +649,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_wholesale_customer: { Args: never; Returns: boolean }
+      is_wholesale_customer: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       move_to_dlq: {
         Args: {
           dlq_name: string
