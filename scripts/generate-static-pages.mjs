@@ -7,7 +7,7 @@
  * Dynamically fetches all products from Shopify and blog posts from
  * Supabase so every page gets proper SEO tags AND visible content.
  *
- * Last content sync: 2026-10-14 (San Diego NA drinks buying guide + Halloween posts; Lab removed).
+ * Last content sync: 2026-12-06 (AI visibility: full blog text, full location pages + FAQ, Store schema, real phone).
  *
  * The pre-rendered content inside <div id="root"> is replaced by React
  * when the JavaScript bundle loads, providing full interactivity.
@@ -20,11 +20,34 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, readdirSync
 import { join } from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
+import { build as esbuild } from "esbuild";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const DIST = join(process.cwd(), "dist");
 const SITE_NAME = "Monday Morning Bottle Shop";
 const SITE_URL = "https://mondaymorning-af.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-monday-morning.png`;
+
+// ── Location data ───────────────────────────────────────────────────
+// The /locations/:slug pages read src/data/locations.ts. Bundle it with esbuild at
+// build time so the static HTML uses the exact same text, hours, and FAQ visitors see.
+let LOC = null; // { OWNED_LOCATIONS, locationSchema, locationFaqs, locationFaqSchema }
+async function loadLocationModule() {
+  const out = await esbuild({
+    entryPoints: [join(process.cwd(), "src/data/locations.ts")],
+    bundle: true,
+    write: false,
+    format: "esm",
+    platform: "node",
+    alias: { "@": join(process.cwd(), "src") },
+    logLevel: "silent",
+  });
+  const code = out.outputFiles[0].text;
+  return import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
+}
 
 // ── Asset Resolver ──────────────────────────────────────────────────
 // Vite hashes filenames during build (e.g., friends-drinking.jpg → friends-drinking-Cg7gA0oM.jpg).
@@ -227,12 +250,14 @@ const websiteSchema = {
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "LiquorStore",
+  // Store, not LiquorStore: Monday Morning sells only non-alcoholic drinks.
+  "@type": "Store",
   name: SITE_NAME,
   description:
-    "San Diego's premier non-alcoholic bottle shop with 500+ flavors. Try before you buy at our Pacific Beach and Ocean Beach locations.",
+    "San Diego's dedicated non-alcoholic bottle shop with 500+ NA beers, wines, spirits, and functional drinks. Try before you buy at our Pacific Beach and Ocean Beach shops.",
+  keywords: "non-alcoholic bottle shop, NA beer, NA wine, NA spirits, alcohol-free drinks, San Diego",
   url: SITE_URL,
-  telephone: "+1-619-555-0101",
+  telephone: "+1-858-412-3253",
   priceRange: "$$",
   image: DEFAULT_OG_IMAGE,
   address: [
@@ -253,20 +278,8 @@ const localBusinessSchema = {
       addressCountry: "US",
     },
   ],
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "11:00",
-      closes: "20:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Sunday",
-      opens: "11:00",
-      closes: "18:00",
-    },
-  ],
+  // Hours intentionally omitted: the two shops keep different hours, so they live on
+  // each /locations/:slug page (one Store entity per shop).
 };
 
 function collectionPageSchema(name, description, slug) {
@@ -689,8 +702,8 @@ function generateServicesBody() {
     <section>
       <h2>Contact Us</h2>
       <p>Ready to elevate your beverage program? Contact Monday Morning for wholesale pricing and partnership opportunities.</p>
-      <p>Email: hello@mondaymorning-af.com</p>
-      <p>Phone: (619) 555-0101</p>
+      <p>Email: sales@mondaymorning-af.com</p>
+      <p>Phone: (858) 412-3253</p>
       <p>Address: 1854 Garnet Ave, San Diego, CA 92109</p>
     </section>
   </main>
@@ -1282,6 +1295,47 @@ function generateProductBody(product) {
   ${generateFooterHTML()}`;
 }
 
+// Render a post's markdown exactly the way BlogPost.tsx does (react-markdown + GFM),
+// so crawlers that don't run JavaScript read the full article, not a teaser.
+function renderMarkdown(md) {
+  try {
+    return renderToStaticMarkup(createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, md));
+  } catch (e) {
+    console.warn("   ⚠️  markdown render failed, falling back to plain text:", e.message);
+    return `<p>${escapeHTML(md)}</p>`;
+  }
+}
+
+function generateLocationDetailBody(loc) {
+  const list = (items) => `<ul>${items.map((i) => `<li>${escapeHTML(i)}</li>`).join("")}</ul>`;
+  const faqs = LOC.locationFaqs(loc);
+  return `<header>${generateNavHTML()}</header>
+  <main>
+    <article>
+      <h1>${escapeHTML(loc.name)}</h1>
+      <p>${escapeHTML(loc.tagline)}</p>
+      ${loc.temporarilyClosed && loc.closureNotice ? `<p><strong>${escapeHTML(loc.closureNotice)}</strong></p>` : ""}
+      ${loc.intro.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+      ${loc.spotlight ? `<section><h2>${escapeHTML(loc.spotlight.title)}</h2><p>${escapeHTML(loc.spotlight.body)}</p><a href="${escapeHTML(loc.spotlight.href)}">${escapeHTML(loc.spotlight.linkLabel)}</a></section>` : ""}
+      <section><h2>What you'll find</h2>${list(loc.highlights)}</section>
+      <section><h2>The spot</h2>${list(loc.amenities)}</section>
+      <section>
+        <h2>Visit us</h2>
+        <address>${escapeHTML(loc.streetAddress)}, ${escapeHTML(loc.locality)}, ${escapeHTML(loc.region)} ${escapeHTML(loc.postalCode)}</address>
+        ${loc.hours ? list(loc.hours.map((h) => `${h.days}: ${h.time}`)) : ""}
+        ${loc.hoursNote ? `<p>${escapeHTML(loc.hoursNote)}</p>` : ""}
+        <p>Phone: <a href="tel:${escapeHTML(loc.phone)}">${escapeHTML(loc.phone)}</a></p>
+        <a href="${escapeHTML(loc.mapUrl)}">Get directions</a>
+      </section>
+      <section>
+        <h2>Good to know</h2>
+        ${faqs.map((f) => `<h3>${escapeHTML(f.q)}</h3><p>${escapeHTML(f.a)}</p>`).join("")}
+      </section>
+    </article>
+  </main>
+  ${generateFooterHTML()}`;
+}
+
 function generateBlogPostBody(post) {
   const excerpt = post.excerpt ? escapeHTML(truncate(post.excerpt, 300)) : "";
   return `<header>${generateNavHTML()}</header>
@@ -1293,8 +1347,7 @@ function generateBlogPostBody(post) {
       <h1>${escapeHTML(post.title)}</h1>
       ${post.featured_image ? `<img src="${escapeHTML(post.featured_image)}" alt="${escapeHTML(post.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />` : ""}
       ${post.published_at ? `<time datetime="${post.published_at}">Published: ${new Date(post.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>` : ""}
-      ${excerpt ? `<p>${excerpt}</p>` : ""}
-      <p>Read the full article on the Monday Morning blog. Stories and insights from the alcohol-free lifestyle movement.</p>
+      ${post.content ? renderMarkdown(post.content) : excerpt ? `<p>${excerpt}</p>` : ""}
     </article>
     <section>
       <h2>More from the Monday Morning Blog</h2>
@@ -1337,6 +1390,11 @@ function getBodyContent(route, allProducts, allBlogPosts) {
   if (path === "/alcohol-free-lifestyle-benefits") return generateAlcoholFreeLifestyleBody();
 
   if (path.startsWith("/collections/")) return generateCollectionBody(route);
+
+  if (path.startsWith("/locations/") && LOC) {
+    const loc = LOC.OWNED_LOCATIONS.find((l) => `/locations/${l.slug}` === path);
+    if (loc) return generateLocationDetailBody(loc);
+  }
 
   if (path.startsWith("/product/")) {
     const handle = path.replace("/product/", "");
@@ -2122,6 +2180,12 @@ async function main() {
   if (!existsSync(templatePath)) {
     console.error("❌ dist/index.html not found. Run `vite build` first.");
     process.exit(1);
+  }
+
+  LOC = await loadLocationModule();
+  for (const route of staticRoutes) {
+    const loc = LOC.OWNED_LOCATIONS.find((l) => `/locations/${l.slug}` === route.path);
+    if (loc) route.schema = [LOC.locationSchema(loc), LOC.locationFaqSchema(loc)];
   }
 
   console.log("\n🔍 Fetching dynamic content for SEO pages...\n");

@@ -197,6 +197,47 @@ export function compactHours(weekdayText: string[]): CompactHours[] {
   });
 }
 
+// Plain-language Q&A built only from this location's own data, so it stays true when
+// hours or details change. Shown on the location page AND baked into the static HTML
+// (scripts/generate-static-pages.mjs) so AI and search crawlers read the same answers.
+export function locationFaqs(loc: OwnedLocation): { q: string; a: string }[] {
+  const place = `Monday Morning ${loc.name}`;
+  const address = `${loc.streetAddress}, ${loc.locality}, ${loc.region} ${loc.postalCode}`;
+  const faqs: { q: string; a: string }[] = [
+    { q: `Where is ${place}?`, a: `${address}. Call us at ${loc.phone}.` },
+  ];
+  if (loc.temporarilyClosed) {
+    faqs.push({ q: `Is ${place} open?`, a: loc.closureNotice || "It is temporarily closed." });
+  } else if (loc.hours) {
+    faqs.push({
+      q: `What are the hours at ${place}?`,
+      a: `${loc.hours.map((h) => `${h.days}: ${h.time}`).join(". ")}. Holiday hours can differ.`,
+    });
+  }
+  faqs.push({
+    q: `Is everything at ${place} non-alcoholic?`,
+    a: "Yes. Monday Morning is a dedicated non-alcoholic bottle shop. Everything we sell is non-alcoholic: NA beer, wine, spirits, and functional drinks.",
+  });
+  if (loc.highlights.some((h) => /tasting bar/i.test(h))) {
+    faqs.push({ q: `Can I taste before I buy at ${place}?`, a: "Yes. There is a tasting bar, so you can sample before you buy." });
+  }
+  const parking = loc.amenities.find((a) => /parking/i.test(a));
+  if (parking) faqs.push({ q: `Is there parking at ${place}?`, a: `Yes: ${parking.charAt(0).toLowerCase()}${parking.slice(1)}.` });
+  return faqs;
+}
+
+export function locationFaqSchema(loc: OwnedLocation) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: locationFaqs(loc).map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
 export function locationSchema(loc: OwnedLocation) {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",

@@ -9,7 +9,7 @@ import ProductCard from "@/components/home/ProductCard";
 import { useLocationProducts, shopifyToLocalProduct } from "@/hooks/useShopifyProducts";
 import { useLocationHours } from "@/hooks/useLocationHours";
 import { SITE_NAME, SITE_URL, getCanonicalUrl } from "@/lib/seo";
-import { getLocation, locationSchema, OWNED_LOCATIONS } from "@/data/locations";
+import { getLocation, locationSchema, locationFaqs, locationFaqSchema, OWNED_LOCATIONS } from "@/data/locations";
 
 // Live "shop what's in stock at this store" grid. Reads per-location Shopify
 // inventory via the location-products edge function. Self-hides on error or
@@ -110,6 +110,7 @@ const LocationDetail = () => {
         <meta name="twitter:description" content={loc.metaDescription} />
         <meta name="twitter:image" content={ogImage} />
         <script type="application/ld+json">{JSON.stringify(locationSchema(loc))}</script>
+        <script type="application/ld+json">{JSON.stringify(locationFaqSchema(loc))}</script>
       </Helmet>
 
       <Header />
@@ -293,6 +294,24 @@ const LocationDetail = () => {
                   )}
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Quick answers (same Q&A is baked into the static HTML for crawlers) */}
+        <section className="py-12 lg:py-16 bg-cream">
+          <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
+            <h2 className="font-serif text-2xl lg:text-3xl text-forest mb-6">Good to know</h2>
+            <div className="divide-y divide-forest/15 border-y border-forest/15">
+              {locationFaqs(loc).map((f) => (
+                <details key={f.q} className="group py-4">
+                  <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-sans text-base font-semibold text-forest">
+                    {f.q}
+                    <span className="text-forest/50 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <p className="mt-2 font-sans text-sm text-forest/80 leading-relaxed">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
