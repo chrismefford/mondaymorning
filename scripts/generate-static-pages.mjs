@@ -20,11 +20,6 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, cpSync, readdirSync
 import { join } from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
-import { build as esbuild } from "esbuild";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 
 const DIST = join(process.cwd(), "dist");
 const SITE_NAME = "Monday Morning Bottle Shop";
@@ -35,18 +30,46 @@ const DEFAULT_OG_IMAGE = `${SITE_URL}/og-monday-morning.png`;
 // The /locations/:slug pages read src/data/locations.ts. Bundle it with esbuild at
 // build time so the static HTML uses the exact same text, hours, and FAQ visitors see.
 let LOC = null; // { OWNED_LOCATIONS, locationSchema, locationFaqs, locationFaqSchema }
+// Loaded through Vite's own module loader (vite is a direct devDependency, unlike
+// esbuild which only arrives transitively and may not be resolvable on the publish
+// server). Any failure returns null so the build falls back instead of crashing.
 async function loadLocationModule() {
-  const out = await esbuild({
-    entryPoints: [join(process.cwd(), "src/data/locations.ts")],
-    bundle: true,
-    write: false,
-    format: "esm",
-    platform: "node",
-    alias: { "@": join(process.cwd(), "src") },
-    logLevel: "silent",
-  });
-  const code = out.outputFiles[0].text;
-  return import(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`);
+  try {
+    const { createServer } = await import("vite");
+    const server = await createServer({
+      configFile: false,
+      logLevel: "silent",
+      appType: "custom",
+      server: { middlewareMode: true, hmr: false },
+      optimizeDeps: { noDiscovery: true, include: [] },
+      resolve: { alias: { "@": join(process.cwd(), "src") } },
+    });
+    try {
+      return await server.ssrLoadModule("/src/data/locations.ts");
+    } finally {
+      await server.close();
+    }
+  } catch (e) {
+    console.warn("   ⚠️  Could not load src/data/locations.ts; location pages use basic content:", e.message);
+    return null;
+  }
+}
+
+// Markdown renderer for full blog text, loaded lazily so a missing module can't crash the build.
+let MD = null; // { createElement, renderToStaticMarkup, ReactMarkdown, remarkGfm }
+async function loadMarkdown() {
+  try {
+    const [{ createElement }, { renderToStaticMarkup }, md, gfm] = await Promise.all([
+      import("react"),
+      import("react-dom/server"),
+      import("react-markdown"),
+      import("remark-gfm"),
+    ]);
+    return { createElement, renderToStaticMarkup, ReactMarkdown: md.default, remarkGfm: gfm.default };
+  } catch (e) {
+    console.warn("   ⚠️  Markdown renderer unavailable; blog pages use excerpts:", e.message);
+    return null;
+  }
 }
 
 // ── Asset Resolver ──────────────────────────────────────────────────
@@ -1298,8 +1321,9 @@ function generateProductBody(product) {
 // Render a post's markdown exactly the way BlogPost.tsx does (react-markdown + GFM),
 // so crawlers that don't run JavaScript read the full article, not a teaser.
 function renderMarkdown(md) {
+  if (!MD) return `<p>${escapeHTML(md)}</p>`;
   try {
-    return renderToStaticMarkup(createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, md));
+    return MD.renderToStaticMarkup(MD.createElement(MD.ReactMarkdown, { remarkPlugins: [MD.remarkGfm] }, md));
   } catch (e) {
     console.warn("   ⚠️  markdown render failed, falling back to plain text:", e.message);
     return `<p>${escapeHTML(md)}</p>`;
@@ -1347,7 +1371,7 @@ function generateBlogPostBody(post) {
       <h1>${escapeHTML(post.title)}</h1>
       ${post.featured_image ? `<img src="${escapeHTML(post.featured_image)}" alt="${escapeHTML(post.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />` : ""}
       ${post.published_at ? `<time datetime="${post.published_at}">Published: ${new Date(post.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>` : ""}
-      ${post.content ? renderMarkdown(post.content) : excerpt ? `<p>${excerpt}</p>` : ""}
+      ${post.content && MD ? renderMarkdown(post.content) : excerpt ? `<p>${excerpt}</p>` : ""}
     </article>
     <section>
       <h2>More from the Monday Morning Blog</h2>
@@ -2182,8 +2206,8 @@ async function main() {
     process.exit(1);
   }
 
-  LOC = await loadLocationModule();
-  for (const route of staticRoutes) {
+  [LOC, MD] = await Promise.all([loadLocationModule(), loadMarkdown()]);
+  for (const route of LOC ? staticRoutes : []) {
     const loc = LOC.OWNED_LOCATIONS.find((l) => `/locations/${l.slug}` === route.path);
     if (loc) route.schema = [LOC.locationSchema(loc), LOC.locationFaqSchema(loc)];
   }
