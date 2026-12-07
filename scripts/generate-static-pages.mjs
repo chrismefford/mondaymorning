@@ -1448,8 +1448,9 @@ function getBodyContent(route, allProducts, allBlogPosts) {
 const staticRoutes = [
   {
     path: "/",
-    title: "Monday Morning | America's #1 NA Bottle Shop & Tasting Room",
-    description: "San Diego's premier non-alcoholic bottle shop with 500+ flavors. Shop NA beer, wine, spirits & mocktails. Try before you buy at our Pacific Beach & Ocean Beach locations.",
+    // Must match src/pages/Index.tsx (what the rendered page shows).
+    title: "Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits | Monday Morning",
+    description: "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Fast local delivery in San Diego, taste before you buy at our PB and OB tasting rooms.",
     schema: [organizationSchema, websiteSchema, localBusinessSchema],
   },
   {
@@ -2091,34 +2092,42 @@ function generateHTML(route, templateHTML, allProducts, allBlogPosts) {
   // render). Omit them on the root shell only; keep them on the dedicated
   // per-route static pages.
   const isRootShell = route.path === "/";
-  const canonicalTag = isRootShell ? "" : `<link rel="canonical" href="${canonicalUrl}" />`;
-  const ogUrlTag = isRootShell ? "" : `<meta property="og:url" content="${canonicalUrl}" />`;
+  // Every head tag React Helmet also manages carries data-rh="true". Helmet
+  // treats data-rh tags as its own: on render it swaps them for the page's
+  // tags instead of adding a second copy. Without it, JS-rendering crawlers
+  // (Googlebot, Bingbot) saw two descriptions, two canonicals and duplicate
+  // JSON-LD (two FAQPage blocks) on every page. Non-JS crawlers still read
+  // these static tags as-is. Description capped at 155 to match SEO.tsx.
+  const RH = 'data-rh="true"';
+  const desc = escapeHTML(truncate(route.description, 155));
+  const canonicalTag = isRootShell ? "" : `<link rel="canonical" href="${canonicalUrl}" ${RH} />`;
+  const ogUrlTag = isRootShell ? "" : `<meta property="og:url" content="${canonicalUrl}" ${RH} />`;
 
   const metaTags = `
     <title>${escapeHTML(route.title)}</title>
-    <meta name="description" content="${escapeHTML(route.description)}" />
+    <meta name="description" content="${desc}" ${RH} />
     ${canonicalTag}
-    ${route.noIndex ? '<meta name="robots" content="noindex, nofollow" />' : ""}
+    ${route.noIndex ? `<meta name="robots" content="noindex, nofollow" ${RH} />` : ""}
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="website" ${RH} />
     ${ogUrlTag}
-    <meta property="og:title" content="${escapeHTML(route.title)}" />
-    <meta property="og:description" content="${escapeHTML(route.description)}" />
-    <meta property="og:image" content="${ogImage}" />
-    <meta property="og:site_name" content="${SITE_NAME}" />
-    <meta property="og:locale" content="en_US" />
-    
+    <meta property="og:title" content="${escapeHTML(route.title)}" ${RH} />
+    <meta property="og:description" content="${desc}" ${RH} />
+    <meta property="og:image" content="${ogImage}" ${RH} />
+    <meta property="og:site_name" content="${SITE_NAME}" ${RH} />
+    <meta property="og:locale" content="en_US" ${RH} />
+
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escapeHTML(route.title)}" />
-    <meta name="twitter:description" content="${escapeHTML(route.description)}" />
-    <meta name="twitter:image" content="${ogImage}" />`;
+    <meta name="twitter:card" content="summary_large_image" ${RH} />
+    <meta name="twitter:title" content="${escapeHTML(route.title)}" ${RH} />
+    <meta name="twitter:description" content="${desc}" ${RH} />
+    <meta name="twitter:image" content="${ogImage}" ${RH} />`;
 
   let jsonLd = "";
   if (route.schema && route.schema.length > 0) {
     for (const s of route.schema) {
-      jsonLd += `\n    <script type="application/ld+json">${JSON.stringify(s)}</script>`;
+      jsonLd += `\n    <script type="application/ld+json" ${RH}>${JSON.stringify(s)}</script>`;
     }
   }
 

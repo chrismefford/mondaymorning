@@ -19,7 +19,8 @@ import {
   SITE_URL, 
   DEFAULT_OG_IMAGE, 
   localBusinessSchema,
-  websiteSchema 
+  organizationSchema,
+  websiteSchema
 } from "@/lib/seo";
 
 const Index = () => {
@@ -56,7 +57,11 @@ const Index = () => {
         <meta name="author" content={SITE_NAME} />
         <meta name="robots" content="index, follow" />
         
-        {/* JSON-LD Structured Data */}
+        {/* JSON-LD Structured Data (Organization lives here so it survives
+            Helmet replacing the static prerendered schema on load) */}
+        <script type="application/ld+json">
+          {JSON.stringify({ "@context": "https://schema.org", ...organizationSchema })}
+        </script>
         <script type="application/ld+json">
           {JSON.stringify(websiteSchema)}
         </script>
