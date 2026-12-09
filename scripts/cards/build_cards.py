@@ -24,6 +24,8 @@ FOREST = (42, 84, 63); CREAM = (255, 246, 229)
 
 # One entry per person. `mobile` is the personal cell (omit -> Call/Text use the
 # shop line). `shop` is always the Google shop number.
+# When someone leaves: remove their entry and replace public/card/<slug>/ with
+# a redirect to the home page (old printed QR codes keep working, no name shown).
 CARDS = [
     {
         "slug": "zane", "name": "Zane Curtis", "title": "Founder & CEO",
@@ -33,11 +35,6 @@ CARDS = [
     {
         "slug": "matt", "name": "Matt Brown", "title": "Sales Manager",
         "email": "sales@mondaymorning-af.com", "mobile": None,
-        "shop": "+18584123253", "web": "mondaymorning-af.com",
-    },
-    {
-        "slug": "jonathan", "name": "Jonathan Wadley", "title": "Operations",
-        "email": "operations@mondaymorning-af.com", "mobile": None,
         "shop": "+18584123253", "web": "mondaymorning-af.com",
     },
 ]
