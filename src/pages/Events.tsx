@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import { TWELVE_DAYS, isTwelveDaysLive, siteToday } from "@/data/twelveDays";
 
 const EVENTS_API = "https://crm.mondaymorning.info/api/public/events";
 const EVENTS_ICS = "https://crm.mondaymorning.info/api/public/events.ics";
@@ -200,6 +201,25 @@ const Events = () => {
             </div>
           </div>
         </section>
+
+        {/* 12 Days of Sober (hides itself after Dec 27) */}
+        {isTwelveDaysLive(siteToday()) && (
+          <section className="container mx-auto px-4 lg:px-8 pb-10">
+            <a
+              href={TWELVE_DAYS.path}
+              className="group block rounded-2xl border border-gold/60 bg-teal-dark text-cream p-5 md:p-7 transition-shadow hover:shadow-lg"
+            >
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Dec 15 to 27 ✦ PB + OB</p>
+              <h2 className="mt-2 font-serif text-2xl md:text-4xl leading-tight">{TWELVE_DAYS.name}</h2>
+              <p className="mt-2 font-sans text-sm md:text-base text-cream/85 max-w-xl">
+                A new non-alcoholic deal, tasting or class every day for 12 days.
+              </p>
+              <span className="mt-4 inline-flex font-sans text-xs font-bold uppercase tracking-wider text-gold group-hover:underline underline-offset-4">
+                See all 12 days &rarr;
+              </span>
+            </a>
+          </section>
+        )}
 
         {/* Calendar */}
         <section className="container mx-auto px-4 lg:px-8 pb-16">

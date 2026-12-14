@@ -1,3 +1,4 @@
+import TwelveDaysPopup from "@/components/TwelveDaysPopup";
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -39,6 +40,7 @@ const Returns = lazy(() => import("./pages/Returns"));
 const CCPA = lazy(() => import("./pages/CCPA"));
 const Wholesale = lazy(() => import("./pages/Wholesale"));
 const Valentines = lazy(() => import("./pages/Valentines"));
+const TwelveDays = lazy(() => import("./pages/TwelveDays"));
 const NonAlcoholicDrinksSanDiego = lazy(() => import("./pages/NonAlcoholicDrinksSanDiego"));
 const NonAlcoholicBeerGuide = lazy(() => import("./pages/NonAlcoholicBeerGuide"));
 const BestNonAlcoholicDrinks = lazy(() => import("./pages/BestNonAlcoholicDrinks"));
@@ -89,6 +91,7 @@ const AppContent = () => {
     <>
       <ScrollToTop />
       <CartDrawer />
+      <TwelveDaysPopup />
       <Suspense fallback={null}>
         <NAExpertChat />
       </Suspense>
@@ -128,6 +131,7 @@ const AppContent = () => {
           <Route path="/wholesale-catalog" element={<Navigate to="/services" replace />} />
           <Route path="/valentines" element={<Valentines />} />
           <Route path="/thanksgiving" element={<Navigate to="/events" replace />} />
+          <Route path="/12-days" element={<TwelveDays />} />
           <Route path="/non-alcoholic-drinks-san-diego" element={<NonAlcoholicDrinksSanDiego />} />
           <Route path="/non-alcoholic-beer-guide" element={<NonAlcoholicBeerGuide />} />
           <Route path="/best-non-alcoholic-drinks" element={<BestNonAlcoholicDrinks />} />

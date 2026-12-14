@@ -33,6 +33,8 @@ let LOC = null; // { OWNED_LOCATIONS, locationSchema, locationFaqs, locationFaqS
 // Loaded through Vite's own module loader (vite is a direct devDependency, unlike
 // esbuild which only arrives transitively and may not be resolvable on the publish
 // server). Any failure returns null so the build falls back instead of crashing.
+let TD = null; // src/data/twelveDays.ts (12 Days of Sober)
+
 async function loadLocationModule() {
   try {
     const { createServer } = await import("vite");
@@ -45,6 +47,11 @@ async function loadLocationModule() {
       resolve: { alias: { "@": join(process.cwd(), "src") } },
     });
     try {
+      try {
+        TD = await server.ssrLoadModule("/src/data/twelveDays.ts");
+      } catch (e) {
+        console.warn("   ⚠️  Could not load src/data/twelveDays.ts; /12-days gets no static page:", e.message);
+      }
       return await server.ssrLoadModule("/src/data/locations.ts");
     } finally {
       await server.close();
@@ -733,6 +740,31 @@ function generateServicesBody() {
   ${generateFooterHTML()}`;
 }
 
+// Same days as the visible /12-days page (one source: src/data/twelveDays.ts).
+function generateTwelveDaysBody() {
+  const { TWELVE_DAYS, SOBER_DAYS, SHOP_INFO, shopsLabel } = TD;
+  const days = SOBER_DAYS.map((d) => `
+      <li>
+        <h3>Day ${d.n}, ${escapeHTML(d.label)}: ${escapeHTML(d.title)}</h3>
+        <p>${d.soon ? "Announced soon." : escapeHTML(d.detail)}</p>
+        ${d.note && !d.soon ? `<p>${escapeHTML(d.note)}</p>` : ""}
+        <p>Where: ${escapeHTML(shopsLabel(d.shops))}</p>
+      </li>`).join("");
+  const shops = ["pb", "ob"].map((s) => `
+      <li><a href="${SHOP_INFO[s].href}">Monday Morning ${SHOP_INFO[s].name}</a>, ${SHOP_INFO[s].street}, San Diego, CA ${SHOP_INFO[s].zip}</li>`).join("");
+  return `
+    <main>
+      <h1>${escapeHTML(TWELVE_DAYS.name)}</h1>
+      <p>A new non-alcoholic deal, tasting or class every day, ${escapeHTML(SOBER_DAYS[0].label)} through ${escapeHTML(SOBER_DAYS[SOBER_DAYS.length - 1].label)}, at Monday Morning in Pacific Beach and Ocean Beach, San Diego.</p>
+      <ol>${days}
+      </ol>
+      <h2>Where</h2>
+      <ul>${shops}
+      </ul>
+      <p>Deals are in store, one day only, while supplies last. Holiday hours can differ, so check the shop page before you head over.</p>
+    </main>`;
+}
+
 function generateValentinesBody() {
   return `<header>${generateNavHTML()}</header>
   <main>
@@ -1403,6 +1435,7 @@ function getBodyContent(route, allProducts, allBlogPosts) {
   if (path === "/blog") return generateBlogIndexBody(allBlogPosts);
   if (path === "/services") return generateServicesBody();
   if (path === "/valentines") return generateValentinesBody();
+  if (TD && path === TD.TWELVE_DAYS.path) return generateTwelveDaysBody();
   if (path === "/privacy") return generatePrivacyBody();
   if (path === "/terms") return generateTermsBody();
   if (path === "/shipping") return generateShippingBody();
@@ -2219,6 +2252,14 @@ async function main() {
   for (const route of LOC ? staticRoutes : []) {
     const loc = LOC.OWNED_LOCATIONS.find((l) => `/locations/${l.slug}` === route.path);
     if (loc) route.schema = [LOC.locationSchema(loc), LOC.locationFaqSchema(loc)];
+  }
+  if (TD) {
+    staticRoutes.push({
+      path: TD.TWELVE_DAYS.path,
+      title: `${TD.TWELVE_DAYS.title} | ${SITE_NAME}`,
+      description: TD.TWELVE_DAYS.description,
+      schema: TD.twelveDaysSchema(),
+    });
   }
 
   console.log("\n🔍 Fetching dynamic content for SEO pages...\n");
