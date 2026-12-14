@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import stampGold from "@/assets/stamp-gold.svg";
 const heroBeach = "/hero/beach.webp";
@@ -92,6 +92,15 @@ const Hero = () => {
                 Start Shopping
               </Button>
             </Link>
+            <a
+              href="https://youtu.be/kVIqnUY-SvY"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/80 hover:text-gold transition-colors"
+            >
+              <Play className="h-3 w-3 fill-current" />
+              As seen on <span className="text-gold">ABC 10News</span>
+            </a>
           </div>
         </div>
 
@@ -159,6 +168,15 @@ const Hero = () => {
               </Button>
             </Link>
           </div>
+          <a
+            href="https://youtu.be/kVIqnUY-SvY"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex w-fit items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-forest/70 hover:text-forest transition-colors animate-fade-up delay-400"
+          >
+            <Play className="h-3.5 w-3.5 fill-gold text-gold" />
+            As seen on <span className="text-gold">ABC 10News</span>
+          </a>
         </div>
 
         {/* Right side - Image with overlays */}
