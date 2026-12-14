@@ -15,6 +15,13 @@ interface PressItem {
 
 const tvFeatures: PressItem[] = [
   {
+    outlet: "ABC 10News",
+    title: "Inside San Diego's Growing Nonalcoholic Beverage Scene",
+    date: "Dec 14, 2026",
+    url: "https://youtu.be/kVIqnUY-SvY",
+    type: "tv",
+  },
+  {
     outlet: "KUSI News",
     title: "Monday Morning featured on KUSI's Good Business San Diego",
     date: "Aug 17, 2026",
@@ -218,7 +225,7 @@ const Press = () => {
     <div className="min-h-screen bg-cream brand-type">
       <SEO
         title="Press & Media"
-        description="Read what CBS 8, FOX 5, the San Diego Union-Tribune, Associated Press, and more are saying about Monday Morning Bottle Shop, San Diego's premier non-alcoholic beverage destination."
+        description="Read what ABC 10News, CBS 8, FOX 5, the San Diego Union-Tribune, Associated Press, and more are saying about Monday Morning Bottle Shop, San Diego's premier non-alcoholic beverage destination."
         path="/press"
         schema={schema}
       />
@@ -249,7 +256,7 @@ const Press = () => {
       <section className="bg-sand/60 py-6 border-y border-forest/10">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3">
-            {["Associated Press", "Inc.", "CBS 8", "FOX 5", "KUSI", "San Diego Union-Tribune", "SD Business Journal"].map((name) => (
+            {["Associated Press", "Inc.", "ABC 10News", "CBS 8", "FOX 5", "KUSI", "San Diego Union-Tribune", "SD Business Journal"].map((name) => (
               <span key={name} className="font-serif text-sm lg:text-base text-forest/50 italic whitespace-nowrap">
                 {name}
               </span>

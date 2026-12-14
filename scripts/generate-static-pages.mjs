@@ -1615,7 +1615,7 @@ const staticRoutes = [
   {
     path: "/press",
     title: "Press & Media | Monday Morning Bottle Shop",
-    description: "Media coverage of Monday Morning, San Diego's non-alcoholic bottle shop, featured by CBS 8, FOX 5, the San Diego Union-Tribune, Associated Press, Inc., and more.",
+    description: "Media coverage of Monday Morning, San Diego's non-alcoholic bottle shop, featured by ABC 10News, CBS 8, FOX 5, the San Diego Union-Tribune, Associated Press, Inc., and more.",
     schema: [organizationSchema],
   },
   {
