@@ -101,47 +101,58 @@ serve(async (req) => {
     }
 
     const now = Date.now();
-    const isStale = LOCATIONS.some((l) => {
-      const row = cached[l.slug];
+    const isStaleRow = (slug: string) => {
+      const row = cached[slug];
       return !row || now - new Date(row.fetched_at).getTime() > WEEK_MS;
-    });
+    };
 
     const out: Record<string, { weekdayText: string[]; mapsUri: string; fetchedAt: string }> = {};
     const fromCache = (slug: string) => {
       const row = cached[slug];
-      if (row) out[slug] = { weekdayText: row.weekday_text ?? [], mapsUri: row.maps_uri ?? "", fetchedAt: row.fetched_at };
+      if (row && (row.weekday_text ?? []).length) {
+        out[slug] = { weekdayText: row.weekday_text, mapsUri: row.maps_uri ?? "", fetchedAt: row.fetched_at };
+      }
     };
 
-    if (isStale && googleKey) {
-      const nowIso = new Date().toISOString();
-      for (const loc of LOCATIONS) {
-        try {
-          const hours = await fetchGoogleHours(loc, googleKey);
-          if (hours.weekdayText.length) {
-            out[loc.slug] = { ...hours, fetchedAt: nowIso };
-            try {
-              await supabase.from("location_hours").upsert({
-                slug: loc.slug,
-                weekday_text: hours.weekdayText,
-                maps_uri: hours.mapsUri,
-                fetched_at: nowIso,
-              });
-            } catch (e) {
-              console.error("location_hours upsert failed:", loc.slug, e);
-            }
-          } else {
-            fromCache(loc.slug);
-          }
-        } catch (e) {
-          console.error("Google hours fetch failed:", loc.slug, e);
-          fromCache(loc.slug);
-        }
+    // COST GUARD (2026-12-14): this function runs on every page view (the footer
+    // shows hours). Google is called ONLY for a location whose saved row is more
+    // than a week old, and every attempt is saved, success or not, so a failed
+    // or empty answer waits a week instead of re-calling Google on every visit.
+    // (Before this, one stuck location made every page view re-fetch them all:
+    // about $150 a day in Dec 2026.)
+    let refreshed = false;
+    for (const loc of LOCATIONS) {
+      if (!googleKey || !isStaleRow(loc.slug)) {
+        fromCache(loc.slug);
+        continue;
       }
-    } else {
-      for (const loc of LOCATIONS) fromCache(loc.slug);
+      refreshed = true;
+      const nowIso = new Date().toISOString();
+      const prev = cached[loc.slug];
+      let row = {
+        slug: loc.slug,
+        weekday_text: prev?.weekday_text ?? [],
+        maps_uri: prev?.maps_uri ?? null,
+        fetched_at: nowIso,
+      };
+      try {
+        const hours = await fetchGoogleHours(loc, googleKey);
+        if (hours.weekdayText.length) {
+          row = { ...row, weekday_text: hours.weekdayText, maps_uri: hours.mapsUri || row.maps_uri };
+        }
+      } catch (e) {
+        console.error("Google hours fetch failed (will retry in a week):", loc.slug, e);
+      }
+      try {
+        await supabase.from("location_hours").upsert(row);
+      } catch (e) {
+        console.error("location_hours upsert failed:", loc.slug, e);
+      }
+      cached[loc.slug] = row as any;
+      fromCache(loc.slug);
     }
 
-    return jsonResponse({ locations: out, refreshed: isStale && !!googleKey });
+    return jsonResponse({ locations: out, refreshed });
   } catch (e) {
     console.error("location-hours error:", e);
     // Soft-fail: the site falls back to its built-in hours.
