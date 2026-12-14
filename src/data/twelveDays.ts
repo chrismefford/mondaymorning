@@ -78,9 +78,9 @@ export const SOBER_DAYS: SoberDay[] = [
   },
   {
     n: 7, date: "2026-12-21", label: "Mon, Dec 21", shops: ["pb"],
-    title: "Beaglepuss 4-packs for $12",
-    detail: "Beaglepuss apple cider and stout, $12 a 4-pack. Pacific Beach is open this Monday.",
-    link: { href: "/collections/brand/Beaglepuss", text: "See Beaglepuss" },
+    title: "Any 4 Beaglepuss for $12",
+    detail: "Mix any 4 Beaglepuss Them Apples ciders and Dark Tohubohu for $12. Pacific Beach is open this Monday.",
+    link: { href: "/product/beaglepuss-dark-tohubohu", text: "See Dark Tohubohu" },
   },
   {
     n: 8, date: "2026-12-22", label: "Tue, Dec 22", shops: ["pb", "ob"],
@@ -90,7 +90,7 @@ export const SOBER_DAYS: SoberDay[] = [
   {
     n: 9, date: "2026-12-23", label: "Wed, Dec 23", shops: ["pb", "ob"],
     title: "Free Christmas pour",
-    detail: "With any purchase, get a free Christmas kava shot or a Force Majeure Een Vurig Winterbier.",
+    detail: "With any purchase, get a free Christmas kava shot or a Force Majeure Een Vurig Winterbier. One per order.",
   },
   {
     n: 10, date: "2026-12-24", label: "Thu, Dec 24", shops: ["pb", "ob"],
@@ -107,8 +107,8 @@ export const SOBER_DAYS: SoberDay[] = [
   {
     n: 12, date: "2026-12-27", label: "Sun, Dec 27", shops: ["pb", "ob"],
     title: "Sunday Funday: $1 football beers",
-    detail: "Game day pours: Best Day Brewing beers, $1 a beer.",
-    link: { href: "/collections/brand/Best-Day", text: "See Best Day" },
+    detail: "Game day pours: Best Day Galaxy Ripple, $1 a beer. Limit 2 per person.",
+    link: { href: "/product/best-day-galaxy-ripple", text: "See Galaxy Ripple" },
   },
 ];
 
