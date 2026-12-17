@@ -10,8 +10,8 @@ const NonAlcoholicBarHillcrest = () => (
     ogImage={`${SITE_URL}/og-non-alcoholic-bars-hillcrest.jpg`}
     eyebrow="Hillcrest Local"
     h1="Non-alcoholic bar Hillcrest: where to drink zero-proof on Park Blvd and beyond"
-    subhead="Hillcrest sits at the center of San Diego's non-alcoholic scene. Here is where to drink, where to shop, and how to plan an alcohol-free night out in the neighborhood."
-    tldr="Hillcrest is the natural home of dedicated non-alcoholic drinking in San Diego thanks to a tight Park Blvd corridor of inclusive bars, cafes, and shops. For a sit down alcohol-free bar in Hillcrest, Good News Bar on Park is the dedicated option. For the deepest selection in the city, Monday Morning Bottle Shop is a 10 minute drive west in Pacific Beach, with a tasting bar pouring 500+ NA beers, wines, spirits, and functional drinks. Most thoughtful Hillcrest restaurants now have a real NA cocktail menu, ask the bartender."
+    subhead="Hillcrest is one of San Diego's easiest neighborhoods for drinking zero-proof. Here is where to drink, where to shop, and how to plan an alcohol-free night out in the neighborhood."
+    tldr="Hillcrest is one of San Diego's best neighborhoods for an alcohol-free night out thanks to a tight Park Blvd corridor of inclusive bars, cafes, and shops. For the deepest selection in the city, Monday Morning Bottle Shop, San Diego's first dedicated non-alcoholic bottle shop, is a 10 minute drive west in Pacific Beach, with 500+ NA beers, wines, spirits, and functional drinks and a tasting bar. Bars, cafes, and markets around Hillcrest pour the NA brands we distribute, and most thoughtful Hillcrest restaurants now have a real NA cocktail menu, ask the bartender."
     heroImage={`${SITE_URL}/og-non-alcoholic-bars-hillcrest.jpg`}
     ctaPrimary={{ label: "Visit our Pacific Beach tasting room", href: "/locations" }}
     ctaSecondary={{ label: "See all SD non-alcoholic bars", href: "/best-non-alcoholic-bars-san-diego" }}
@@ -22,27 +22,27 @@ const NonAlcoholicBarHillcrest = () => (
     ]}
     sections={[
       {
-        heading: "Why Hillcrest leads San Diego for alcohol-free nights out",
+        heading: "Why Hillcrest works for alcohol-free nights out",
         body: (
           <>
             <p>
               Hillcrest has always been a neighborhood built around community, inclusivity, and walkability. Those three things turn out to be exactly what a strong non-alcoholic scene needs. People walk between bars, restaurants, and cafes on Park Blvd and University Ave instead of driving, which makes ordering a non-alcoholic drink the default for plenty of people rather than the exception.
             </p>
             <p>
-              The neighborhood also has a high concentration of sober-curious residents, a vibrant cafe culture, and a queer community that has long treated bars as community spaces first and drinking spaces second. That cultural posture is why Hillcrest got San Diego's first fully dedicated alcohol-free bar before most US neighborhoods of its size.
+              The neighborhood also has a high concentration of sober-curious residents, a vibrant cafe culture, and a queer community that has long treated bars as community spaces first and drinking spaces second. That cultural posture makes it one of the easiest places in San Diego to order a great drink without alcohol.
             </p>
           </>
         ),
       },
       {
-        heading: "The dedicated non-alcoholic bar in Hillcrest",
+        heading: "Our hospitality partners near Hillcrest",
         body: (
           <>
             <p>
-              <strong>Good News Bar</strong> on Park Blvd is the dedicated alcohol-free bar in Hillcrest. The room runs zero-proof cocktails, kava, and a rotating menu of functional drinks. It is a community first space, hosts regular events, and is the easy default for a sober-curious night out inside the neighborhood. Inspired by the Mac Miller song of the same name, it carries a real mission around mental health and recovery alongside the drinks program.
+              Several bars, cafes, and markets in and around Hillcrest pour the non-alcoholic brands Monday Morning distributes, including Good News Bar on Park Blvd, Maya Moon and Heights Market in Normal Heights, and Louisiana Purchase in North Park. Many carry Kava Haven, the ready-to-drink kava we distribute across San Diego. <Link to="/stockists">See all our hospitality partners</Link>.
             </p>
             <p>
-              Pair a stop at Good News with dinner at one of the nearby Hillcrest restaurants running serious NA cocktail menus, and you have a full night that never touches alcohol.
+              Pair a stop at one of them with dinner at a Hillcrest restaurant running a serious NA cocktail menu, and you have a full night that never touches alcohol.
             </p>
           </>
         ),
@@ -52,7 +52,7 @@ const NonAlcoholicBarHillcrest = () => (
         body: (
           <>
             <p>
-              For the widest non-alcoholic selection in San Diego, Hillcrest locals drive to one of our two flagship locations. <Link to="/locations">Monday Morning Bottle Shop</Link> carries 500+ non-alcoholic drinks across beer, wine, spirits, and functional categories, with a full tasting bar at both stores that pours every craft NA beer, NA spirit, and functional drink on the shelf. Wine tastings happen any time a bottle is already open that day.
+              For the widest non-alcoholic selection in San Diego, Hillcrest locals drive to one of our two flagship locations. Monday Morning opened as San Diego's first dedicated non-alcoholic bottle shop and has led the city's kava scene from the start. <Link to="/locations">Monday Morning Bottle Shop</Link> carries 500+ non-alcoholic drinks across beer, wine, spirits, and functional categories. At the tasting bar we pour tastes of NA spirits and functional drinks to help you find your thing, beer comes by the single can so you can try one before you commit to a pack, and wine has regular flight nights.
             </p>
             <h3>Pacific Beach, 1854 Garnet Ave</h3>
             <p>
@@ -63,7 +63,7 @@ const NonAlcoholicBarHillcrest = () => (
               Same selection, same tasting program, more local crowd, easier parking. The OB room has its own personality and is worth the slightly longer drive when you want a quieter visit. Open Wednesday 4pm to 8pm, Thursday to Sunday 12pm to 6pm. Closed Monday and Tuesday.
             </p>
             <p>
-              Both stores are the only places in San Diego where you can sample brands like Almave, Sentia, Glen Dochus, Abstinence, and Ceybon side by side in one room, then take home whatever you fall in love with. Most Hillcrest locals build their home bar with us, then use Good News and the Hillcrest restaurant programs for nights out.
+              Both stores are the easiest places in San Diego to compare NA spirits like Almave, Sentia, Glen Dochus, Abstinence, and Ceybon side by side, then take home whatever you fall in love with. Most Hillcrest locals build their home bar with us, then use our hospitality partners and the Hillcrest restaurant programs for nights out.
             </p>
           </>
         ),
@@ -105,9 +105,9 @@ const NonAlcoholicBarHillcrest = () => (
             <p>
               Ask for the NA cocktail menu, not just a mocktail. The vocabulary matters.
             </p>
-            <h3>Night cap at Good News Bar</h3>
+            <h3>Night cap at one of our hospitality partners</h3>
             <p>
-              End the night somewhere built for this style of drinking. Park Blvd is walkable from most of the neighborhood.
+              Several spots near Hillcrest pour the non-alcoholic brands we distribute. <Link to="/stockists">See our hospitality partners</Link> and find an alcohol-free night cap near you.
             </p>
           </>
         ),
@@ -134,18 +134,18 @@ const NonAlcoholicBarHillcrest = () => (
         body: (
           <>
             <p>
-              The Hillcrest crowd that lives alcohol-free does most of the actual drinking at home, then uses Good News and the neighborhood restaurants for nights out. Here is the short list of categories worth stocking, with the curated picks we keep in store and ship anywhere in California.
+              The Hillcrest crowd that lives alcohol-free does most of the actual drinking at home, then uses our hospitality partners and the neighborhood restaurants for nights out. Here is the short list of categories worth stocking, with the curated picks we keep in store and ship anywhere in California.
             </p>
             <ul>
               <li><Link to="/collections/best-sellers">Best sellers</Link>: the safest starting point if you do not know where to begin. The drinks our regulars buy on repeat.</li>
               <li><Link to="/collections/spirit-alternatives">Non-alcoholic spirits</Link>: Almave, Sentia, Glen Dochus, Abstinence, Ceybon. The base for any real NA cocktail at home.</li>
               <li><Link to="/collections/na-beer">Non-alcoholic beer</Link>: craft IPAs, lagers, stouts, and pilsners that hold up next to the alcoholic version.</li>
               <li><Link to="/collections/wine-alternatives">Non-alcoholic wine</Link>: dealcoholized still and sparkling bottles built for dinner, not for show.</li>
-              <li><Link to="/collections/functional">Functional and adaptogen drinks</Link>: the kava, nootropic, and adaptogen end of the spectrum. Pairs well with the Good News vibe.</li>
+              <li><Link to="/collections/functional">Functional and adaptogen drinks</Link>: the kava, nootropic, and adaptogen end of the spectrum, including Kava Haven.</li>
               <li><Link to="/collections/beach-bonfire">Beach bonfire pack</Link>: our curated mix for an alcohol-free night with friends, designed for sharing.</li>
             </ul>
             <p>
-              Not sure where to start? Browse the full <Link to="/shop">Monday Morning shop</Link>, or visit one of our <Link to="/locations">tasting rooms</Link> in Pacific Beach or Ocean Beach and we will pour you whatever you want to try.
+              Not sure where to start? Browse the full <Link to="/shop">Monday Morning shop</Link>, or visit one of our <Link to="/locations">tasting rooms</Link> in Pacific Beach or Ocean Beach and we will help you find your thing.
             </p>
           </>
         ),
@@ -164,16 +164,16 @@ const NonAlcoholicBarHillcrest = () => (
       ],
     }}
     faqs={[
-      { question: "Is there a non-alcoholic bar in Hillcrest, San Diego?", answer: "Yes. Good News Bar on Park Blvd is Hillcrest's dedicated alcohol-free bar, with a zero-proof cocktail menu, kava program, and rotating events. For the deepest selection in the city, Monday Morning Bottle Shop is a 10 minute drive west in Pacific Beach with a tasting bar pouring 500+ non-alcoholic drinks." },
+      { question: "Is there a non-alcoholic bar in Hillcrest, San Diego?", answer: "Yes. Several bars, cafes, and markets in and around Hillcrest pour the non-alcoholic brands Monday Morning distributes (see our Stockists page). For the deepest selection in the city, Monday Morning Bottle Shop, San Diego's first dedicated non-alcoholic bottle shop, is a 10 minute drive west in Pacific Beach with 500+ NA drinks and a tasting bar." },
       { question: "Where can I buy non-alcoholic drinks near Hillcrest?", answer: "Monday Morning Bottle Shop at 1854 Garnet Ave in Pacific Beach is the closest dedicated non-alcoholic bottle shop. We carry 500+ NA beers, wines, spirits, and functional drinks and run a tasting bar. About a 10 minute drive from Hillcrest." },
       { question: "Do Hillcrest restaurants have non-alcoholic cocktail menus?", answer: "Most chef driven kitchens do, even when the menu does not list them. Ask for the non-alcoholic cocktail menu or ask what the bartender can build without alcohol. Tequila forward and wine focused rooms are the most reliable." },
-      { question: "Can I taste non-alcoholic drinks before buying near Hillcrest?", answer: "Yes at Monday Morning Bottle Shop in Pacific Beach. Both Pacific Beach and Ocean Beach locations have tasting bars that pour any beer, spirit, or functional drink on the shelf during business hours. Wine tastings happen when a bottle is already open that day." },
-      { question: "Is Hillcrest a good neighborhood for sober-curious nights out?", answer: "Excellent. The walkable Park Blvd corridor, the dedicated alcohol-free bar at Good News, and a critical mass of restaurants with serious NA cocktail programs make Hillcrest one of the easiest neighborhoods in San Diego for an alcohol-free night out." },
+      { question: "Can I taste non-alcoholic drinks before buying near Hillcrest?", answer: "Yes at Monday Morning Bottle Shop in Pacific Beach and Ocean Beach. Staff pour tastes of NA spirits and functional drinks to help you choose, beer is sold by the single can so you can try one before buying a pack, and wine has regular flight nights." },
+      { question: "Is Hillcrest a good neighborhood for sober-curious nights out?", answer: "Excellent. The walkable Park Blvd corridor, nearby partner bars pouring real NA brands, and a critical mass of restaurants with serious NA cocktail programs make Hillcrest one of the easiest neighborhoods in San Diego for an alcohol-free night out." },
       { question: "What is the difference between a mocktail and a non-alcoholic cocktail?", answer: "Mocktail historically meant a sweet, juice based drink built for kids or non drinkers. Non-alcoholic cocktail signals a real bar drink built with non-alcoholic spirits, proper technique, and balanced flavors. The vocabulary matters when ordering." },
     ]}
     relatedLinks={[
       { label: "Best non-alcoholic bars in San Diego", href: "/best-non-alcoholic-bars-san-diego", description: "The full citywide guide." },
-      { label: "Good News Bar alternatives", href: "/good-news-bar-alternatives-san-diego", description: "The conquesting comparison guide." },
+      { label: "Good News Bar alternatives", href: "/good-news-bar-alternatives-san-diego", description: "More places to drink alcohol-free in San Diego." },
       { label: "San Diego non-alcoholic drinks", href: "/non-alcoholic-drinks-san-diego", description: "The local pillar guide." },
       { label: "Monday Morning locations", href: "/locations", description: "Pacific Beach and Ocean Beach details." },
       { label: "Zero-proof home bar", href: "/zero-proof-home-bar", description: "Build the bar at home first." },

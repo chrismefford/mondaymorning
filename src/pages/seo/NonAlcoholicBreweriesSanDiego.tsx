@@ -70,7 +70,7 @@ const NonAlcoholicBreweriesSanDiego = () => (
               </li>
             </ul>
             <p>
-              Between them we carry 500+ non-alcoholic beers, wines, spirits, and functional drinks. For a bar-first night out, Good News Bar in Hillcrest is San Diego's dedicated alcohol-free bar. See all <Link to="/locations">our locations and hours</Link>, or browse the <Link to="/non-alcoholic-beer-guide">non-alcoholic beer guide</Link>.
+              Between them we carry 500+ non-alcoholic beers, wines, spirits, and functional drinks. For a night out, more than 20 San Diego bars and restaurants pour the NA beers and drinks we distribute: <Link to="/stockists">see our hospitality partners</Link>. See all <Link to="/locations">our locations and hours</Link>, or browse the <Link to="/non-alcoholic-beer-guide">non-alcoholic beer guide</Link>.
             </p>
           </>
         ),

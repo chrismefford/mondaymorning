@@ -40,7 +40,7 @@ const BestNABarsSanDiego = () => (
         body: (
           <>
             <p>
-              Disclosure: this is us. We run the two flagship dedicated NA bottle shops in San Diego.
+              Disclosure: this is us. Monday Morning opened as San Diego's first dedicated non-alcoholic bottle shop and has led the city's kava scene from the start. Today we run two dedicated NA bottle shops and distribute Kava Haven and other non-alcoholic brands to more than 20 bars and restaurants across San Diego County.
             </p>
             <p>
               <strong>Pacific Beach:</strong> 1854 Garnet Ave. Two minutes from the boardwalk. 500+ non-alcoholic drinks across beer, wine, spirits, and functional. At the tasting bar we pour tastes of NA spirits and functional drinks to help you find your thing. Beer comes by the single can, so you can try one before you commit to a pack, and wine has regular flight nights. Open Tue to Sat 11am to 8pm, Sun 11am to 6pm. Closed Monday (open by appointment for industry).
@@ -59,7 +59,7 @@ const BestNABarsSanDiego = () => (
         body: (
           <>
             <p>
-              San Diego has a few other places built around zero-proof drinking, including Polished Pigeon, with a deep NA cocktail list, and Good News Bar, a fully alcohol-free bar with a kava and functional focus. Both are worth a visit.
+              San Diego has a few other places built around zero-proof drinking, including Polished Pigeon and Good News Bar. Both pour non-alcoholic brands we distribute.
             </p>
           </>
         ),

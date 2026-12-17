@@ -22,14 +22,14 @@ const GoodNewsBarAlternatives = () => (
     ]}
     sections={[
       {
-        heading: "Credit where it is due",
+        heading: "Where San Diego's non-alcoholic scene started",
         body: (
           <>
             <p>
-              Good News Bar in Hillcrest opened as San Diego's first fully dedicated alcohol-free bar and built the room many people in this city first visited when they were getting curious about drinking less. The strong kava program, functional drink menu, and inclusive community focus all set a tone that the rest of the local scene now builds on.
+              Monday Morning opened as San Diego's first dedicated non-alcoholic bottle shop and has led the city's kava scene from the start. Today we distribute Kava Haven and other NA brands to more than 20 San Diego bars and restaurants, Good News Bar in Hillcrest among them.
             </p>
             <p>
-              If you have been a few times and want to know what else the city has to offer, here is the honest version from a local bottle shop.
+              If you want to know where else to drink alcohol-free in San Diego, here is the guide from the shop that started it.
             </p>
           </>
         ),

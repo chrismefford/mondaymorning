@@ -38,7 +38,7 @@ export const kavaNeighborhoods: KavaNeighborhood[] = [
       { name: "Collins & Coupe", address: "2876 El Cajon Blvd #100, San Diego, CA 92104", type: "bar" },
       { name: "Louisiana Purchase", address: "2305 University Ave, San Diego, CA 92104", type: "restaurant" },
       { name: "Dunedin New Zealand Eats", address: "3501 30th St, San Diego, CA 92104", type: "restaurant" },
-      { name: "Good News Bar", address: "3076 University Ave, San Diego, CA 92104", type: "bar" },
+      { name: "Good News Bar", address: "3821 Park Blvd, San Diego, CA 92103", type: "bar" },
     ],
     intro: "North Park is known for craft cocktails, independent coffee shops, and a crowd that cares about what they put in their bodies. Kava Haven fits right in. Whether you are skipping alcohol for the night, exploring plant-based relaxation, or just curious about kava, North Park is one of the best neighborhoods in San Diego to try it. Monday Morning carries Kava Haven at both of our bottle shops, and several North Park bars and restaurants pour it too.",
     whyKava: "Kava is a plant-based drink made from the root of the Piper methysticum plant. It has been consumed in Pacific Island cultures for centuries for its calming, social effects. Kava Haven brings that tradition into a modern, ready-to-drink format that tastes great and delivers real relaxation without alcohol, without hangovers, and without the morning-after fog. It is the kind of drink that fits the North Park ethos: intentional, thoughtful, and a little bit different.",
