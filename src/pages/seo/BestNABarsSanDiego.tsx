@@ -12,7 +12,7 @@ const BestNABarsSanDiego = () => (
     eyebrow="San Diego Local"
     h1="The best non-alcoholic bars in San Diego"
     subhead="San Diego has quietly become one of the country's strongest cities for zero-proof drinking. Here are the bottle shops, tasting rooms, and bar programs worth visiting."
-    tldr="San Diego has emerged as a leader for non-alcoholic drinking thanks to a strong sober-curious culture and a critical mass of dedicated venues. The standouts: Monday Morning Bottle Shop (two locations, 500+ NA drinks, tasting rooms), Polished Pigeon, Good News Bar, plus a growing roster of restaurants with serious NA cocktail programs. For visitors, hit Pacific Beach for the bottle shop scene and North Park for the bar program scene. For locals, build your home bar at Monday Morning and use the partner bars for nights out."
+    tldr="San Diego has emerged as a leader for non-alcoholic drinking thanks to a strong sober-curious culture and a critical mass of dedicated venues. The standouts: Monday Morning Bottle Shop (two locations, 500+ NA drinks, tasting bars), a few dedicated alcohol-free bars, and 20+ bars and restaurants that pour the NA brands we distribute. For visitors, hit Pacific Beach for the bottle shop scene and North Park for the bar program scene. For locals, build your home bar at Monday Morning and use our hospitality partners for nights out."
     heroImage={`${SITE_URL}/og-best-na-bars-san-diego.jpg`}
     ctaPrimary={{ label: "Visit our tasting rooms", href: "/locations" }}
     ctaSecondary={{ label: "Read the SD pillar guide", href: "/non-alcoholic-drinks-san-diego" }}
@@ -43,7 +43,7 @@ const BestNABarsSanDiego = () => (
               Disclosure: this is us. We run the two flagship dedicated NA bottle shops in San Diego.
             </p>
             <p>
-              <strong>Pacific Beach:</strong> 1854 Garnet Ave. Two minutes from the boardwalk. 500+ non-alcoholic drinks across beer, wine, spirits, and functional. Tasting bar pours every craft beer, NA spirit, and functional drink on the shelf. Wine tastings available when a bottle is already open that day. Open Tue to Sat 11am to 8pm, Sun 11am to 6pm. Closed Monday (open by appointment for industry).
+              <strong>Pacific Beach:</strong> 1854 Garnet Ave. Two minutes from the boardwalk. 500+ non-alcoholic drinks across beer, wine, spirits, and functional. At the tasting bar we pour tastes of NA spirits and functional drinks to help you find your thing. Beer comes by the single can, so you can try one before you commit to a pack, and wine has regular flight nights. Open Tue to Sat 11am to 8pm, Sun 11am to 6pm. Closed Monday (open by appointment for industry).
             </p>
             <p>
               <strong>Ocean Beach:</strong> 4967 Newport Ave. Same selection, same tasting program, with a slightly more local crowd and easier parking. Open Wed 4pm to 8pm, Thu to Sun 12pm to 6pm. Closed Monday and Tuesday.
@@ -55,21 +55,11 @@ const BestNABarsSanDiego = () => (
         ),
       },
       {
-        heading: "Polished Pigeon",
+        heading: "Other dedicated NA spots",
         body: (
           <>
             <p>
-              One of San Diego's serious bar programs that takes non-alcoholic cocktails as a real menu category, not an afterthought. Their NA list runs deep into Almave, Sentia, and rotating dealcoholized wines. The room is gorgeous and the bartenders know what to do with NA spirits. A great date night option for sober-curious or mixed groups.
-            </p>
-          </>
-        ),
-      },
-      {
-        heading: "Good News Bar",
-        body: (
-          <>
-            <p>
-              A dedicated alcohol-free bar with a focus on functional and adaptogenic drinks alongside zero-proof cocktails. Strong kava program, strong adaptogenic mocktail list, and a community feel that makes it a default for sober-curious nights out. Frequently hosts events and programming.
+              San Diego has a few other places built around zero-proof drinking, including Polished Pigeon, with a deep NA cocktail list, and Good News Bar, a fully alcohol-free bar with a kava and functional focus. Both are worth a visit.
             </p>
           </>
         ),
@@ -97,15 +87,15 @@ const BestNABarsSanDiego = () => (
             </p>
             <h3>Stop at Monday Morning for a tasting</h3>
             <p>
-              Drop into Pacific Beach or Ocean Beach. Sample three or four new NA beers or spirits. Buy whatever you fall in love with for later in the week.
+              Drop into Pacific Beach or Ocean Beach. Taste a few NA spirits or functional drinks, grab a couple of single cans of beer to try, and take home whatever you fall in love with.
             </p>
             <h3>Dinner at a restaurant with an NA program</h3>
             <p>
               Ask for the NA cocktail menu, not just a mocktail. The vocabulary signals you to a real bartender that you want a serious drink.
             </p>
-            <h3>Night cap at a dedicated NA venue</h3>
+            <h3>Night cap at one of our hospitality partners</h3>
             <p>
-              Polished Pigeon, Good News Bar, or any bar that lists Almave or Sentia on the menu. End the night somewhere built for this kind of drinking.
+              More than 20 San Diego bars and restaurants pour the non-alcoholic brands we distribute. <Link to="/stockists">See our hospitality partners</Link> and find an alcohol-free night cap near you.
             </p>
           </>
         ),
@@ -130,9 +120,9 @@ const BestNABarsSanDiego = () => (
     ]}
     faqs={[
       { question: "What is the best non-alcoholic bottle shop in San Diego?", answer: "Monday Morning Bottle Shop. Two locations (Pacific Beach and Ocean Beach), 500+ non-alcoholic drinks, tasting rooms at both stores, and the largest curated selection in the city. Open Tuesday through Sunday; hours vary by location, so check the Locations page." },
-      { question: "Where can I order non-alcoholic cocktails in San Diego?", answer: "Polished Pigeon, Good News Bar, and a growing list of restaurants in North Park, Little Italy, and Liberty Station. Ask for the NA cocktail menu specifically, not just a mocktail." },
-      { question: "Are there fully alcohol-free bars in San Diego?", answer: "Yes. Good News Bar is the leader. The space is fully alcohol-free with a strong kava program and zero-proof cocktail menu. Several other concepts are launching." },
-      { question: "Can I taste non-alcoholic drinks before buying?", answer: "Yes at Monday Morning. Both our Pacific Beach and Ocean Beach locations have a tasting bar. Walk in and sample any beer, spirit, or functional drink on the shelf during business hours. Wine tastings happen when a bottle is already open that day." },
+      { question: "Where can I order non-alcoholic cocktails in San Diego?", answer: "At Monday Morning's hospitality partners: more than 20 San Diego bars and restaurants that pour the NA brands we distribute (see the Stockists page). Elsewhere, ask for the NA cocktail menu specifically, not just a mocktail." },
+      { question: "Are there fully alcohol-free bars in San Diego?", answer: "Yes. San Diego has a few dedicated alcohol-free bars, and Monday Morning's tasting bars in Pacific Beach and Ocean Beach are fully alcohol-free too. Several other concepts are launching." },
+      { question: "Can I taste non-alcoholic drinks before buying?", answer: "Yes at Monday Morning, in Pacific Beach and Ocean Beach. Staff pour tastes of NA spirits and functional drinks to help you choose. Beer is sold by the single can so you can try one before buying a pack, and wine has regular flight nights." },
       { question: "Is San Diego a good city for sober-curious travel?", answer: "Excellent. The combination of dedicated bottle shops, alcohol-free bars, restaurant NA programs, and the broader wellness and outdoor culture makes it one of the best US cities for a sober-curious trip." },
       { question: "What neighborhoods have the best NA scene?", answer: "Pacific Beach for the bottle shop scene, North Park for the cocktail bar programs, Ocean Beach for the local feel, and Little Italy for restaurant NA menus. Most visitors hit Pacific Beach and North Park on the same trip." },
       { question: "Do San Diego bars carry Almave?", answer: "Increasingly yes. The bars with serious NA programs almost always carry Almave Blanco or Ámbar. It is the easiest sign that a bar takes the category seriously." },
@@ -140,6 +130,7 @@ const BestNABarsSanDiego = () => (
     relatedLinks={[
       { label: "San Diego NA drinks", href: "/non-alcoholic-drinks-san-diego", description: "The full local guide." },
       { label: "Monday Morning locations", href: "/locations", description: "Pacific Beach and Ocean Beach details." },
+      { label: "Hospitality partners", href: "/stockists", description: "Bars and restaurants that pour our NA brands." },
       { label: "Pillar: Non-alcoholic drinks", href: "/non-alcoholic-drinks", description: "The complete category." },
       { label: "Zero-proof home bar", href: "/zero-proof-home-bar", description: "Build the bar at home." },
     ]}

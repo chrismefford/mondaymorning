@@ -256,8 +256,8 @@ const AuthorityPage = ({
             </h2>
             <p className="font-sans text-cream/85 mb-8 max-w-xl mx-auto">
               Two San Diego tasting rooms. 500+ non-alcoholic drinks on the
-              shelf. Sample anything before you commit, or shop the full
-              catalog online.
+              shelf. Taste NA spirits and functionals, try beer by the single
+              can, or shop the full catalog online.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Button
