@@ -66,6 +66,7 @@ const SoberCuriousGuide = lazy(() => import("./pages/seo/SoberCuriousGuide"));
 const BestNonAlcoholicIPAs = lazy(() => import("./pages/seo/BestNonAlcoholicIPAs"));
 const ZeroProofHomeBar = lazy(() => import("./pages/seo/ZeroProofHomeBar"));
 const DryJanuaryGuide = lazy(() => import("./pages/seo/DryJanuaryGuide"));
+const DryJanuarySanDiego = lazy(() => import("./pages/seo/DryJanuarySanDiego"));
 const WhiteClawAlcoholContent = lazy(() => import("./pages/seo/WhiteClawAlcoholContent"));
 const BestNABarsSanDiego = lazy(() => import("./pages/seo/BestNABarsSanDiego"));
 const NonAlcoholicBeerPregnancy = lazy(() => import("./pages/seo/NonAlcoholicBeerPregnancy"));
@@ -157,6 +158,7 @@ const AppContent = () => {
           <Route path="/best-non-alcoholic-ipas" element={<BestNonAlcoholicIPAs />} />
           <Route path="/zero-proof-home-bar" element={<ZeroProofHomeBar />} />
           <Route path="/dry-january-guide" element={<DryJanuaryGuide />} />
+          <Route path="/dry-january-san-diego" element={<DryJanuarySanDiego />} />
           <Route path="/white-claw-alcohol-content" element={<WhiteClawAlcoholContent />} />
           <Route path="/best-non-alcoholic-bars-san-diego" element={<BestNABarsSanDiego />} />
           <Route path="/non-alcoholic-beer-pregnancy" element={<NonAlcoholicBeerPregnancy />} />

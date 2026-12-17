@@ -57,6 +57,8 @@ export interface AuthorityPageProps {
   extraSchema?: object | object[];
 }
 
+export const authorityTitle = (title: string) => title.replace(/\s*\|\s*Monday Morning\s*$/, "");
+
 /**
  * Long-form SEO authority page template.
  * Use for pillar/cluster hubs and 1500+ word supporting articles.
@@ -81,6 +83,10 @@ const AuthorityPage = ({
   breadcrumbs,
   extraSchema,
 }: AuthorityPageProps) => {
+  // Page titles are written ending "| Monday Morning"; SEO adds "| Monday Morning
+  // Bottle Shop" itself, so drop ours or Google sees the brand twice. The static
+  // prerender (scripts/generate-static-pages.mjs) applies the same rule.
+  const seoTitle = authorityTitle(title);
   const faqSchema = faqs.length ? generateFAQSchema(faqs) : null;
   const breadcrumbSchema = breadcrumbs?.length
     ? generateBreadcrumbSchema(breadcrumbs)
@@ -97,7 +103,7 @@ const AuthorityPage = ({
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={title}
+        title={seoTitle}
         description={description}
         path={path}
         image={ogImage}

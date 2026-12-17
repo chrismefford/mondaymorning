@@ -4,14 +4,14 @@ import { SITE_URL } from "@/lib/seo";
 
 const DryJanuaryGuide = () => (
   <AuthorityPage
-    title="Dry January 2026: NA Drinks Playbook & Best Bottles | Monday Morning"
-    description="The complete Dry January 2026 playbook. What to drink instead of alcohol, the best NA bottles to stock, and how to make it stick. From Monday Morning Bottle Shop."
+    title="Dry January 2027: NA Drinks Playbook & Best Bottles | Monday Morning"
+    description="The complete Dry January 2027 playbook. What to drink instead of alcohol, the best NA bottles to stock, and how to make it stick. From Monday Morning Bottle Shop."
     path="/dry-january-guide"
     ogImage={`${SITE_URL}/og-dry-january-guide.jpg`}
     eyebrow="Sober-Curious Cluster"
-    h1="Dry January 2026, the playbook"
+    h1="Dry January 2027, the playbook"
     subhead="Thirty one days off alcohol. Real benefits, real challenges, and the exact NA drinks that make it doable. Here is how to actually finish the month."
-    tldr="Dry January is a 31 day alcohol-free experiment that started in the UK in 2013 and has become a global tradition. Studies show participants sleep better, lose modest weight, and report sharper mood by week three. Success comes from preparation: buy NA alternatives in advance, plan for two specific social events, and track how you feel daily. The single best swap is craft NA beer for regular beer. Most people who finish Dry January end up drinking 30 to 50% less the following year."
+    tldr="Dry January is a 31 day alcohol-free experiment that started in the UK in 2013 and has become a global tradition. Studies show participants sleep better, lose modest weight, and report sharper mood by week three. Success comes from preparation: buy NA alternatives in advance, plan for two specific social events, and track how you feel daily. The single best swap is craft NA beer for regular beer. Many people who finish Dry January keep drinking less for months afterward."
     heroImage={`${SITE_URL}/og-dry-january-guide.jpg`}
     ctaPrimary={{ label: "Shop NA drinks", href: "/shop" }}
     ctaSecondary={{ label: "Read the sober-curious guide", href: "/sober-curious-guide" }}
@@ -21,6 +21,15 @@ const DryJanuaryGuide = () => (
       { name: "Dry January Guide", url: `${SITE_URL}/dry-january-guide` },
     ]}
     sections={[
+      {
+        heading: "Doing Dry January in San Diego?",
+        body: (
+          <p>
+            We wrote a local version with a 31-day plan, the drinks to stock and where to sit down for a non-alcoholic drink in
+            Pacific Beach and Ocean Beach: <Link to="/dry-january-san-diego">Dry January in San Diego</Link>.
+          </p>
+        ),
+      },
       {
         heading: "What Dry January actually is",
         body: (
@@ -59,7 +68,7 @@ const DryJanuaryGuide = () => (
             </p>
             <h3>Day 31, the decision</h3>
             <p>
-              Most people who finish do not return to their old drinking pattern. The follow up data is consistent: average reduction of 30 to 50% in alcohol consumption six months later.
+              Many people who finish do not go back to their old pattern. Follow-up studies of Dry January participants have found many were still drinking less six months later.
             </p>
           </>
         ),
@@ -108,9 +117,9 @@ const DryJanuaryGuide = () => (
               The honest answer is that for most people, drinking habits do not return to baseline. The category data tells the story:
             </p>
             <ul>
-              <li>NA beer category sales spike 200%+ every January and stay 40% above the prior year average through summer.</li>
-              <li>Roughly 60% of finishers report drinking less six months later.</li>
-              <li>Sleep tracking data from wearables shows the benefit pattern persists if drinking does not return to nightly.</li>
+              <li>Non-alcoholic sales jump every January, and more of those shoppers keep buying NA through the rest of the year.</li>
+              <li>Many finishers report drinking less months later.</li>
+              <li>The sleep benefits tend to hold as long as drinking does not go back to nightly.</li>
             </ul>
             <p>
               Many people do not realize they have effectively become <Link to="/sober-curious-guide">sober-curious</Link> until February or March, when they notice they have not really wanted to drink the way they used to.
@@ -149,6 +158,7 @@ const DryJanuaryGuide = () => (
       { question: "Will Dry January help me sleep better?", answer: "Almost certainly yes, especially if you were drinking near bedtime. Alcohol disrupts REM sleep even at low doses. Removing it for 31 days produces measurable improvements on most sleep trackers." },
     ]}
     relatedLinks={[
+      { label: "Dry January in San Diego", href: "/dry-january-san-diego", description: "The local 31-day plan and where to go." },
       { label: "Sober-curious guide", href: "/sober-curious-guide", description: "What comes after Dry January." },
       { label: "Best non-alcoholic IPAs 2026", href: "/best-non-alcoholic-ipas", description: "The easiest beer swaps." },
       { label: "Zero-proof home bar", href: "/zero-proof-home-bar", description: "Build a cocktail setup that works." },

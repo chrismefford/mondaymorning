@@ -34,6 +34,120 @@ let LOC = null; // { OWNED_LOCATIONS, locationSchema, locationFaqs, locationFaqS
 // esbuild which only arrives transitively and may not be resolvable on the publish
 // server). Any failure returns null so the build falls back instead of crashing.
 let TD = null; // src/data/twelveDays.ts (12 Days of Sober)
+// Long-form guide pages built on AuthorityPage (src/pages/seo/*.tsx). Each page
+// component just returns <AuthorityPage {...props} />, so we read the props and
+// render the same sections, FAQ and links to static HTML. Without this, crawlers
+// that don't run JavaScript (ChatGPT, Claude, Perplexity) saw only a title and one
+// line on these pages. Map: path -> { title, description, ogImage, schema, body }.
+let AP = new Map();
+
+async function loadAuthorityPages(server) {
+  const out = new Map();
+  let createElement, renderToStaticMarkup, StaticRouter;
+  try {
+    ({ createElement } = await import("react"));
+    ({ renderToStaticMarkup } = await import("react-dom/server"));
+    ({ StaticRouter } = await import("react-router-dom/server.js"));
+  } catch (e) {
+    console.warn("   ⚠️  React server renderer unavailable; guide pages keep basic content:", e.message);
+    return out;
+  }
+  const dir = join(process.cwd(), "src/pages/seo");
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".tsx")) : [];
+  // Server rendering warns about useLayoutEffect in router links; not useful here.
+  const origError = console.error;
+  console.error = (...a) => (String(a[0]).includes("useLayoutEffect") ? undefined : origError(...a));
+  try {
+    for (const f of files) {
+      try {
+        const mod = await server.ssrLoadModule(`/src/pages/seo/${f}`);
+        const props = typeof mod.default === "function" ? mod.default()?.props : null;
+        if (!props?.path || !Array.isArray(props.sections)) continue;
+        const html = (node) => renderToStaticMarkup(createElement(StaticRouter, { location: props.path }, node));
+        out.set(props.path, { props, sectionsHTML: props.sections.map((sec) => html(sec.body)) });
+      } catch (e) {
+        console.warn(`   ⚠️  Could not render guide page ${f}:`, e.message);
+      }
+    }
+  } finally {
+    console.error = origError;
+  }
+  return out;
+}
+
+function authorityTitle(title) {
+  return `${title.replace(/\s*\|\s*Monday Morning\s*$/, "")} | ${SITE_NAME}`;
+}
+
+function authoritySchema(props) {
+  const schema = [];
+  if (props.faqs?.length) {
+    schema.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: props.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    });
+  }
+  if (props.breadcrumbs?.length) {
+    schema.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: props.breadcrumbs.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, item: b.url })),
+    });
+  }
+  if (props.extraSchema) schema.push(...[].concat(props.extraSchema));
+  return schema;
+}
+
+// Same content, same order as the visible AuthorityPage.
+function generateAuthorityBody(entry) {
+  const { props, sectionsHTML } = entry;
+  const sections = props.sections
+    .map((sec, i) => `
+      <section>
+        <h2>${escapeHTML(sec.heading)}</h2>
+        ${sectionsHTML[i]}
+      </section>`)
+    .join("");
+  const faqs = props.faqs?.length
+    ? `
+      <section>
+        <h2>Frequently asked questions</h2>
+        ${props.faqs.map((f) => `<h3>${escapeHTML(f.question)}</h3><p>${escapeHTML(f.answer)}</p>`).join("\n        ")}
+      </section>`
+    : "";
+  const related = props.relatedLinks?.length
+    ? `
+      <section>
+        <h2>Keep reading</h2>
+        <ul>${props.relatedLinks
+          .map((l) => `<li><a href="${l.href}">${escapeHTML(l.label)}</a>${l.description ? `: ${escapeHTML(l.description)}` : ""}</li>`)
+          .join("")}</ul>
+      </section>`
+    : "";
+  return `<header>${generateNavHTML()}</header>
+  <main>
+    <article>
+      ${props.eyebrow ? `<p>${escapeHTML(props.eyebrow)}</p>` : ""}
+      <h1>${escapeHTML(props.h1)}</h1>
+      <p>${escapeHTML(props.subhead)}</p>
+      <section>
+        <h2>The short version</h2>
+        <p>${escapeHTML(props.tldr)}</p>
+      </section>${sections}${faqs}${related}
+      <section>
+        <h2>Try before you buy</h2>
+        <p>Two San Diego tasting rooms. 500+ non-alcoholic drinks on the shelf. Sample anything before you commit, or shop the full catalog online.</p>
+        <p><a href="/shop">Shop online</a> | <a href="/locations">Visit a tasting room</a></p>
+      </section>
+    </article>
+  </main>
+  ${generateFooterHTML()}`;
+}
 
 async function loadLocationModule() {
   try {
@@ -52,6 +166,7 @@ async function loadLocationModule() {
       } catch (e) {
         console.warn("   ⚠️  Could not load src/data/twelveDays.ts; /12-days gets no static page:", e.message);
       }
+      AP = await loadAuthorityPages(server);
       return await server.ssrLoadModule("/src/data/locations.ts");
     } finally {
       await server.close();
@@ -1437,6 +1552,7 @@ function getBodyContent(route, allProducts, allBlogPosts) {
   if (path === "/services") return generateServicesBody();
   if (path === "/valentines") return generateValentinesBody();
   if (TD && path === TD.TWELVE_DAYS.path) return generateTwelveDaysBody();
+  if (AP.has(path)) return generateAuthorityBody(AP.get(path));
   if (path === "/privacy") return generatePrivacyBody();
   if (path === "/terms") return generateTermsBody();
   if (path === "/shipping") return generateShippingBody();
@@ -2253,6 +2369,19 @@ async function main() {
   for (const route of LOC ? staticRoutes : []) {
     const loc = LOC.OWNED_LOCATIONS.find((l) => `/locations/${l.slug}` === route.path);
     if (loc) route.schema = [LOC.locationSchema(loc), LOC.locationFaqSchema(loc)];
+  }
+  // Guide pages: head tags and schema come from the page's own props so they match
+  // what visitors (and Googlebot) see; a page with no staticRoutes entry gets one.
+  for (const [path, { props }] of AP) {
+    const fields = {
+      title: authorityTitle(props.title),
+      description: props.description,
+      ogImage: props.ogImage,
+      schema: [organizationSchema, ...authoritySchema(props)],
+    };
+    const existing = staticRoutes.find((r) => r.path === path);
+    if (existing) Object.assign(existing, fields);
+    else staticRoutes.push({ path, ...fields });
   }
   if (TD) {
     staticRoutes.push({
