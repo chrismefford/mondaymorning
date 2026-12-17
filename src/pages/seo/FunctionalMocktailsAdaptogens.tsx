@@ -115,7 +115,7 @@ const FunctionalMocktailsAdaptogens = () => (
               <li><strong>Trip CBD.</strong> Subtle, sparkling, sessionable.</li>
             </ol>
             <p>
-              All six are on the shelf today. Sample any of them at our <Link to="/locations">tasting rooms</Link> before you commit.
+              All six are on the shelf today. Ask for a taste at our <Link to="/locations">tasting rooms</Link> before you commit.
             </p>
           </>
         ),
@@ -129,7 +129,7 @@ const FunctionalMocktailsAdaptogens = () => (
       { question: "What's the best functional drink for sleep?", answer: "A reishi-based drink (Soul Hum Sleep, Alice Mushrooms Nightcap) or a magnesium-and-L-theanine blend taken 30 to 60 minutes before bed. Tart cherry juice as a mixer adds natural melatonin." },
       { question: "How much do functional drinks cost?", answer: "Single-serve bottles run $5 to $9. Larger format bottles like Curious Elixirs or Sentia are $25 to $35 and stretch over multiple servings. Kava tinctures and adaptogen powders are the most cost-efficient long term." },
       { question: "Can I drink them every day?", answer: "Most adaptogens are designed for daily use. Kava is best 3 to 5 nights a week. CBD can be daily. Read individual product labeling, and rotate ingredients if you want to avoid building tolerance to any single one." },
-      { question: "Where can I sample functional drinks in San Diego?", answer: "Monday Morning carries 30 plus functional brands at our North Park and Ocean Beach tasting rooms. Walk in, tell the team what you want (calm, focus, sleep, energy) and they'll pour samples." },
+      { question: "Where can I sample functional drinks in San Diego?", answer: "Monday Morning carries 30 plus functional brands at our Pacific Beach and Ocean Beach tasting bars. Walk in, tell the team what you want (calm, focus, sleep, energy) and they'll pour you a taste." },
     ]}
     relatedLinks={[
       { label: "NA Drinks for Relaxation", href: "/na-drinks-for-relaxation", description: "Deep dive on kava and the bottles that calm you down." },

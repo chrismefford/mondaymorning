@@ -93,7 +93,7 @@ const BeginnersGuideNA = () => (
         body: (
           <>
             <p>
-              The single biggest difference between buying NA online and buying at a tasting room is taste. Every bottle on this page is open for sampling at <Link to="/locations">our North Park and Ocean Beach tasting rooms</Link>. Walk in, tell us what you usually drink, taste four or five things in 20 minutes. You will know exactly what to take home.
+              The single biggest difference between buying NA online and buying at a tasting room is taste. At <Link to="/locations">our Pacific Beach and Ocean Beach tasting bars</Link>, staff pour tastes of NA spirits and functional drinks, and beer comes in singles. Walk in, tell us what you usually drink, and try a few things in 20 minutes. You will know exactly what to take home.
             </p>
             <p>
               If you cannot make it in, the team can build a custom starter bundle and ship it. Email <a href="mailto:info@mondaymorning-af.com" className="text-forest underline hover:text-gold">hello at Monday Morning</a> with your usual drink (IPA fan? Negroni person? Pinot drinker?) and we will pull six bottles for you.
@@ -107,7 +107,7 @@ const BeginnersGuideNA = () => (
       { question: "How much do non-alcoholic drinks cost?", answer: "A six pack of NA craft beer runs $12 to $18. A bottle of NA wine runs $18 to $30. NA spirits are $25 to $40 a bottle but stretch over 15 to 20 cocktails. Functional drinks run $5 to $9 per serving." },
       { question: "Do non-alcoholic drinks have any alcohol?", answer: "Most NA beer and wine in the US contain under 0.5% ABV, similar to ripe fruit or kombucha. A growing number are 0.0%. NA spirits and functional drinks are usually 0.0%. Check labeling if zero is important to you." },
       { question: "Will non-alcoholic beer trigger cravings if I'm in recovery?", answer: "This is personal. Some people in recovery find NA beer a helpful bridge. Others find the taste or ritual triggers cravings. Talk to your support network. If alcohol-flavored drinks are a risk, functional bottles like kava and adaptogen blends avoid that association entirely." },
-      { question: "Where do I buy non-alcoholic drinks in San Diego?", answer: "Monday Morning is the city's biggest non-alcoholic bottle shop with two tasting rooms (North Park and Ocean Beach), online ordering with local delivery, and nationwide shipping. We carry 500 plus bottles." },
+      { question: "Where do I buy non-alcoholic drinks in San Diego?", answer: "Monday Morning is the city's biggest non-alcoholic bottle shop with two tasting bars (Pacific Beach and Ocean Beach), online ordering with local delivery, and nationwide shipping. We carry 500 plus bottles." },
       { question: "Can I drink non-alcoholic beer while driving?", answer: "Yes. NA beer under 0.5% ABV is legal to drink in non-public spaces and generally considered safe for driving. Check your state's specific rules for open container laws." },
       { question: "What's the easiest way to switch from cocktails?", answer: "Replace your usual spirit with the matching NA spirit and keep everything else the same. If you drink margaritas, swap to Almave. If you drink gin and tonics, swap to Abstinence. The first time you do this it feels uncanny." },
       { question: "Are there non-alcoholic options for events and parties?", answer: "Yes. Ready-to-pour bottles like Curious Elixirs and FLVR! work beautifully for events. For larger gatherings, our team can build a custom party menu, contact us at the shop." },

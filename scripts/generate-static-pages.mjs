@@ -141,7 +141,7 @@ function generateAuthorityBody(entry) {
       </section>${sections}${faqs}${related}
       <section>
         <h2>Try before you buy</h2>
-        <p>Two San Diego tasting rooms. 500+ non-alcoholic drinks on the shelf. Sample anything before you commit, or shop the full catalog online.</p>
+        <p>Two San Diego tasting rooms. 500+ non-alcoholic drinks on the shelf. Try before you commit, or shop the full catalog online.</p>
         <p><a href="/shop">Shop online</a> | <a href="/locations">Visit a tasting room</a></p>
       </section>
     </article>
@@ -738,7 +738,7 @@ function generateAboutBody() {
     </section>
     <section>
       <h2>Sip, Sit, Shop</h2>
-      ${img("ig-shop-interior", "Inside Monday Morning Bottle Shop, browse and sample 500+ non-alcoholic drinks", 'width="600" height="400" ')}
+      ${img("ig-shop-interior", "Inside Monday Morning Bottle Shop, browse 500+ non-alcoholic drinks", 'width="600" height="400" ')}
       <p><strong>Sip:</strong> Sample AF options until you find your favorite. Every bottle is available to try, no purchase necessary.</p>
       <p><strong>Sit:</strong> Grab a seat at our tasting bar. Enjoy craft NA cocktails in a space built for connection.</p>
       <p><strong>Shop:</strong> Take your favorites home. We ship nationwide or pick up in-store at OB or PB.</p>
@@ -1002,7 +1002,7 @@ function generateNADrinksSanDiegoBody() {
       <h3>Ocean Beach</h3>
       <p><strong>Address:</strong> 4967 Newport Ave, San Diego, CA 92107</p>
       <p><strong>Hours:</strong> Wed: 4 PM to 8 PM, Thu to Sun: 12 PM to 6 PM. Closed Monday and Tuesday.</p>
-      <p>Both locations feature a full tasting bar. Walk in and sample anything before you commit. Our staff knows every product on the shelf and will match you with something you love.</p>
+      <p>Both locations feature a full tasting bar. Walk in for a taste of NA spirits and functional drinks, grab a single can of any beer, or catch a wine flight night. Our staff knows every product on the shelf and will match you with something you love.</p>
       <p>We built these shops for anyone who wants better options. Athletes looking for post-workout drinks. Parents who want something special after bedtime. Professionals who refuse to sacrifice their mornings. And anyone who is simply curious about what non-alcoholic drinks can taste like in 2026.</p>
       <p>No judgment. No pressure. Just great drinks and people who care about what they are drinking.</p>
       <a href="/locations">Get Directions</a>
@@ -1014,9 +1014,9 @@ function generateNADrinksSanDiegoBody() {
       <h3>Do non-alcoholic drinks contain alcohol?</h3>
       <p>Most non-alcoholic drinks contain less than 0.5% ABV, which is the legal threshold. Many of our products are completely 0.0% ABV. For reference, a ripe banana contains roughly the same amount of alcohol as a 0.5% drink. Our staff can help you find options that match your preferences.</p>
       <h3>What are the best non-alcoholic beers in San Diego?</h3>
-      <p>We carry top-rated brands like Athletic Brewing, Bravus, Partake, and Best Day. Popular styles include IPAs, lagers, stouts, and wheat beers. Stop by our tasting bar to sample before you buy. Our staff stays current on every new release.</p>
+      <p>We carry top-rated brands like Athletic Brewing, Bravus, Partake, and Best Day. Popular styles include IPAs, lagers, stouts, and wheat beers. Grab a single can at either shop to try one before you commit to a pack. Our staff stays current on every new release.</p>
       <h3>Do you offer tastings?</h3>
-      <p>Yes. Both of our San Diego locations have a tasting bar. Walk in any time during business hours and sample anything on the shelf. No appointment needed. We rotate featured tastings weekly so there is always something new to try.</p>
+      <p>Yes. Both of our San Diego locations have a tasting bar. Walk in any time during business hours and staff will pour tastes of NA spirits and functional drinks. Beer is sold by the single can, so you can try one before you commit to a pack, and NA wine gets its own flight nights. No appointment needed.</p>
       <h3>Can I order non-alcoholic drinks online?</h3>
       <p>Absolutely. Shop our full catalog at mondaymorning-af.com and get non-alcoholic drinks shipped directly to your door. We offer fast shipping across the US. Local San Diego customers can also arrange in-store pickup.</p>
     </section>
@@ -1064,7 +1064,7 @@ function generateNABeerGuideBody() {
       <p>Start with what you already know. If you drink IPAs, try a non-alcoholic IPA. If you prefer lagers, start there. Familiarity is the fastest path to finding something you love.</p>
       <p>Consider the occasion. For sports, barbecues, and casual afternoons, a crisp lager works best. For dinner and food pairing, a darker ale or a sour offers more complexity. For cold evenings and slow sipping, a stout or porter is the move.</p>
       <p>Pay attention to ABV. Most NA beers are 0.5% or under. If you need 0.0% exactly for medical, religious, or personal reasons, filter specifically for that.</p>
-      <p>When in doubt, come taste. Both our San Diego locations have a full tasting bar. Sample before you commit.</p>
+      <p>When in doubt, buy a single. Both our San Diego shops sell beer by the can, so you can try one before you commit to a pack.</p>
     </section>
     <section>
       <h2>Who Non-Alcoholic Beer Is Perfect For</h2>
@@ -1111,7 +1111,7 @@ function generateNABeerGuideBody() {
     </section>
     <section>
       <h2>Ready to Find Your Beer?</h2>
-      <p>Shop our full non-alcoholic beer collection online or visit us in San Diego to taste before you buy.</p>
+      <p>Shop our full non-alcoholic beer collection online or visit us in San Diego to grab singles and try before you commit.</p>
       <a href="/collections/na-beer">Shop Non-Alcoholic Beer</a>
       <a href="/locations">Visit a Location</a>
     </section>
@@ -1265,7 +1265,7 @@ function generateNewToNABody() {
     <section>
       <h2>Start with a Tasting in San Diego</h2>
       ${img("morning-patio-couple", "Couple enjoying non-alcoholic morning drinks on a patio in San Diego", 'width="600" height="480" ')}
-      <p>The easiest way to start is to taste. At both of our San Diego locations, we have a full tasting bar where you can sample before you commit to anything. Walk in, tell us where you are in your non-alcoholic journey, and we will guide you.</p>
+      <p>The easiest way to start is to try before you commit. At both of our San Diego shops, staff pour tastes of NA spirits and functional drinks, beer comes in singles, and NA wine gets its own flight nights. Walk in, tell us where you are in your non-alcoholic journey, and we will guide you.</p>
       <p>No pressure. No judgment. No need to justify your reasons. Everyone walks out with something they love.</p>
       <p>If you prefer to start online, our catalog is fully available with detailed product descriptions to help you choose. Every product we stock has been personally tasted and approved by our team.</p>
       <a href="/locations">Find Our Locations</a>
@@ -1600,7 +1600,7 @@ const staticRoutes = [
     path: "/",
     // Must match src/pages/Index.tsx (what the rendered page shows).
     title: "Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits | Monday Morning",
-    description: "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Fast local delivery in San Diego, taste before you buy at our PB and OB tasting rooms.",
+    description: "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Fast local delivery in San Diego, try before you commit at our PB and OB tasting bars.",
     schema: [organizationSchema, websiteSchema, localBusinessSchema],
   },
   {
@@ -1773,7 +1773,7 @@ const staticRoutes = [
             name: "What are the best non-alcoholic beers in San Diego?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "We carry top-rated brands like Athletic Brewing, Bravus, Partake, and Best Day. Popular styles include IPAs, lagers, stouts, and wheat beers. Stop by our tasting bar to sample before you buy.",
+              text: "We carry top-rated brands like Athletic Brewing, Bravus, Partake, and Best Day. Popular styles include IPAs, lagers, stouts, and wheat beers. Grab a single can at either shop to try one before you commit to a pack.",
             },
           },
           {
@@ -1781,7 +1781,7 @@ const staticRoutes = [
             name: "Do you offer tastings?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. Both of our San Diego locations have a tasting bar. Walk in any time during business hours and sample anything on the shelf. No appointment needed.",
+              text: "Yes. Both of our San Diego locations have a tasting bar. Walk in any time during business hours and staff will pour tastes of NA spirits and functional drinks. Beer is sold by the single can, so you can try one before you commit to a pack, and NA wine gets its own flight nights. No appointment needed.",
             },
           },
           {
@@ -1801,7 +1801,7 @@ const staticRoutes = [
   {
     path: "/non-alcoholic-beer-guide",
     title: "Non-Alcoholic Beer Guide 2026 | Styles, Brands & How to Choose",
-    description: "The complete guide to non-alcoholic beer in 2026. Every style explained, top brands reviewed, and how to choose the right NA beer. Visit Monday Morning in San Diego to taste before you buy.",
+    description: "The complete guide to non-alcoholic beer in 2026. Every style explained, top brands reviewed, and how to choose the right NA beer. Visit Monday Morning in San Diego to grab singles and try before you commit.",
     schema: [
       organizationSchema,
       {

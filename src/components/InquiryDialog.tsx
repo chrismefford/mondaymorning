@@ -81,7 +81,7 @@ const COPY: Record<
   },
   tasting: {
     title: "Book a Tasting",
-    blurb: "Come taste before you commit.",
+    blurb: "Come try before you commit.",
     placeholder: "When works for you, and how many people?",
     companyLabel: "Company (optional)",
     next: [

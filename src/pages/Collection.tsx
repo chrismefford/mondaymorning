@@ -271,9 +271,9 @@ const CollectionPage = () => {
   const productCount = displayProducts.length;
   const countPhrase = productCount > 0 ? `${productCount}+ bottles, ` : "";
   const collectionDescription = isBrandFilter
-    ? `Shop every ${brandName} non-alcoholic drink at Monday Morning. ${countPhrase}taste before you buy in San Diego, fast US shipping, expert picks from our tasting room staff.`
+    ? `Shop every ${brandName} non-alcoholic drink at Monday Morning. ${countPhrase}try before you commit in San Diego, fast US shipping, expert picks from our tasting room staff.`
     : vibeInfo?.description || collectionInfo?.description || collectionMeta?.description 
-      || `Shop ${collectionTitle.toLowerCase()} non-alcoholic drinks at Monday Morning. ${countPhrase}taste before you buy in San Diego, fast local delivery, nationwide shipping.`;
+      || `Shop ${collectionTitle.toLowerCase()} non-alcoholic drinks at Monday Morning. ${countPhrase}try before you commit in San Diego, fast local delivery, nationwide shipping.`;
   
   const pageTitle = isBrandFilter
     ? `${brandName} Non-Alcoholic Drinks: Shop Every Bottle | Monday Morning`
@@ -300,7 +300,7 @@ const CollectionPage = () => {
 
   // Keyword-rich intro paragraph for SEO + engagement
   const introParagraph = isBrandFilter
-    ? `Browse every ${brandName} non-alcoholic drink we stock at Monday Morning, America's #1 NA bottle shop. Each bottle is hand-picked by our tasting room team in San Diego, so you can taste before you buy at our Pacific Beach and Ocean Beach shops, get fast local delivery, or ship nationwide.`
+    ? `Browse every ${brandName} non-alcoholic drink we stock at Monday Morning, America's #1 NA bottle shop. Each bottle is hand-picked by our tasting room team in San Diego, so you can try before you commit at our Pacific Beach and Ocean Beach shops, get fast local delivery, or ship nationwide.`
     : `Discover the best ${collectionTitle.toLowerCase()} non-alcoholic drinks at Monday Morning, ranked America's #1 NA bottle shop. We've curated ${productCount > 0 ? `${productCount} bottles` : "a tasting-room favorite lineup"} you can sip before you buy at our Pacific Beach and Ocean Beach tasting rooms, with fast local delivery and nationwide shipping.`;
 
   // FAQ schema for "People Also Ask" block
@@ -315,7 +315,7 @@ const CollectionPage = () => {
     },
     {
       q: `Can I try ${collectionTitle.toLowerCase()} before I buy?`,
-      a: `Yes. Visit our Pacific Beach or Ocean Beach tasting rooms in San Diego and our team will pour samples so you can taste before you commit to a full bottle.`,
+      a: `The best way to find out is to try. Our team pours tastes of NA spirits and functional drinks at our Pacific Beach and Ocean Beach tasting bars, beer comes in singles, and NA wine gets its own flight nights.`,
     },
     {
       q: `Do you ship non-alcoholic drinks nationwide?`,

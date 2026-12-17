@@ -577,7 +577,7 @@ const UltimateNABeerGuide2026 = () => {
                 <Link to="/locations" className="text-brand-green underline hover:text-gold">
                   Pacific Beach or Ocean Beach tasting rooms
                 </Link>
-                . Sample anything on the shelf. Walk out with what you actually
+                . Grab singles of anything on the shelf. Walk out with what you actually
                 like.
               </p>
               <p>

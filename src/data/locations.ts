@@ -70,7 +70,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     ],
     highlights: [
       "500+ non-alcoholic beers, wines, spirits, and functional drinks",
-      "Tasting bar, sample anything before you buy",
+      "Tasting bar for NA spirits and functional drinks",
       "Kava Haven slushies and Vibations, our craft alcohol-free cocktails",
     ],
     amenities: [
@@ -117,7 +117,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     ],
     highlights: [
       "Curated non-alcoholic beer, wine, spirits, and functional drinks",
-      "Tasting bar, sample before you buy",
+      "Tasting bar for NA spirits and functional drinks",
       "Sunset kava slushies",
     ],
     amenities: [
@@ -219,7 +219,7 @@ export function locationFaqs(loc: OwnedLocation): { q: string; a: string }[] {
     a: "Yes. Monday Morning is a dedicated non-alcoholic bottle shop. Everything we sell is non-alcoholic: NA beer, wine, spirits, and functional drinks.",
   });
   if (loc.highlights.some((h) => /tasting bar/i.test(h))) {
-    faqs.push({ q: `Can I taste before I buy at ${place}?`, a: "Yes. There is a tasting bar, so you can sample before you buy." });
+    faqs.push({ q: `Can I taste before I buy at ${place}?`, a: "Yes. Staff pour tastes of NA spirits and functional drinks at the tasting bar. Beer is sold by the single can so you can try one before a pack, and NA wine gets its own flight nights." });
   }
   const parking = loc.amenities.find((a) => /parking/i.test(a));
   if (parking) faqs.push({ q: `Is there parking at ${place}?`, a: `Yes: ${parking.charAt(0).toLowerCase()}${parking.slice(1)}.` });

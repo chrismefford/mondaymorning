@@ -481,7 +481,7 @@ const CuriousAFDictionary = () => {
                 <Link to="/locations" className="text-brand-green underline hover:text-gold">
                   Pacific Beach or Ocean Beach shop
                 </Link>{" "}
-                to taste anything in the dictionary before you commit. Or start
+                to try the drinks in the dictionary before you commit. Or start
                 with our{" "}
                 <Link
                   to="/new-to-non-alcoholic-drinks"

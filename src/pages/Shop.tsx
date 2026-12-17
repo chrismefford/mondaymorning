@@ -28,7 +28,7 @@ const categoryChips = [
 
 // Trust / value props bar.
 const valueProps = [
-  { icon: GlassWater, label: "Taste before you buy", sub: "Free sips at our shops" },
+  { icon: GlassWater, label: "Try before you commit", sub: "Spirits tastes and single beers" },
   { icon: Truck, label: "Fast local delivery", sub: "Across San Diego" },
   { icon: Package, label: "500+ selection", sub: "Curated by our tasting room" },
   { icon: Globe, label: "Ships nationwide", sub: "Right to your door" },
@@ -113,7 +113,7 @@ const ShopPage = () => {
   }, [allProducts]);
 
   const pageTitle = "Shop Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits | Monday Morning";
-  const pageDescription = "Shop the largest curated NA drinks selection in San Diego. 500+ non-alcoholic beers, wines, spirits, mocktails and functional drinks. Taste before you buy, fast local delivery, nationwide shipping.";
+  const pageDescription = "Shop the largest curated NA drinks selection in San Diego. 500+ non-alcoholic beers, wines, spirits, mocktails and functional drinks. Try before you commit, fast local delivery, nationwide shipping.";
   const canonicalUrl = getCanonicalUrl("/shop");
 
   return (
@@ -156,7 +156,7 @@ const ShopPage = () => {
                 Shop Non-Alcoholic <span className="font-script text-gold text-[1.15em] leading-none">Drinks</span>
               </h1>
               <p className="font-sans text-lg lg:text-xl text-forest/70 max-w-2xl mx-auto">
-                500+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room. Taste before you buy, get fast local delivery, or ship nationwide.
+                500+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room. Try before you commit, get fast local delivery, or ship nationwide.
               </p>
             </div>
           </div>

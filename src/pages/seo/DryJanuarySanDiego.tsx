@@ -15,7 +15,7 @@ const DryJanuarySanDiego = () => (
     eyebrow="Dry January 2027 ✦ San Diego"
     h1="Dry January in San Diego, the 31-day plan"
     subhead="January 1 to 31, 2027. Thirty-one days off alcohol in the easiest city in America to do it. Here is how to stock up, where to drink, and how to actually finish the month."
-    tldr="Dry January 2027 runs Friday, January 1 through Sunday, January 31. In San Diego, the easiest way to do it is to stock your fridge with non-alcoholic beer, wine and spirits before New Year's, then swap your usual rituals instead of skipping them. Monday Morning has two non-alcoholic bottle shops with tasting bars, in Pacific Beach (1854 Garnet Ave, with a lounge that seats 25) and Ocean Beach (4967 Newport Ave), where you can sample 500+ alcohol-free drinks before you buy."
+    tldr="Dry January 2027 runs Friday, January 1 through Sunday, January 31. In San Diego, the easiest way to do it is to stock your fridge with non-alcoholic beer, wine and spirits before New Year's, then swap your usual rituals instead of skipping them. Monday Morning has two non-alcoholic bottle shops with tasting bars, in Pacific Beach (1854 Garnet Ave, with a lounge that seats 25) and Ocean Beach (4967 Newport Ave), where you can try before you commit: tastes of NA spirits and functional drinks, beer by the single can, and wine flight nights."
     heroImage={`${SITE_URL}/images/pacific-beach-location.jpg`}
     ctaPrimary={{ label: "Find a tasting bar", href: "/locations" }}
     ctaSecondary={{ label: "Shop NA drinks", href: "/shop" }}
@@ -38,7 +38,7 @@ const DryJanuarySanDiego = () => (
               San Diego makes that space easy to fill. Mornings are the best part of the day here, and a clear head makes them
               better. The beach, the trails and the patios are all still there, you just bring a different can. And the
               non-alcoholic scene here has grown up fast. More bars and breweries pour an NA option now, and there are dedicated
-              non-alcoholic bottle shops where you can taste before you buy. ABC 10News just ran a feature on{" "}
+              non-alcoholic bottle shops where you can try before you commit. ABC 10News just ran a feature on{" "}
               <Link to="/press">San Diego's growing nonalcoholic scene</Link>.
             </p>
             <p>
@@ -96,7 +96,7 @@ const DryJanuarySanDiego = () => (
         body: (
           <>
             <p>
-              Every one of these is on our shelves right now. You can taste them at either tasting bar before you commit.
+              Every one of these is on our shelves right now. Grab a single beer, ask for a taste of the spirits, or try the wines at a flight night before you commit.
             </p>
             <ol>
               <li>
@@ -205,7 +205,7 @@ const DryJanuarySanDiego = () => (
       {
         question: "Can I try non-alcoholic drinks before I buy them?",
         answer:
-          "Yes. Both Monday Morning shops have a tasting bar, so you can sample NA beer, wine or spirits before you buy a bottle. It is the fastest way to find what you like for Dry January.",
+          "Yes. Both Monday Morning shops have a tasting bar where staff pour tastes of NA spirits and functional drinks. Beer is sold by the single can so you can try one before a pack, and NA wine gets its own flight nights. It is the fastest way to find what you like for Dry January.",
       },
       {
         question: "Do I have to be sober to shop at a non-alcoholic bottle shop?",

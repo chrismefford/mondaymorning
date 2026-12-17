@@ -82,7 +82,7 @@ const NADrinksForRelaxation = () => (
               <li><strong>Alice Mushrooms Nightcap.</strong> Mushroom chocolate for the deepest wind-down.</li>
             </ol>
             <p>
-              Want to try before you commit? Every bottle on this list is open at our <Link to="/locations">North Park and Ocean Beach tasting rooms</Link>.
+              Want to try before you commit? Ask for a taste at our <Link to="/locations">Pacific Beach and Ocean Beach tasting bars</Link>.
             </p>
           </>
         ),
@@ -109,7 +109,7 @@ const NADrinksForRelaxation = () => (
       { question: "Can I drink them with food?", answer: "Yes. Kava actually pairs well with light food, and most botanical blends are designed for the cocktail hour. Avoid heavy fat right before kava if you want a faster onset." },
       { question: "What is the difference between kava and CBD drinks?", answer: "Kava acts on GABA receptors and produces a more noticeable mood shift. CBD acts on the endocannabinoid system and is subtler. We stock both. Kava is closer to the alcohol substitute experience." },
       { question: "Are these drinks legal everywhere?", answer: "Kava, adaptogens, and the botanical blends we carry are legal in all 50 states. CBD products may have additional state-level rules. Check labeling on individual products." },
-      { question: "Where can I buy them in San Diego?", answer: "Monday Morning carries all of them in store at our North Park and Ocean Beach tasting rooms, plus online with national shipping. Sample any of them before you commit." },
+      { question: "Where can I buy them in San Diego?", answer: "Monday Morning carries all of them in store at our Pacific Beach and Ocean Beach shops, plus online with national shipping. Ask for a taste before you commit." },
     ]}
     relatedLinks={[
       { label: "Functional Mocktails and Adaptogens", href: "/functional-mocktails-adaptogens", description: "Recipes that build kava and adaptogens into cocktails." },

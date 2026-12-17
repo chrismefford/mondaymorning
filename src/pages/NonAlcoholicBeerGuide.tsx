@@ -49,7 +49,7 @@ const faqs = [
   {
     question: "Where can I buy non-alcoholic beer in San Diego?",
     answer:
-      "Monday Morning carries the largest selection of non-alcoholic beer in San Diego. Visit us at 1854 Garnet Ave in Pacific Beach or 4967 Newport Ave in Ocean Beach. You can sample anything at our tasting bar before buying. We also ship our full catalog online across the US.",
+      "Monday Morning carries the largest selection of non-alcoholic beer in San Diego. Visit us at 1854 Garnet Ave in Pacific Beach or 4967 Newport Ave in Ocean Beach. Buy a single can of any beer to try it before you commit to a pack. We also ship our full catalog online across the US.",
   },
   {
     question: "How should I store non-alcoholic beer?",
@@ -212,7 +212,7 @@ const NonAlcoholicBeerGuide = () => {
                   Pay attention to ABV. Most NA beers are 0.5% or under. If you need 0.0% exactly for medical, religious, or personal reasons, filter specifically for that. We always label 0.0% products clearly.
                 </p>
                 <p>
-                  When in doubt, come taste. Both our San Diego locations have a full tasting bar. Sample before you commit. Our staff will guide you through the options without any pressure or judgment.
+                  When in doubt, buy a single. Both our San Diego shops sell beer by the can, so you can try one before you commit to a pack. Our staff will guide you through the options without any pressure or judgment.
                 </p>
               </div>
 
@@ -411,7 +411,7 @@ const NonAlcoholicBeerGuide = () => {
               Ready to Find Your Beer?
             </h2>
             <p className="font-sans text-forest/70 mb-8 max-w-lg mx-auto">
-              Shop our full non-alcoholic beer collection online or visit us in San Diego to taste before you buy.
+              Shop our full non-alcoholic beer collection online or visit us in San Diego to grab singles and try before you commit.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link to="/collections/na-beer">

@@ -104,7 +104,7 @@ const BestNonAlcoholicStouts = () => (
         body: (
           <>
             <p>
-              Monday Morning carries Bravus, Mash Gang, Go Brewing, and a rotating selection of indie NA stouts at our Pacific Beach and Ocean Beach tasting rooms. We will pour you a sample before you commit. The staff knows the rotation cold.
+              Monday Morning carries Bravus, Mash Gang, Go Brewing, and a rotating selection of indie NA stouts at our Pacific Beach and Ocean Beach tasting rooms. Grab a single can to try before you commit to a pack. The staff knows the rotation cold.
             </p>
             <p>
               We ship the full lineup nationally as well. <a href="/collections/na-beer">Shop the NA beer collection</a>, or read the broader <a href="/non-alcoholic-beer-guide">non-alcoholic beer guide</a> for context on every style we carry.

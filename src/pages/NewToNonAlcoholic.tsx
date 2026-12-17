@@ -293,7 +293,7 @@ const NewToNonAlcoholic = () => {
                 </h2>
                 <div className="space-y-5 font-sans text-base text-foreground/80 leading-relaxed">
                   <p>
-                    The easiest way to start is to taste. At both of our San Diego locations, we have a full tasting bar where you can sample before you commit to anything. Walk in, tell us where you are in your non-alcoholic journey, and we will guide you.
+                    The easiest way to start is to try before you commit. At both of our San Diego shops, staff pour tastes of NA spirits and functional drinks, beer comes in singles, and NA wine gets its own flight nights. Walk in, tell us where you are in your non-alcoholic journey, and we will guide you.
                   </p>
                   <p>
                     No pressure. No judgment. No need to justify your reasons. Everyone walks out with something they love.

@@ -245,7 +245,7 @@ const About = () => {
                 Two rooms, <span className="font-script text-gold text-[1.2em] leading-none">one idea.</span>
               </h2>
               <p className="font-sans text-base lg:text-lg text-muted-foreground">
-                Every bottle is open to taste before you buy. No guessing, no pressure.
+                Taste NA spirits and functional drinks at the bar, try beer by the single, and catch our wine flight nights. No guessing, no pressure.
               </p>
             </div>
 

@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     question: "Where can I buy zero-proof drinks in San Diego?",
-    answer: "Monday Morning Bottle Shop has the largest curated selection of zero-proof drinks in San Diego. Visit our tasting rooms in Pacific Beach (1854 Garnet Ave) or Ocean Beach (4967 Newport Ave) to sample before you buy. We also ship online across most US states."
+    answer: "Monday Morning Bottle Shop has the largest curated selection of zero-proof drinks in San Diego. Visit our tasting rooms in Pacific Beach (1854 Garnet Ave) or Ocean Beach (4967 Newport Ave) to taste NA spirits and functional drinks before you buy. We also ship online across most US states."
   },
   {
     question: "What is the best zero-proof drink for beginners?",
@@ -626,7 +626,7 @@ const ZeroProofMeaning = () => {
                   </blockquote>
 
                   <p>
-                    If you are in San Diego, Monday Morning is the easiest place to explore zero-proof. Our tasting rooms let you sample anything before committing, and our staff can guide you based on your flavor preferences.
+                    If you are in San Diego, Monday Morning is the easiest place to explore zero-proof. Our tasting bars pour tastes of NA spirits and functional drinks before you commit, and our staff can guide you based on your flavor preferences.
                   </p>
                 </div>
               </div>
@@ -697,7 +697,7 @@ const ZeroProofMeaning = () => {
                 {[
                   { step: "01", action: "Match your taste", detail: "Love IPAs? Start with NA IPAs. Love gin and tonics? Start with a zero-proof gin. Start with what is familiar." },
                   { step: "02", action: "Stock your fridge", detail: "Having great options at home makes the swap effortless. You will not reach for alcohol if something better is already cold." },
-                  { step: "03", action: "Sample before buying", detail: "Visit our San Diego tasting rooms to try anything before committing. Taste is personal, and exploration is part of the fun." },
+                  { step: "03", action: "Try before committing", detail: "Taste NA spirits and functional drinks at our San Diego tasting bars, or buy a single beer before a pack. Taste is personal, and exploration is part of the fun." },
                 ].map((step) => (
                   <div key={step.step} className="border-2 border-forest/10 bg-background p-5">
                     <p className="font-sans text-xs font-bold text-gold uppercase tracking-widest mb-2">{step.step}</p>
@@ -765,7 +765,7 @@ const ZeroProofMeaning = () => {
                     image: functionalWellness
                   },
                   {
-                    title: "Sample NA Wine",
+                    title: "Try NA Wine",
                     desc: "Sparkling NA wines are often the easiest entry point in this category. The effervescence and acidity make them immediately satisfying. Still reds and whites are improving rapidly.",
                     link: "/collections/na-wine",
                     image: naWineCheers
@@ -778,7 +778,7 @@ const ZeroProofMeaning = () => {
                   },
                   {
                     title: "Visit Our Tasting Room",
-                    desc: "The best way to start is to taste. Come to Monday Morning in Pacific Beach or Ocean Beach and sample anything that interests you. Our team will guide your selections.",
+                    desc: "The best way to start is to taste. Come to Monday Morning in Pacific Beach or Ocean Beach and taste the NA spirits and functional drinks that interest you. Our team will guide your selections.",
                     link: "/locations",
                     image: gardenPartyToast
                   },

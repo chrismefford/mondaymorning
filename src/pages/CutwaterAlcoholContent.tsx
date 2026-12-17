@@ -61,7 +61,7 @@ const faqs = [
   },
   {
     question: "Where can I find non-alcoholic alternatives to canned cocktails in San Diego?",
-    answer: "Monday Morning Bottle Shop has the largest curated selection of non-alcoholic drinks in San Diego, including NA canned cocktails, zero-proof spirits, NA beer, and more. Visit our tasting rooms in Pacific Beach (1854 Garnet Ave) or Ocean Beach (4967 Newport Ave) to sample before you buy."
+    answer: "Monday Morning Bottle Shop has the largest curated selection of non-alcoholic drinks in San Diego, including NA canned cocktails, zero-proof spirits, NA beer, and more. Visit our tasting rooms in Pacific Beach (1854 Garnet Ave) or Ocean Beach (4967 Newport Ave) to taste NA spirits and functional drinks before you buy."
   },
   {
     question: "Do non-alcoholic cocktails have any alcohol in them?",
