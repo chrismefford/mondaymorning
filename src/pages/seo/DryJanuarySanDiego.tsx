@@ -148,7 +148,7 @@ const DryJanuarySanDiego = () => (
           <>
             <p>
               Dry January is a lot easier when you have somewhere to go. Both Monday Morning shops are non-alcoholic bars as much
-              as bottle shops: pull up a seat at the tasting bar, try anything on the wall, and order a Vibation, our house
+              as bottle shops: pull up a seat at the tasting bar, taste NA spirits and functional drinks, and order a Vibation, our house
               alcohol-free cocktail. Everything we pour and sell is non-alcoholic, so there is nothing to resist.
             </p>
             <h3>Pacific Beach: the lounge</h3>

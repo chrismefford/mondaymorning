@@ -46,7 +46,7 @@ const BestNonAlcoholicStouts = () => (
               Bravus is one of the most established NA only breweries in the United States, and their Oatmeal Stout is the bottle we sell more of than any other dark NA beer. It pours a deep brown, throws a tan head, and tastes the way an oatmeal stout should: smooth, slightly sweet, with chocolate and coffee on the finish.
             </p>
             <p>
-              At under 80 calories a can and less than 0.5% ABV, it is the best ratio of "actual stout experience" to "calorie cost" on the shelf. We pour it cellar temperature, around 50 degrees, in a tulip glass. That extra ten degrees over fridge cold matters for dark beer.
+              At under 80 calories a can and less than 0.5% ABV, it is the best ratio of "actual stout experience" to "calorie cost" on the shelf. Serve it at cellar temperature, around 50 degrees, in a tulip glass. That extra ten degrees over fridge cold matters for dark beer.
             </p>
           </>
         ),

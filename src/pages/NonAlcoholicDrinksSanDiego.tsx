@@ -73,7 +73,7 @@ const NonAlcoholicDrinksSanDiego = () => {
                 Non-Alcoholic Drinks in San Diego
               </h1>
               <p className="font-sans text-lg text-cream/80 max-w-2xl mb-4 leading-relaxed">
-                Monday Morning is San Diego's dedicated non-alcoholic bottle shop. We stock over 500 zero-proof beers, wines, spirits, and functional drinks. Walk into our Pacific Beach or Ocean Beach locations and try anything on the shelf before you buy. Prefer to shop from home? Our full catalog is available online with fast shipping.
+                Monday Morning is San Diego's dedicated non-alcoholic bottle shop. We stock over 500 zero-proof beers, wines, spirits, and functional drinks. Walk into our Pacific Beach or Ocean Beach locations and try before you commit: tastes of NA spirits and functional drinks, beer by the single can, and wine flight nights. Prefer to shop from home? Our full catalog is available online with fast shipping.
               </p>
 
               <div className="flex flex-wrap gap-4 mt-8">

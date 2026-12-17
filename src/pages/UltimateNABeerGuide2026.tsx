@@ -572,7 +572,7 @@ const UltimateNABeerGuide2026 = () => {
                 existing brands reformulate.
               </p>
               <p>
-                Want to try anything in this guide before you commit to a
+                Want to try a beer from this guide before you commit to a
                 six-pack? Visit our{" "}
                 <Link to="/locations" className="text-brand-green underline hover:text-gold">
                   Pacific Beach or Ocean Beach tasting rooms

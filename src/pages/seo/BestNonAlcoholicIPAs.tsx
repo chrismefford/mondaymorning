@@ -5,12 +5,12 @@ import { SITE_URL } from "@/lib/seo";
 const BestNonAlcoholicIPAs = () => (
   <AuthorityPage
     title="Best Non-Alcoholic IPAs of 2026: 20+ NA IPAs Ranked | Monday Morning"
-    description="The best non-alcoholic IPAs of 2026, tasted and ranked. West Coast, hazy, double and tropical NA IPAs from the San Diego bottle shop that pours every NA IPA on the market."
+    description="The best non-alcoholic IPAs of 2026, tasted and ranked. West Coast, hazy, double and tropical NA IPAs from San Diego's largest non-alcoholic bottle shop."
     path="/best-non-alcoholic-ipas"
     ogImage={`${SITE_URL}/og-best-non-alcoholic-ipas.jpg`}
     eyebrow="NA Beer Cluster"
     h1="The best non-alcoholic IPAs of 2026"
-    subhead="We pour every NA IPA on the market across our two San Diego tasting rooms. These are the ones that hold up against actual craft IPA, ranked by style."
+    subhead="Our team tastes every NA IPA we can get our hands on at our two San Diego shops. These are the ones that hold up against actual craft IPA, ranked by style."
     tldr="The best non-alcoholic IPAs of 2026 come from craft makers who treat NA brewing as its own discipline. Top picks: Beaglepuss Inverse IPA (West Coast), FLVR! Citra Haze (hazy), Go Brewing Sunshine State (tropical), Below Brew Co. Wild Juice Chase (lower bitterness), and Mash Gang Journey Juice (UK indie hazy). Skip the supermarket NA IPAs from legacy brewers, the craft category is where the flavor is. Expect to pay $4 to $6 per can."
     heroImage={`${SITE_URL}/og-best-non-alcoholic-ipas.jpg`}
     ctaPrimary={{ label: "Shop NA IPAs", href: "/collections/na-beer" }}
@@ -110,7 +110,7 @@ const BestNonAlcoholicIPAs = () => (
         body: (
           <>
             <p>
-              Our two San Diego tasting rooms pour every NA beer that comes through the door. Customers and staff taste blind. We rank on three criteria: flavor accuracy to the alcoholic style, drinkability across a full pint, and how often customers come back to buy a second time.
+              Our team tastes every NA beer that comes through the door, often blind. We rank on three criteria: flavor accuracy to the alcoholic style, drinkability across a full pint, and how often customers come back to buy a second time.
             </p>
             <p>
               For the full breakdown across every NA beer style, see our <Link to="/blog/ultimate-non-alcoholic-beer-guide-2026">ultimate NA beer guide for 2026</Link>.

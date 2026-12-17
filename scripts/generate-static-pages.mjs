@@ -970,7 +970,7 @@ function generateNADrinksSanDiegoBody() {
     <section>
       <h1>Non-Alcoholic Drinks in San Diego</h1>
       ${img("beach-bonfire-beers", "Friends enjoying non-alcoholic drinks at a San Diego beach bonfire", 'width="1200" height="600" ')}
-      <p>Monday Morning is San Diego's dedicated non-alcoholic bottle shop. We stock over 500 zero-proof beers, wines, spirits, and functional drinks. Walk into our Pacific Beach or Ocean Beach locations and try anything on the shelf before you buy. Prefer to shop from home? Our full catalog is available online with fast shipping.</p>
+      <p>Monday Morning is San Diego's dedicated non-alcoholic bottle shop. We stock over 500 zero-proof beers, wines, spirits, and functional drinks. Walk into our Pacific Beach or Ocean Beach locations and try before you commit: tastes of NA spirits and functional drinks, beer by the single can, and wine flight nights. Prefer to shop from home? Our full catalog is available online with fast shipping.</p>
       <a href="/collections/all">Shop Online</a>
       <a href="/locations">Visit Our San Diego Locations</a>
     </section>

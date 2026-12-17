@@ -114,7 +114,7 @@ const BestNonAlcoholicLagers = () => (
         body: (
           <>
             <p>
-              Monday Morning carries Capacity, FLVR!, Go Brewing, Below Brew Co., UNLTD, and a rotating selection of NA lagers and pilsners at our Pacific Beach and Ocean Beach tasting rooms. We will pour you tasters of two or three side by side so you can pick the right one.
+              Monday Morning carries Capacity, FLVR!, Go Brewing, Below Brew Co., UNLTD, and a rotating selection of NA lagers and pilsners at our Pacific Beach and Ocean Beach tasting rooms. Grab singles of two or three and compare them at home so you can pick the right one.
             </p>
             <p>
               We ship the full NA lager lineup nationally. <a href="/collections/na-beer">Shop the NA beer collection</a>, or read the broader <a href="/non-alcoholic-beer-guide">non-alcoholic beer guide</a> for the full picture.
