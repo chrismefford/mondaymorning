@@ -80,7 +80,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
       "Live music",
       "Events and private bookings",
       "Mixology classes",
-      "In-store sampling",
+      "Tastes of NA spirits and functional drinks",
     ],
     comingSoon: ["Draft beer"],
     streetAddress: "1854 Garnet Ave",
@@ -113,7 +113,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     tagline: "Beachside bottle shop, one block from the sand",
     intro: [
       "Ocean Beach is our beach shop, one block from the water on Newport Ave. This one leans all the way into the OB energy: chill, barefoot, alcohol-free.",
-      "Grab a sunset kava slushie, sample your way through the wall, and take a few NA cans down to the sand. Drinking differently on the beach, no hangover required.",
+      "Grab a sunset kava slushie, taste a few NA spirits, and take some cans down to the sand. Drinking differently on the beach, no hangover required.",
     ],
     highlights: [
       "Curated non-alcoholic beer, wine, spirits, and functional drinks",
@@ -124,7 +124,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
       "One block from the beach",
       "Sunset kava slushies",
       "On the Wednesday OB Farmers Market strip",
-      "In-store sampling",
+      "Tastes of NA spirits and functional drinks",
       "Beach-day cans to go",
     ],
     comingSoon: ["Draft beer"],

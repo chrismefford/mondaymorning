@@ -656,7 +656,7 @@ const CutwaterAlcoholContent = () => {
               <div className="grid sm:grid-cols-3 gap-5 my-10">
                 {[
                   { step: "01", action: "Match the flavor", detail: "Love Cutwater Margaritas? Start with an NA margarita. Love the Gin & Tonic? Try a zero-proof G&T. Begin with what you already know." },
-                  { step: "02", action: "Sample first", detail: "Visit our San Diego tasting rooms to try non-alcoholic cocktails before buying a full pack. Taste is personal, and sampling eliminates guesswork." },
+                  { step: "02", action: "Try a single first", detail: "Grab a single can of a non-alcoholic cocktail at our San Diego shops before buying a full pack. Taste is personal, and a single takes out the guesswork." },
                   { step: "03", action: "Stock your cooler", detail: "Keep NA canned cocktails in your fridge alongside your regular options. Having a choice available makes it easy to alternate or switch entirely." },
                 ].map((s) => (
                   <div key={s.step} className="border-2 border-forest/10 bg-cream p-5">

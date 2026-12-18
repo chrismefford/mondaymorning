@@ -159,8 +159,8 @@ const DryJanuarySanDiego = () => (
             </p>
             <h3>Ocean Beach: the beach shop</h3>
             <p>
-              <Link to="/locations/ocean-beach">4967 Newport Ave</Link>, one block from the sand. Sample your way through the
-              wall, grab a sunset kava slushie, and take a few NA cans down to the beach.
+              <Link to="/locations/ocean-beach">4967 Newport Ave</Link>, one block from the sand. Taste a few NA spirits,
+              grab a sunset kava slushie, and take some cans down to the beach.
             </p>
             <p>
               Check each shop page for current hours, and watch <Link to="/events">our events page</Link> for January tastings
