@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/seo";
 // how-to lives at /dry-january-guide and links here. Every product below was in
 // stock on 2026-12-16; swap any that sell through. No January events or deals are
 // promised here: those go on /events when they're set.
+// The 19% stat is from Dry Atlas's free article (published 2026-11-05), YouGov Oct 14-15 2026, n=1,149.
 const DryJanuarySanDiego = () => (
   <AuthorityPage
     title="Dry January in San Diego (2027): A 31-Day Plan | Monday Morning"
@@ -33,6 +34,15 @@ const DryJanuarySanDiego = () => (
               Most of the country does Dry January in the dark, in the cold, on the couch. You get to do it in the mid-60s with a
               sunset every night. That matters more than you think, because the hard part of Dry January is never the drink. It
               is the empty space where the drink used to be: the after-work beer, the Friday wine, the Sunday game.
+            </p>
+            <p>
+              You will not be doing it alone. 19% of U.S. adults 21 and over plan a Dry January in 2027, and 41% of those
+              planners expect to drink alcohol alternatives during the month, according to an October 2026 YouGov survey of
+              1,149 adults for{" "}
+              <a href="https://dryatlas.com/articles/dry-january-holiday-alcohol-alternatives/" target="_blank" rel="noopener noreferrer">
+                Dry Atlas
+              </a>
+              .
             </p>
             <p>
               San Diego makes that space easy to fill. Mornings are the best part of the day here, and a clear head makes them
@@ -191,6 +201,11 @@ const DryJanuarySanDiego = () => (
         question: "When is Dry January 2027?",
         answer:
           "Dry January 2027 starts Friday, January 1 and ends Sunday, January 31. Stock your fridge with non-alcoholic drinks before New Year's so day one is easy.",
+      },
+      {
+        question: "How many people do Dry January?",
+        answer:
+          "19% of U.S. adults 21 and over plan a Dry January in 2027, and 41% of those planners expect to drink alcohol alternatives during the month, according to an October 2026 YouGov survey of 1,149 adults for Dry Atlas (dryatlas.com).",
       },
       {
         question: "Where can I buy non-alcoholic drinks in San Diego for Dry January?",
