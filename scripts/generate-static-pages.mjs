@@ -2437,23 +2437,50 @@ async function main() {
     console.log(`  ${icon} ${route.path} → ${route.title.substring(0, 60)}...`);
   }
 
-  // Retired blog posts: static redirect stubs. This host ignores _redirects and
-  // vercel.json, so an instant meta refresh plus a canonical to the target is the
-  // closest thing to a 301 that Google honors.
-  for (const [slug, target] of Object.entries(RETIRED_BLOG_POSTS)) {
+  // Static redirect stubs. This host ignores public/_redirects and vercel.json, so
+  // an instant meta refresh plus a canonical to the target is the closest thing to
+  // a 301 that Google honors. Never overwrites a real prerendered page.
+  const appRoutes = new Set(
+    [...readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/App.tsx"), "utf-8")
+      .matchAll(/path="([^"]+)"/g)].map((m) => m[1])
+  );
+  let stubCount = 0;
+  const writeRedirectStub = (fromPath, target) => {
+    const file = join(DIST, fromPath, "index.html");
+    if (existsSync(file) || appRoutes.has(fromPath)) return;
     const to = `${SITE_URL}${target}`;
-    const dir = join(DIST, "blog", slug);
-    mkdirSync(dir, { recursive: true });
+    mkdirSync(join(DIST, fromPath), { recursive: true });
     writeFileSync(
-      join(dir, "index.html"),
+      file,
       `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | Monday Morning</title>` +
         `<link rel="canonical" href="${to}">` +
         `<meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script>` +
-        `</head><body><p>This post has moved: <a href="${to}">${to}</a></p></body></html>`,
+        `</head><body><p>This page has moved: <a href="${to}">${to}</a></p></body></html>`,
       "utf-8"
     );
+    stubCount++;
+  };
+
+  // 1. Retired blog posts (src/data/retiredBlogPosts.ts).
+  for (const [slug, target] of Object.entries(RETIRED_BLOG_POSTS)) {
+    writeRedirectStub(`/blog/${slug}`, target);
     console.log(`  ↪ /blog/${slug} → ${target}`);
   }
+  // 2. Exact-path 301s from public/_redirects (wildcards and anchors skipped;
+  //    a source that is a live app route, like /wholesale, is left alone).
+  for (const line of readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/_redirects"), "utf-8").split("\n")) {
+    const [from, to, code] = line.trim().split(/\s+/);
+    if (!from || from.startsWith("#") || code !== "301") continue;
+    if (!/^\/[a-z0-9\-\/]+$/i.test(from) || !to.startsWith("/")) continue;
+    writeRedirectStub(from, to);
+  }
+  // 3. Old Shopify URLs: /blogs/news/<slug> and /products/<handle>.
+  writeRedirectStub("/blogs", "/blog");
+  writeRedirectStub("/blogs/news", "/blog");
+  for (const post of blogPosts) writeRedirectStub(`/blogs/news/${post.slug}`, `/blog/${post.slug}`);
+  for (const [slug, target] of Object.entries(RETIRED_BLOG_POSTS)) writeRedirectStub(`/blogs/news/${slug}`, target);
+  for (const p of products) if (p && p.handle) writeRedirectStub(`/products/${p.handle}`, `/product/${p.handle}`);
+  console.log(`  ↪ ${stubCount} redirect stubs written`);
 
   // Generate 404.html
   const notFoundRoute = {
