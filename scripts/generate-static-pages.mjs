@@ -24,6 +24,13 @@ import { dirname } from "path";
 const DIST = join(process.cwd(), "dist");
 const SITE_NAME = "Monday Morning Bottle Shop";
 const SITE_URL = "https://mondaymorning-af.com";
+
+// Retired blog posts: one source of truth in src/data/retiredBlogPosts.ts
+// (slug -> redirect target). Parsed here so the build and the app never drift.
+const RETIRED_BLOG_POSTS = Object.fromEntries(
+  [...readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/data/retiredBlogPosts.ts"), "utf-8")
+    .matchAll(/^\s*"([a-z0-9-]+)":\s*"(\/[^"]*)",?\s*$/gm)].map((m) => [m[1], m[2]])
+);
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-monday-morning.png`;
 
 // ── Location data ───────────────────────────────────────────────────
@@ -326,7 +333,7 @@ async function fetchAllBlogPosts() {
   }
 
   try {
-    const url = `${supabaseUrl}/rest/v1/blog_posts?select=id,title,slug,excerpt,featured_image,published_at,created_at,content&order=published_at.desc.nullslast,created_at.desc`;
+    const url = `${supabaseUrl}/rest/v1/blog_posts?select=id,title,slug,excerpt,featured_image,published_at,created_at,updated_at,content&order=published_at.desc.nullslast,created_at.desc`;
     const res = await fetch(url, {
       headers: {
         apikey: supabaseKey,
@@ -339,10 +346,7 @@ async function fetchAllBlogPosts() {
     // Sanitize at the source so every downstream use (schema, meta, body, index)
     // gets brand-clean title + excerpt.
     // Retired posts (see src/data/retiredBlogPosts.ts) stay out of the sitemap + prerender.
-    const RETIRED = new Set([
-      "the-lab-opening-non-alcoholic-contract-brewing-san-marcos",
-      "non-alcoholic-brewery-taproom-san-marcos",
-    ]);
+    const RETIRED = new Set(Object.keys(RETIRED_BLOG_POSTS));
     return posts.filter((p) => !RETIRED.has(p.slug)).map((p) => ({
       ...p,
       title: cleanBlogTitle(p.title),
@@ -470,7 +474,8 @@ function blogPostSchema(post) {
     headline: post.title,
     description: truncate(post.excerpt || "", 160),
     url: `${SITE_URL}/blog/${post.slug}`,
-    datePublished: post.published_at,
+    datePublished: post.published_at || post.created_at,
+    dateModified: post.updated_at || post.published_at || post.created_at,
     image: post.featured_image || DEFAULT_OG_IMAGE,
     author: { "@type": "Organization", name: SITE_NAME },
     publisher: {
@@ -2202,6 +2207,7 @@ function buildBlogRoutes(posts) {
       title,
       description,
       ogImage,
+      lastmod: post.updated_at || post.published_at || post.created_at,
       schema: [organizationSchema, blogPostSchema(post), ...(faq ? [faq] : [])],
     };
   });
@@ -2345,7 +2351,8 @@ function generateSitemap(allRoutes) {
     const loc = `${SITE_URL}${route.path === "/" ? "" : route.path}`;
     xml += `  <url>\n`;
     xml += `    <loc>${loc}</loc>\n`;
-    xml += `    <lastmod>${now}</lastmod>\n`;
+    // Blog posts carry their real last-edit date; build time for everything else.
+    xml += `    <lastmod>${route.lastmod ? new Date(route.lastmod).toISOString() : now}</lastmod>\n`;
     xml += `    <changefreq>${getChangefreq(route.path)}</changefreq>\n`;
     xml += `    <priority>${getPriority(route.path)}</priority>\n`;
     xml += `  </url>\n`;
@@ -2428,6 +2435,24 @@ async function main() {
       ? "📂"
       : "✅";
     console.log(`  ${icon} ${route.path} → ${route.title.substring(0, 60)}...`);
+  }
+
+  // Retired blog posts: static redirect stubs. This host ignores _redirects and
+  // vercel.json, so an instant meta refresh plus a canonical to the target is the
+  // closest thing to a 301 that Google honors.
+  for (const [slug, target] of Object.entries(RETIRED_BLOG_POSTS)) {
+    const to = `${SITE_URL}${target}`;
+    const dir = join(DIST, "blog", slug);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, "index.html"),
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | Monday Morning</title>` +
+        `<link rel="canonical" href="${to}">` +
+        `<meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script>` +
+        `</head><body><p>This post has moved: <a href="${to}">${to}</a></p></body></html>`,
+      "utf-8"
+    );
+    console.log(`  ↪ /blog/${slug} → ${target}`);
   }
 
   // Generate 404.html

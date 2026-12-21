@@ -10,6 +10,12 @@
 export const RETIRED_BLOG_POSTS: Record<string, string> = {
   "the-lab-opening-non-alcoholic-contract-brewing-san-marcos": "/locations",
   "non-alcoholic-brewery-taproom-san-marcos": "/locations",
+  // 2026-12-20: four legacy imports with template slugs ("blog-post-title-one-...").
+  // Google had indexed at least one; each points to the closest live page.
+  "blog-post-title-one-cn935-2gb9j": "/about",
+  "blog-post-title-one-cn935-fg3l2": "/about",
+  "blog-post-title-one-cn935-s3eap": "/dry-january-san-diego",
+  "blog-post-title-one-cn935-zbrdw": "/shop",
 };
 
 export const isRetiredBlogPost = (slug?: string | null) =>
