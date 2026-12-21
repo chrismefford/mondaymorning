@@ -175,7 +175,6 @@ Deno.serve(async (req) => {
             text: payload.text,
             purpose: payload.purpose ?? (queue === "auth_emails" ? "auth" : "transactional"),
             label: payload.label,
-            external_id: payload.external_id,
             idempotency_key: payload.idempotency_key ?? `${queue}:${msg.msg_id}`,
             unsubscribe_token: payload.unsubscribe_token,
           },
