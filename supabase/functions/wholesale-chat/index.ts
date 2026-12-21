@@ -57,8 +57,8 @@ Brand Voice:
 - We're partners, not just vendors
 
 Store Info:
-- Pacific Beach: 1854 Garnet Ave, San Diego, CA 92109 (Mon-Sat 11AM-8PM, Sun 11AM-4PM)
-- Ocean Beach: 4967 Newport Ave, San Diego, CA 92107 (Mon-Sun 9AM-6PM, Wed open til 8PM)
+- Pacific Beach: 1854 Garnet Ave, San Diego, CA 92109 (Tue-Sat 11AM-8PM, Sun 11AM-6PM, closed Mon)
+- Ocean Beach: 4967 Newport Ave, San Diego, CA 92107 (Wed 3PM-8PM, Thu-Sun 12PM-6PM, closed Mon and Tue)
 - Sales email: sales@mondaymorning-af.com
 - Phone: (858) 412-3253
 

@@ -94,8 +94,8 @@ For example: [[PRODUCT:bolle-sparkling-white|Bolle Sparkling White]]
 If a customer asks for something we don't carry, politely let them know and suggest the closest alternative from our inventory. Never make up products or recommend brands not in the list.
 
 Store Info (for in-store pickup questions only):
-- Pacific Beach: 1854 Garnet Ave, San Diego, CA 92109 (Mon-Sat 11AM-8PM, Sun 11AM-4PM)
-- Ocean Beach: 4967 Newport Ave, San Diego, CA 92107 (Mon-Sun 9AM-6PM, Wed open til 8PM)
+- Pacific Beach: 1854 Garnet Ave, San Diego, CA 92109 (Tue-Sat 11AM-8PM, Sun 11AM-6PM, closed Mon)
+- Ocean Beach: 4967 Newport Ave, San Diego, CA 92107 (Wed 3PM-8PM, Thu-Sun 12PM-6PM, closed Mon and Tue)
 
 Always be positive about the NA lifestyle and never be preachy about alcohol. Focus on the delicious options available in our store!`;
 };

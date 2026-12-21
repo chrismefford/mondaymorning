@@ -46,7 +46,7 @@ const BestNABarsSanDiego = () => (
               <strong>Pacific Beach:</strong> 1854 Garnet Ave. Two minutes from the boardwalk. 500+ non-alcoholic drinks across beer, wine, spirits, and functional. At the tasting bar we pour tastes of NA spirits and functional drinks to help you find your thing. Beer comes by the single can, so you can try one before you commit to a pack, and wine has regular flight nights. Open Tue to Sat 11am to 8pm, Sun 11am to 6pm. Closed Monday (open by appointment for industry).
             </p>
             <p>
-              <strong>Ocean Beach:</strong> 4967 Newport Ave. Same selection, same tasting program, with a slightly more local crowd and easier parking. Open Wed 4pm to 8pm, Thu to Sun 12pm to 6pm. Closed Monday and Tuesday.
+              <strong>Ocean Beach:</strong> 4967 Newport Ave. Same selection, same tasting program, with a slightly more local crowd and easier parking. Open Wed 3pm to 8pm, Thu to Sun 12pm to 6pm. Closed Monday and Tuesday.
             </p>
             <p>
               See both <Link to="/locations">store locations</Link> for details and hours.

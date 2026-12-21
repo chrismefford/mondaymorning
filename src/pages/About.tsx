@@ -58,7 +58,7 @@ const About = () => {
       slug: "ocean-beach",
       blurb: "A laid-back bottle shop one block from the beach. Grab your Vibations for a beach day and a little more salt air.",
       address: "4967 Newport Ave, San Diego, CA 92107",
-      hours: "Wed 4pm to 8pm, Thu to Sun 12pm to 6pm",
+      hours: "Wed 3pm to 8pm, Thu to Sun 12pm to 6pm",
       image: "/hero/beach.webp",
       href: "/locations",
     },

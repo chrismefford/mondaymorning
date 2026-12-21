@@ -60,7 +60,7 @@ const NonAlcoholicBarHillcrest = () => (
             </p>
             <h3>Ocean Beach, 4967 Newport Ave</h3>
             <p>
-              Same selection, same tasting program, more local crowd, easier parking. The OB room has its own personality and is worth the slightly longer drive when you want a quieter visit. Open Wednesday 4pm to 8pm, Thursday to Sunday 12pm to 6pm. Closed Monday and Tuesday.
+              Same selection, same tasting program, more local crowd, easier parking. The OB room has its own personality and is worth the slightly longer drive when you want a quieter visit. Open Wednesday 3pm to 8pm, Thursday to Sunday 12pm to 6pm. Closed Monday and Tuesday.
             </p>
             <p>
               Both stores are the easiest places in San Diego to compare NA spirits like Almave, Sentia, Glen Dochus, Abstinence, and Ceybon side by side, then take home whatever you fall in love with. Most Hillcrest locals build their home bar with us, then use our hospitality partners and the Hillcrest restaurant programs for nights out.
