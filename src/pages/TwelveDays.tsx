@@ -10,10 +10,10 @@ import {
   TWELVE_DAYS,
   dayFor,
   nextDay,
-  shopsLabel,
   siteToday,
   twelveDaysPhase,
   twelveDaysSchema,
+  whereLabel,
   type SoberDay,
 } from "@/data/twelveDays";
 
@@ -64,7 +64,7 @@ const DayCard = ({ day, status }: { day: SoberDay; status: Status }) => {
       <div className="mt-auto pt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className={`inline-flex items-center gap-1.5 font-sans text-xs ${isToday ? "text-cream/80" : "text-muted-foreground"}`}>
           <MapPin className="h-3.5 w-3.5" />
-          {shopsLabel(day.shops)}
+          {whereLabel(day)}
         </span>
         {day.link && !day.soon && !done && (
           <Link

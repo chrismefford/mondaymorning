@@ -16,6 +16,8 @@ export interface SoberDay {
   /** e.g. "Tue, Dec 15" */
   label: string;
   shops: Shop[];
+  /** Replaces the shop line on the card when the shops differ by day. */
+  where?: string;
   title: string;
   detail: string;
   /** Extra line, e.g. a time that's still being set. */
@@ -93,10 +95,12 @@ export const SOBER_DAYS: SoberDay[] = [
     detail: "With any purchase, get a free Christmas kava shot or a Force Majeure Een Vurig Winterbier. One per order.",
   },
   {
-    n: 10, date: "2026-12-24", label: "Thu, Dec 24", shops: ["pb", "ob"],
-    title: "Christmas Eve batched cocktails",
-    detail: "Batched cocktails at Pacific Beach. Pre-order and you can pick yours up at Ocean Beach instead.",
-    note: "Pre-orders open soon.",
+    // Ocean Beach gets its batch the day before (Zane 2026-12-21), so only PB is
+    // "today" on the 24th; `where` covers both on the card.
+    n: 10, date: "2026-12-24", label: "Thu, Dec 24", shops: ["pb"],
+    where: "OB Wednesday, PB Thursday",
+    title: "Fresh batched cocktails",
+    detail: "Made fresh, no pre-order needed. Just stop by: Ocean Beach on Wed, Dec 23, 3 to 8 PM, or Pacific Beach on Thu, Dec 24, 9 AM to 2 PM.",
   },
   {
     n: 11, date: "2026-12-26", label: "Sat, Dec 26", shops: ["pb", "ob"],
@@ -175,6 +179,8 @@ export function twelveDaysSchema() {
     })),
   }));
 }
+
+export const whereLabel = (d: SoberDay) => d.where ?? shopsLabel(d.shops);
 
 export const shopsLabel = (shops: Shop[]) =>
   shops.length === 2 ? "Pacific Beach + Ocean Beach" : `${SHOP_INFO[shops[0]].name} only`;

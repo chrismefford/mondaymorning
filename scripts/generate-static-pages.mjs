@@ -863,13 +863,13 @@ function generateServicesBody() {
 
 // Same days as the visible /12-days page (one source: src/data/twelveDays.ts).
 function generateTwelveDaysBody() {
-  const { TWELVE_DAYS, SOBER_DAYS, SHOP_INFO, shopsLabel } = TD;
+  const { TWELVE_DAYS, SOBER_DAYS, SHOP_INFO, whereLabel } = TD;
   const days = SOBER_DAYS.map((d) => `
       <li>
         <h3>Day ${d.n}, ${escapeHTML(d.label)}: ${escapeHTML(d.title)}</h3>
         <p>${d.soon ? "Announced soon." : escapeHTML(d.detail)}</p>
         ${d.note && !d.soon ? `<p>${escapeHTML(d.note)}</p>` : ""}
-        <p>Where: ${escapeHTML(shopsLabel(d.shops))}</p>
+        <p>Where: ${escapeHTML(whereLabel(d))}</p>
       </li>`).join("");
   const shops = ["pb", "ob"].map((s) => `
       <li><a href="${SHOP_INFO[s].href}">Monday Morning ${SHOP_INFO[s].name}</a>, ${SHOP_INFO[s].street}, San Diego, CA ${SHOP_INFO[s].zip}</li>`).join("");
