@@ -11,6 +11,8 @@ interface PressItem {
   date: string;
   url: string;
   type: "tv" | "newspaper" | "national" | "podcast" | "blog";
+  /** Small line under the title, e.g. when the piece itself says we presented it. */
+  note?: string;
 }
 
 const tvFeatures: PressItem[] = [
@@ -132,6 +134,14 @@ const podcastFeatures: PressItem[] = [
 
 const blogFeatures: PressItem[] = [
   {
+    outlet: "LaJolla.com",
+    title: "Sober Bars San Diego: Vibrant Non Alcoholic Bars with Mocktails",
+    date: "Dec 22, 2026",
+    url: "https://lajolla.com/article/sober-bars-san-diego/",
+    type: "blog",
+    note: "Brought to you by Monday Morning",
+  },
+  {
     outlet: "LocallyWell",
     title: "From PB To OB: San Diego's First Non-Alcoholic Bottle Shop Is Expanding",
     date: "Dec 29, 2025",
@@ -150,6 +160,13 @@ const blogFeatures: PressItem[] = [
     title: "Monday Morning - Bottle Shop",
     date: "",
     url: "https://sdbeer.com/monday-morning-bottle-shop/",
+    type: "blog",
+  },
+  {
+    outlet: "LaJolla.com",
+    title: "Drink Differently: Monday Morning Celebrates Six Months of Changing San Diego's Drinking Culture",
+    date: "May 23, 2025",
+    url: "https://lajolla.com/news/monday-morning-celebrates-six-months/",
     type: "blog",
   },
 ];
@@ -189,6 +206,7 @@ const PressCard = ({ item }: { item: PressItem }) => {
           <h3 className="font-serif text-lg lg:text-xl text-forest leading-snug group-hover:text-gold transition-colors duration-300">
             {item.title}
           </h3>
+          {item.note && <p className="mt-2 font-sans text-sm text-forest-light">{item.note}</p>}
         </div>
         <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-gold transition-colors flex-shrink-0 mt-1" />
       </div>
