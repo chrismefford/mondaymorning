@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { Button } from "@/components/ui/button";
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { BATCHED, PICKUPS, isPickupOpen, pickupOfVariant } from "@/data/batchedVibations";
 
 const CartDrawer = () => {
   const { 
@@ -16,6 +17,19 @@ const CartDrawer = () => {
     isLoading,
     cart 
   } = useCart();
+
+  // Christmas batched bottles are pickup only, and Shopify's checkout can open on "Ship".
+  const batchedPickups = PICKUPS.filter((p) => cartItems.some((i) => pickupOfVariant(i.merchandise.id) === p.id));
+  const batchedPickup = batchedPickups[0];
+  // Shopify would take payment for both shops as one pickup, or for a shop that has closed.
+  const batchedClosed = batchedPickups.find((p) => !isPickupOpen(p));
+  const batchedProblem = batchedClosed
+    ? `Online orders for ${batchedClosed.shop} have closed. Please remove those bottles to check out. You can still stop by for them on ${batchedClosed.dayShort}, ${batchedClosed.hours}.`
+    : batchedPickups.length > 1
+      ? "Your cart has bottles for both shops. Please keep one shop per order, and place a second order for the other."
+      : null;
+  const itemHref = (item: (typeof cartItems)[number]) =>
+    pickupOfVariant(item.merchandise.id) ? BATCHED.path : `/product/${item.merchandise.product.handle}`;
 
   return (
     <Sheet open={isOpen} onOpenChange={closeCart}>
@@ -56,7 +70,7 @@ const CartDrawer = () => {
                 <div key={item.id} className="flex gap-4 bg-white p-3 border-2 border-forest/10">
                   {/* Product Image */}
                   <Link 
-                    to={`/product/${item.merchandise.product.handle}`}
+                    to={itemHref(item)}
                     onClick={closeCart}
                     className="w-20 h-20 bg-sand flex-shrink-0 overflow-hidden"
                   >
@@ -76,7 +90,7 @@ const CartDrawer = () => {
                   {/* Product Info */}
                   <div className="flex-1 min-w-0">
                     <Link 
-                      to={`/product/${item.merchandise.product.handle}`}
+                      to={itemHref(item)}
                       onClick={closeCart}
                       className="hover:text-gold transition-colors"
                     >
@@ -143,11 +157,22 @@ const CartDrawer = () => {
                   ${cartTotal.toFixed(2)}
                 </span>
               </div>
-              <p className="font-sans text-xs text-muted-foreground">
-                Shipping and taxes calculated at checkout
-              </p>
+              {batchedProblem ? (
+                <p role="alert" className="bg-gold/20 border-l-4 border-gold px-3 py-2.5 font-sans text-sm text-forest">
+                  {batchedProblem}
+                </p>
+              ) : batchedPickup ? (
+                <p className="bg-gold/20 border-l-4 border-gold px-3 py-2.5 font-sans text-sm text-forest">
+                  <strong>At checkout, choose Pickup.</strong> Your bottles will be at{" "}
+                  {batchedPickup.shop} on {batchedPickup.dayShort}, {batchedPickup.hours}. No shipping or delivery.
+                </p>
+              ) : (
+                <p className="font-sans text-xs text-muted-foreground">
+                  Shipping and taxes calculated at checkout
+                </p>
+              )}
               
-              {cart?.checkoutUrl && (
+              {cart?.checkoutUrl && !batchedProblem && (
                 <a 
                   href={cart.checkoutUrl}
                   target="_blank"

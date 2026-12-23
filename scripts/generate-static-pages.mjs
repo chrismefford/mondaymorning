@@ -41,6 +41,7 @@ let LOC = null; // { OWNED_LOCATIONS, locationSchema, locationFaqs, locationFaqS
 // esbuild which only arrives transitively and may not be resolvable on the publish
 // server). Any failure returns null so the build falls back instead of crashing.
 let TD = null; // src/data/twelveDays.ts (12 Days of Sober)
+let BV = null; // src/data/batchedVibations.ts (Christmas batched Vibations)
 // Long-form guide pages built on AuthorityPage (src/pages/seo/*.tsx). Each page
 // component just returns <AuthorityPage {...props} />, so we read the props and
 // render the same sections, FAQ and links to static HTML. Without this, crawlers
@@ -170,6 +171,7 @@ async function loadLocationModule() {
     try {
       try {
         TD = await server.ssrLoadModule("/src/data/twelveDays.ts");
+        BV = await server.ssrLoadModule("/src/data/batchedVibations.ts");
       } catch (e) {
         console.warn("   ⚠️  Could not load src/data/twelveDays.ts; /12-days gets no static page:", e.message);
       }
@@ -859,6 +861,22 @@ function generateServicesBody() {
     </section>
   </main>
   ${generateFooterHTML()}`;
+}
+
+// Same menu and pickups as the visible page (one source: src/data/batchedVibations.ts).
+function generateBatchedBody() {
+  const { DRINKS, PICKUPS } = BV;
+  const pickups = PICKUPS.map((p) => `<li>${escapeHTML(p.shop)}, ${escapeHTML(p.street)}: ${escapeHTML(p.day)}, ${escapeHTML(p.hours)}</li>`).join("");
+  const drinks = DRINKS.map((d) => `<li><h3>${escapeHTML(d.name)}, 16 oz, $${d.price}</h3><p>${escapeHTML(d.tagline)}</p><p>Function: ${escapeHTML(d.functions)}</p></li>`).join("");
+  return `
+    <main>
+      <h1>Christmas Batched Vibations</h1>
+      <p>Six zero-proof Vibations, made fresh and bottled in 16 oz, bottle included. Order ahead, or just stop by.</p>
+      <h2>Pickup</h2>
+      <ul>${pickups}</ul>
+      <h2>Menu</h2>
+      <ul>${drinks}</ul>
+    </main>`;
 }
 
 // Same days as the visible /12-days page (one source: src/data/twelveDays.ts).
@@ -1557,6 +1575,7 @@ function getBodyContent(route, allProducts, allBlogPosts) {
   if (path === "/services") return generateServicesBody();
   if (path === "/valentines") return generateValentinesBody();
   if (TD && path === TD.TWELVE_DAYS.path) return generateTwelveDaysBody();
+  if (BV && path === BV.BATCHED.path) return generateBatchedBody();
   if (AP.has(path)) return generateAuthorityBody(AP.get(path));
   if (path === "/privacy") return generatePrivacyBody();
   if (path === "/terms") return generateTermsBody();
@@ -2396,6 +2415,13 @@ async function main() {
       title: `${TD.TWELVE_DAYS.title} | ${SITE_NAME}`,
       description: TD.TWELVE_DAYS.description,
       schema: TD.twelveDaysSchema(),
+    });
+  }
+  if (BV) {
+    staticRoutes.push({
+      path: BV.BATCHED.path,
+      title: `${BV.BATCHED.title} | ${SITE_NAME}`,
+      description: BV.BATCHED.description,
     });
   }
 

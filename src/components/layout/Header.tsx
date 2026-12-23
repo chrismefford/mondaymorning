@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { TWELVE_DAYS, isTwelveDaysLive, dayFor, siteToday } from "@/data/twelveDays";
 import { Menu, X, ShoppingBag, ArrowUpRight, Sparkles, Beer, Wine, Martini, Star, Leaf, Package, ChevronDown, Search, BookOpen, Newspaper, Truck, GraduationCap, Store, MapPin, Gift } from "lucide-react";
+import { BATCHED, isBatchedOpen } from "@/data/batchedVibations";
 import { useCart } from "@/hooks/useCart";
 import logoGold from "@/assets/logo-mm-gold.png";
 import logoWhite from "@/assets/logo-mm-white.png";
@@ -130,8 +131,12 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
   const sdToday = siteToday();
   const promoOpen = isTwelveDaysLive(sdToday);
   const promoDay = dayFor(sdToday);
+  const batchedOpen = isBatchedOpen();
   const navLinks: Array<{ name: string; href: string; number: string; hasDropdown?: boolean; dropdownType?: string; promo?: boolean }> = [
-    ...(promoOpen ? [{ name: "12 Days", href: TWELVE_DAYS.path, number: "✦", promo: true }] : []),
+    ...(promoOpen && !batchedOpen ? [{ name: "12 Days", href: TWELVE_DAYS.path, number: "✦", promo: true }] : []),
+    // Christmas batched Vibations: gone after the last order cutoff. While it's on it takes
+    // the 12 Days slot (both don't fit on desktop or phone; 12 Days stays in the bar above).
+    ...(batchedOpen ? [{ name: BATCHED.navName, href: BATCHED.path, number: "✦", promo: true }] : []),
     { name: "Shop", href: "/shop", number: "01", hasDropdown: true, dropdownType: "collections" },
     { name: "Visit", href: "/locations", number: "02", hasDropdown: true, dropdownType: "visit" },
     { name: "Behind The Bar", href: "/recipes", number: "03", hasDropdown: true, dropdownType: "recipes" },
@@ -143,6 +148,7 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
   // Determine if we're on a dark hero page
   const isDarkHeroPage = typeof window !== 'undefined' &&
     (window.location.pathname === '/valentines' ||
+     window.location.pathname === BATCHED.path ||
      window.location.pathname === '/non-alcoholic-drinks-san-diego' ||
      window.location.pathname === '/non-alcoholic-beer-guide' ||
      window.location.pathname === '/best-non-alcoholic-drinks' ||
@@ -363,9 +369,10 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
         </div>
 
         {/* Menu content */}
-        <nav className="relative z-10 h-full flex flex-col justify-center px-6">
+        {/* Starts below the header and scrolls, so short phones and open submenus reach every link */}
+        <nav className={`absolute inset-x-0 bottom-0 z-10 flex flex-col overflow-y-auto overscroll-contain px-6 pb-6 ${promoOpen ? "top-[6.5rem]" : "top-[4.5rem]"}`}>
           {/* Navigation links */}
-          <div className="space-y-2">
+          <div className="mt-auto space-y-1">
             {navLinks.map((link, index) => {
               const isOpen = link.dropdownType === "collections" ? isCollectionsOpen : link.dropdownType === "visit" ? isVisitOpen : isRecipesOpen;
               const setIsOpen = link.dropdownType === "collections" ? setIsCollectionsOpen : link.dropdownType === "visit" ? setIsVisitOpen : setIsRecipesOpen;
@@ -374,7 +381,7 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
               return link.hasDropdown ? (
                 <div key={link.name}>
                   <button
-                    className={`group w-full flex items-center justify-between py-4 border-b border-background/10 transition-all duration-500 ${
+                    className={`group w-full flex items-center justify-between py-3 border-b border-background/10 transition-all duration-500 ${
                       isMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
                     }`}
                     style={{ transitionDelay: `${index * 100 + 200}ms` }}
@@ -421,7 +428,7 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`group flex items-center justify-between py-4 border-b border-background/10 transition-all duration-500 ${
+                  className={`group flex items-center justify-between py-3 border-b border-background/10 transition-all duration-500 ${
                     isMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-8 opacity-0'
                   }`}
                   style={{ transitionDelay: `${index * 100 + 200}ms` }}
@@ -441,13 +448,13 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
 
           {/* Bottom section */}
           <div 
-            className={`mt-12 pt-8 border-t border-background/10 transition-all duration-500 ${
+            className={`mb-auto pt-8 transition-all duration-500 ${
               isMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
             }`}
             style={{ transitionDelay: '600ms' }}
           >
             {/* Social / tagline */}
-            <div className="mt-8 text-center">
+            <div className="text-center">
               <p className="font-sans text-xs uppercase tracking-[0.3em] text-background/40">
                 San Diego • California
               </p>

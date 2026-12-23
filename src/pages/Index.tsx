@@ -3,6 +3,7 @@ import { Helmet } from "@/lib/helmet-compat";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
+import BatchedBanner from "@/components/home/BatchedBanner";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 
 // Below-the-fold sections lazy load to keep initial paint fast
@@ -74,6 +75,7 @@ const Index = () => {
       
       <main>
         <Hero />
+        <BatchedBanner />
         <FeaturedProducts />
         <Suspense fallback={<div className="min-h-[200px]" />}>
           <Collections />

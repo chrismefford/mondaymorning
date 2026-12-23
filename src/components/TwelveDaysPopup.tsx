@@ -9,7 +9,7 @@ import { TWELVE_DAYS, dayFor, shopsLabel, siteToday } from "@/data/twelveDays";
 // intrusive interstitials). Once per visitor per San Diego day; closing it keeps
 // it closed until tomorrow. Silent on "Announced soon" days, on days with no
 // deal (Christmas), outside Dec 15 to 27, and on the pages below.
-const HIDE_ON = ["/12-days", "/cart", "/checkout", "/order-confirmation", "/auth", "/admin", "/blog-import"];
+const HIDE_ON = ["/12-days", "/batched-vibations", "/cart", "/checkout", "/order-confirmation", "/auth", "/admin", "/blog-import"];
 const SEEN_KEY = "mm-12days-seen";
 
 const readSeen = () => {
