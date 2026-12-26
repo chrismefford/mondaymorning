@@ -220,7 +220,7 @@ const categories = [
   {
     icon: Beer,
     title: "Non Alc Beer",
-    description: "Craft lagers, IPAs, stouts, and wheat beers brewed to 0.0% or under 0.5% ABV. Brands like Athletic Brewing and Bravus have redefined what NA beer can taste like.",
+    description: "Craft lagers, IPAs, stouts, and wheat beers brewed to 0.0% or under 0.5% ABV. Brands like Go Brewing and Below Brew Co. have redefined what NA beer can taste like.",
     link: "/collections/na-beer",
   },
   {
@@ -275,7 +275,7 @@ const faqs = [
   },
   {
     question: "Do non alc drinks taste like the real thing?",
-    answer: "The best ones do, and the category has improved dramatically since 2020. Non alc beers from Athletic Brewing and Gruvi are nearly indistinguishable from their alcoholic counterparts. Non alc spirits like Abstinence and Almave are designed specifically for cocktail making and deliver real complexity. The key is finding the right brands, which is exactly what our tasting room is for."
+    answer: "The best ones do, and the category has improved dramatically since 2020. Non alc beers from Go Brewing and Beaglepuss hold their own next to any craft beer. Non alc spirits like Abstinence and Almave are designed specifically for cocktail making and deliver real complexity. The key is finding the right brands, which is exactly what our tasting room is for."
   },
   {
     question: "Are non alc drinks healthier than alcoholic drinks?",
@@ -588,7 +588,7 @@ const NonAlcDrinks = () => {
                     { label: "Best for", value: "Outdoor, social" },
                   ].map((stat) => (
                     <div key={stat.label} className="bg-background rounded-xl p-4 border border-border text-center">
-                      <p className="text-sm text-muted-foreground">{stat.label}</p>
+                      <p className="text-sm text-muted-foreground text-balance">{stat.label}</p>
                       <p className="font-semibold text-foreground">{stat.value}</p>
                     </div>
                   ))}
@@ -655,7 +655,7 @@ const NonAlcDrinks = () => {
               <img src={gardenPartyToast} alt="Friends toasting with non alc drinks at a garden party" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
                 <p className="text-white text-lg md:text-xl font-serif max-w-2xl">
-                  "52% of US adults are actively trying to reduce their alcohol consumption. Non alc is not a niche. It is the new normal."
+                  Only 54% of US adults say they drink, the lowest Gallup has ever recorded. Non alc is not a niche. It is the new normal.
                 </p>
               </div>
             </div>
@@ -697,18 +697,18 @@ const NonAlcDrinks = () => {
         <section className="py-16 md:py-24 bg-muted/30">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-12">
-              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">The Non Alc Market by the Numbers</h2>
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">Non Alc by the Numbers</h2>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
-                { value: "$13B+", label: "Global NA Market (2025)" },
-                { value: "7.5%", label: "Annual Growth Rate" },
+                { value: "54%", label: "US Adults Who Drink, a Record Low (Gallup, 2025)" },
+                { value: "2", label: "San Diego Tasting Rooms" },
                 { value: "450+", label: "Products We Carry" },
-                { value: "52%", label: "Adults Reducing Alcohol" },
+                { value: "53%", label: "Say Moderate Drinking Is Unhealthy (Gallup, 2025)" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center bg-card border border-border rounded-2xl p-6">
                   <p className="text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</p>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="text-sm text-muted-foreground text-balance">{stat.label}</p>
                 </div>
               ))}
             </div>

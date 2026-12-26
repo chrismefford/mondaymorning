@@ -65,6 +65,9 @@ const REACT_PAGES = {
   "/new-to-non-alcoholic-drinks": "NewToNonAlcoholic",
   "/alcohol-free-lifestyle-benefits": "AlcoholFreeLifestyle",
   "/zero-proof-meaning": "ZeroProofMeaning",
+  "/alcohol-alternatives": "AlcoholAlternatives",
+  "/non-alc-drinks": "NonAlcDrinks",
+  "/zero-proof-alcohol-nearby": "ZeroProofNearby",
   "/cutwater-alcohol-content": "CutwaterAlcoholContent",
   "/press": "Press",
   "/gift-cards": "GiftCards",
@@ -83,6 +86,7 @@ const STUBS = {
   "@/components/layout/Header": "export default () => null;",
   "@/components/layout/Footer": "export default () => null;",
   "@/components/SEO": "export default (props) => { globalThis.__pageSeo = props; return null; };",
+  "@/hooks/useShopifyProduct": "export const useShopifyProduct = () => ({ data: null, isLoading: false });",
   "@/hooks/useCart": "export const useCart = () => ({}); export const CartProvider = ({ children }) => children;",
   "@/lib/helmet-compat": "export const Helmet = () => null; export const HelmetProvider = ({ children }) => children;",
   // Closed accordions render nothing; crawlers should still get the answers.

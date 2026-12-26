@@ -94,15 +94,15 @@ const ProductCard = ({ handle }: { handle: string }) => {
 const faqs = [
   {
     question: "What are the best alcohol alternatives?",
-    answer: "The best alcohol alternatives depend on what you enjoy. For cocktail lovers, non-alcoholic spirits from brands like Abstinence, Almave, and Seedlip make excellent substitutes. For beer drinkers, Athletic Brewing and Bravus produce craft NA beers that rival their alcoholic counterparts. For wine drinkers, dealcoholized wines from Leitz and Proxies retain varietal character. Functional drinks with adaptogens offer a completely new category with mood-enhancing effects."
+    answer: "The best alcohol alternatives depend on what you enjoy. For cocktail lovers, non-alcoholic spirits from brands like Abstinence, Amethyst, and Almave are a great start. For beer drinkers, Go Brewing, Below Brew Co., and Beaglepuss make craft NA beers with real character. For wine drinkers, try Oceano Zero, Bolle, or Sovi. Functional drinks with kava or adaptogens are a category of their own."
   },
   {
     question: "Do alcohol alternatives give you a buzz?",
-    answer: "Traditional NA beer, wine, and spirits do not produce a buzz since they contain little to no ethanol. However, functional alcohol alternatives use ingredients like kava, adaptogens (ashwagandha, reishi), and nootropics (L-theanine, GABA) to create relaxation, social ease, or mild euphoria without alcohol. Brands like Kin Euphorics, Curious Elixirs, and Hiyo are designed specifically for this purpose."
+    answer: "Traditional NA beer, wine, and spirits do not produce a buzz since they contain little to no ethanol. However, functional alcohol alternatives use ingredients like kava, adaptogens (ashwagandha, reishi), and nootropics (L-theanine, GABA) to create relaxation, social ease, or mild euphoria without alcohol. Kava Haven, Ceybon AF, and Curious Elixir are three we carry."
   },
   {
     question: "Are alcohol alternatives healthier than drinking?",
-    answer: "Generally yes. Most alcohol alternatives are significantly lower in calories, contain no ethanol (which the WHO classifies as a Group 1 carcinogen), and many include functional ingredients like vitamins, adaptogens, and probiotics. Removing alcohol eliminates hangover effects, sleep disruption, and long-term liver impact. However, some NA drinks still contain sugar, so reading labels matters."
+    answer: "Generally yes. Most alcohol alternatives are significantly lower in calories, contain no ethanol (which the WHO classifies as a Group 1 carcinogen), and many include functional ingredients like vitamins, adaptogens, and probiotics. Skip the alcohol and you skip the hangover, too. Some NA drinks still contain sugar, so reading labels matters."
   },
   {
     question: "What is the mindful drinking movement?",
@@ -114,11 +114,11 @@ const faqs = [
   },
   {
     question: "Where can I buy alcohol alternatives?",
-    answer: "Dedicated non-alcoholic bottle shops like Monday Morning Bottle Shop in San Diego offer the widest, most curated selection with expert guidance and tasting rooms. Major retailers like Total Wine, Whole Foods, and some liquor stores carry growing NA sections. You can also shop online at mondaymorning-af.com for nationwide shipping."
+    answer: "Dedicated non-alcoholic bottle shops like Monday Morning Bottle Shop in San Diego offer a deep, curated selection, staff who know every shelf, and a bar where you can try spirits and functional drinks. Many grocery and liquor stores now carry a few NA options, too. You can also shop online at mondaymorning-af.com for nationwide shipping."
   },
   {
     question: "What are the best non-alcoholic spirits brands?",
-    answer: "Leading non-alcoholic spirit brands include Abstinence Spirits (South African botanicals with whiskey and gin alternatives), Almave (agave-based, from the creators of Clase Azul), Seedlip (the original NA spirit pioneer), Lyre's (broad range of spirit replicas), and Ritual Zero-Proof (tequila and whiskey alternatives). Each brand takes a unique approach to flavor, so tasting multiple options is recommended."
+    answer: "Leading non-alcoholic spirit brands include Abstinence Spirits (South African botanicals with whiskey and gin alternatives), Almave (blue agave, founded by Lewis Hamilton and Casa Lumbre), Amethyst (bright, botanical flavors like Watermelon Lime), Spiritless (Kentucky 74, for whiskey drinks), and ISH (agave and spiced rum styles). Each brand takes a unique approach to flavor, so tasting multiple options is recommended."
   },
   {
     question: "Can you make good cocktails without alcohol?",
@@ -148,7 +148,7 @@ const articleSchema = {
     "logo": { "@type": "ImageObject", "url": `${SITE_URL}/logo.png` },
   },
   "datePublished": "2025-06-01",
-  "dateModified": "2026-02-23",
+  "dateModified": "2026-12-26",
   "mainEntityOfPage": `${SITE_URL}/alcohol-alternatives`,
   "image": `${SITE_URL}/og-monday-morning.png`,
 };
@@ -196,7 +196,7 @@ const AlcoholAlternatives = () => {
     <>
       <SEO
         title="Alcohol Alternatives: 10 NA Drinks Worth Drinking in 2026 | Monday Morning"
-        description="The 10 best alcohol alternatives for every occasion. NA beer, wine, spirits, functional drinks and mocktail recipes from San Diego's biggest NA bottle shop."
+        description="The 10 best alcohol alternatives for every occasion. NA beer, wine, spirits, functional drinks and mocktail recipes from San Diego's first NA bottle shop."
         path="/alcohol-alternatives"
         type="article"
         schema={[articleSchema, faqSchema, breadcrumbSchema, websiteSchema, localBusinessSchema]}
@@ -258,14 +258,14 @@ const AlcoholAlternatives = () => {
         {/* Understanding Alcohol Alternatives */}
         <section id="understanding" className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">What Are Alcohol Alternatives?</h2>
                 <p className="text-muted-foreground mb-4">
                   Alcohol alternatives are beverages designed to replace traditional alcoholic drinks in flavor, ritual, and social context. They range from dealcoholized versions of beer, wine, and spirits to entirely new categories of functional drinks that use adaptogens, nootropics, and plant compounds to create relaxation or social ease without ethanol.
                 </p>
                 <p className="text-muted-foreground mb-4">
-                  The category has grown from a niche curiosity into a mainstream movement. Sober curiosity, the practice of questioning your relationship with alcohol without committing to total abstinence, has become one of the defining wellness trends of the decade. More than half of US adults under 45 are actively moderating their alcohol intake, and the global market for alcohol alternatives is projected to exceed $13 billion.
+                  The category has grown from a niche curiosity into a mainstream movement. Sober curiosity, the practice of questioning your relationship with alcohol without committing to total abstinence, has become one of the defining wellness trends of the decade. Gallup's 2025 survey found 54% of US adults say they drink, the lowest in its records, and 53% say even moderate drinking is bad for your health.
                 </p>
                 <p className="text-muted-foreground mb-6">
                   The benefits of mindful drinking extend beyond health. Better sleep, sharper mornings, lower calorie intake, reduced anxiety, and more present social connections are consistently reported by people who switch to alcohol alternatives, even part-time.
@@ -278,7 +278,7 @@ const AlcoholAlternatives = () => {
 
             {/* The rise / sober curiosity callout */}
             <div className="mt-16 bg-muted/50 rounded-2xl p-8 md:p-12 border border-border">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-8 items-center">
                 <div>
                   <p className="text-xs uppercase tracking-widest text-primary font-medium mb-3">The Sober Curiosity Movement</p>
                   <h3 className="font-serif text-2xl text-foreground mb-4">Why People Are Choosing Alcohol Alternatives</h3>
@@ -286,19 +286,19 @@ const AlcoholAlternatives = () => {
                     Sober curiosity is not about labeling yourself as sober or non-sober. It is about questioning the default role alcohol plays in socializing, celebrating, and unwinding. People are discovering that the best parts of a night out, connection, conversation, celebration, do not actually require ethanol.
                   </p>
                   <p className="text-muted-foreground">
-                    The alcohol-free lifestyle is also driven by data. Studies consistently show that even moderate drinking disrupts sleep architecture, increases anxiety the following day (sometimes called "hangxiety"), and contributes to long-term health risks. Alcohol alternatives let you keep the ritual while removing the downside.
+                    Sleep is a big reason, too. So is "hangxiety," the uneasy feeling some people get the day after drinking. Alcohol alternatives let you keep the ritual and skip the morning after.
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { value: "52%", label: "Adults Reducing Intake" },
-                    { value: "$13B+", label: "Global NA Market" },
-                    { value: "315%", label: "NA Spirit Growth" },
+                    { value: "54%", label: "US Adults Who Drink, a Record Low (Gallup, 2025)" },
+                    { value: "53%", label: "Say Moderate Drinking Is Unhealthy (Gallup, 2025)" },
+                    { value: "2", label: "San Diego Tasting Rooms" },
                     { value: "450+", label: "Products We Carry" },
                   ].map((stat) => (
                     <div key={stat.label} className="text-center bg-card border border-border rounded-xl p-5">
                       <p className="text-2xl md:text-3xl font-bold text-primary mb-1">{stat.value}</p>
-                      <p className="text-xs text-muted-foreground">{stat.label}</p>
+                      <p className="text-xs text-muted-foreground text-balance">{stat.label}</p>
                     </div>
                   ))}
                 </div>
@@ -317,13 +317,13 @@ const AlcoholAlternatives = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-8">
               {/* NA Beer */}
               <div className="bg-card border border-border rounded-2xl p-8">
                 <Beer className="h-8 w-8 text-primary mb-4" />
                 <h3 className="font-serif text-2xl text-foreground mb-3">Best Non-Alcoholic Beers</h3>
                 <p className="text-muted-foreground mb-4">
-                  Craft NA beer is the most mature segment of the alcohol alternatives market. Athletic Brewing, Bravus, Gruvi, and Partake produce IPAs, lagers, stouts, and wheat beers that are nearly indistinguishable from their alcoholic counterparts.
+                  Craft NA beer is the most mature segment of the alcohol alternatives market. Go Brewing, Below Brew Co., Beaglepuss, and Mash Gang make IPAs, lagers, and stouts that hold their own next to any craft beer.
                 </p>
                 <p className="text-muted-foreground mb-5">
                   The technology behind NA beer has advanced dramatically: vacuum distillation, arrested fermentation, and lazy yeast strains all contribute to better flavor retention at 0.0% to 0.5% ABV. Most NA beers clock in under 100 calories per can, making them a compelling low-calorie drink alternative.
@@ -341,7 +341,7 @@ const AlcoholAlternatives = () => {
                   Non-alcoholic wines are made from real wine grapes that undergo traditional fermentation before the alcohol is gently removed through vacuum distillation or reverse osmosis. The result preserves the tannin structure, acidity, and varietal character of the original wine.
                 </p>
                 <p className="text-muted-foreground mb-5">
-                  Brands like Leitz, Proxies, Surely, and Giesen lead the category. Choosing your favorite comes down to the same principles as traditional wine: do you prefer reds or whites, dry or fruity, bold or delicate? Our staff can guide you through a tasting to find your match.
+                  Oceano Zero, Bolle, Sovi, and Tomorrow Cellars are good places to start. Choosing your favorite comes down to the same principles as traditional wine: do you prefer reds or whites, dry or fruity, bold or delicate? Tell our staff what you like and they'll point you to a match, or come to a flight night and taste a few.
                 </p>
                 <Button asChild variant="outline" className="rounded-full">
                   <Link to="/collections/wine-alternatives">Browse Non-Alcoholic Wines <ArrowRight className="ml-2 h-4 w-4" /></Link>
@@ -354,14 +354,14 @@ const AlcoholAlternatives = () => {
         {/* Creative Mocktail Recipes */}
         <section id="mocktails" className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                 <img src={naTropicalMocktails} alt="Colorful mocktail recipes using alcohol alternatives" className="w-full h-full object-cover" loading="lazy" />
               </div>
               <div>
                 <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">Creative Mocktail Recipes</h2>
                 <p className="text-muted-foreground mb-4">
-                  Mocktails have evolved far beyond the Shirley Temple. Today's best mocktail recipes use non-alcoholic spirits, artisanal syrups, fresh herbs, and house-made bitters to create drinks with genuine depth and complexity. The key is treating the drink with the same intention and craft you would apply to any cocktail.
+                  We don't do mocktails here. The word says it all: it's a mockery of the real thing. We call ours Vibations. But if "mocktail" is the word that brought you in, you're in the right place. The good recipes use non-alcoholic spirits, artisanal syrups, fresh herbs, and house-made bitters to create drinks with genuine depth and complexity. The key is treating the drink with the same intention and craft you would apply to any cocktail.
                 </p>
 
                 <h3 className="font-serif text-xl text-foreground mb-3 mt-6">Top 5 Mocktail Recipes to Try</h3>
@@ -386,7 +386,7 @@ const AlcoholAlternatives = () => {
 
                 <div className="space-y-3 mt-4">
                   <ProductCard handle="abstinence-spirits-cape-floral" />
-                  <ProductCard handle="portland-syrups-rose-city" />
+                  <ProductCard handle="portland-syrups-margarita" />
                 </div>
 
                 <Button asChild className="bg-ocean hover:bg-ocean/90 text-white rounded-full px-8 mt-6">
@@ -400,7 +400,7 @@ const AlcoholAlternatives = () => {
         {/* Zero-Proof Cocktails */}
         <section id="zero-proof-cocktails" className="py-16 md:py-24 bg-muted/30">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">Exploring Zero-Proof Cocktails</h2>
                 <p className="text-muted-foreground mb-4">
@@ -409,13 +409,13 @@ const AlcoholAlternatives = () => {
 
                 <h3 className="font-serif text-xl text-foreground mb-3 mt-6">Best Alcohol-Free Spirits</h3>
                 <p className="text-muted-foreground mb-5">
-                  The non-alcoholic spirits market has exploded with options. Abstinence Spirits offers beautifully crafted South African botanicals in whiskey, gin, and aperitif styles. Almave, from the visionaries behind Clase Azul, delivers an authentic agave experience. Each brand takes a unique approach to flavor construction, from distilled botanicals to macerated herbs and spices.
+                  The non-alcoholic spirits market has exploded with options. Abstinence Spirits brings South African botanicals to spirits and aperitifs. Almave, founded by Lewis Hamilton and Casa Lumbre, is made from blue agave in Jalisco, Mexico. Each brand takes a unique approach to flavor construction, from distilled botanicals to macerated herbs and spices.
                 </p>
 
                 <div className="space-y-3">
                   <ProductCard handle="abstinence-spirits-cape-spice" />
-                  <ProductCard handle="almave-blanco" />
-                  <ProductCard handle="abstinence-spirits-aperitif" />
+                  <ProductCard handle="almave-ambar" />
+                  <ProductCard handle="abstinence-spirits-lemon-bittersweet-aperitif" />
                 </div>
 
                 <h3 className="font-serif text-xl text-foreground mb-3 mt-8">Popular Alcohol-Free Cocktails</h3>
@@ -443,7 +443,7 @@ const AlcoholAlternatives = () => {
         {/* Herbal and Natural Relaxation Drinks */}
         <section id="herbal-relaxation" className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                 <img src={functionalWellness} alt="Natural relaxation drinks and herbal non-alcoholic beverages" className="w-full h-full object-cover" loading="lazy" />
               </div>
@@ -503,7 +503,7 @@ const AlcoholAlternatives = () => {
                 <Sparkles className="h-8 w-8 text-primary mb-4" />
                 <h3 className="font-serif text-xl text-foreground mb-3">Sober Social Events</h3>
                 <p className="text-muted-foreground text-sm">
-                  Alcohol-free events are no longer limited to recovery meetings. Sober raves, NA wine tastings, craft mocktail workshops, and dry happy hours are becoming mainstream in major cities. In San Diego, Monday Morning Bottle Shop hosts regular tasting events where you can sample the latest alcohol alternatives in a social, bar-like environment.
+                  Alcohol-free events are no longer limited to recovery meetings. Sober raves, NA wine tastings, craft mocktail workshops, and dry happy hours are becoming mainstream in major cities. In San Diego, Monday Morning Bottle Shop hosts flight nights and other alcohol-free events at a real bar.
                 </p>
               </div>
               <div className="bg-card border border-border rounded-2xl p-8">
@@ -520,7 +520,7 @@ const AlcoholAlternatives = () => {
         {/* Low-Calorie and Wellness Drinks */}
         <section id="wellness" className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">Low-Calorie and Wellness Drinks</h2>
                 <p className="text-muted-foreground mb-4">
@@ -548,7 +548,7 @@ const AlcoholAlternatives = () => {
                 </p>
 
                 <div className="space-y-3">
-                  <ProductCard handle="portland-syrups-rose-city" />
+                  <ProductCard handle="portland-syrups-ginger" />
                 </div>
               </div>
               <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
@@ -561,7 +561,7 @@ const AlcoholAlternatives = () => {
         {/* Celebrating With Alcohol Alternatives */}
         <section id="celebrating" className="py-16 md:py-24 bg-muted/30">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                 <img src={dinnerCheers} alt="Celebrating with alcohol-free beverages at dinner" className="w-full h-full object-cover" loading="lazy" />
               </div>
@@ -585,7 +585,7 @@ const AlcoholAlternatives = () => {
 
                 <div className="space-y-3 mt-6">
                   <ProductCard handle="abstinence-spirits-epilogue-x" />
-                  <ProductCard handle="almave-ambar" />
+                  <ProductCard handle="amethyst-na-spirits-grapefruit-basil" />
                 </div>
               </div>
             </div>
@@ -596,7 +596,7 @@ const AlcoholAlternatives = () => {
         <section className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-6">
             <div className="bg-card border border-border rounded-2xl overflow-hidden">
-              <div className="grid md:grid-cols-2">
+              <div className="grid [&>*]:min-w-0 md:grid-cols-2">
                 <div className="p-8 md:p-12">
                   <p className="text-xs uppercase tracking-widest text-primary font-medium mb-3">San Diego's Alcohol Alternative Destination</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4">Monday Morning Bottle Shop</h3>

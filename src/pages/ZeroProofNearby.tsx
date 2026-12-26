@@ -103,7 +103,7 @@ const faqs = [
   },
   {
     question: "Are zero-proof spirits worth buying?",
-    answer: "Yes, the category has improved dramatically. Brands like Abstinence, Almave, Seedlip, and Lyre's produce complex, cocktail-ready spirits that deliver genuine flavor depth. The key is finding the right product for your palate, which is why tasting before buying matters. Our staff can match you with the right zero-proof spirit for any cocktail."
+    answer: "Yes, the category has improved dramatically. Brands like Abstinence, Almave, Amethyst, and Spiritless produce complex, cocktail-ready spirits that deliver genuine flavor depth. The key is finding the right product for your palate, which is why tasting before buying matters. Our staff can match you with the right zero-proof spirit for any cocktail."
   },
   {
     question: "What are the best zero-proof cocktails to order at a bar?",
@@ -254,7 +254,7 @@ const ZeroProofNearby = () => {
         {/* What Is Zero-Proof */}
         <section id="what-is-zero-proof" className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">What Is Zero-Proof Alcohol?</h2>
                 <p className="text-muted-foreground mb-4">
@@ -264,7 +264,7 @@ const ZeroProofNearby = () => {
                   Unlike simply grabbing a soda or sparkling water, zero-proof drinks are engineered with the same attention to complexity, mouthfeel, and finish that goes into traditional spirits, wines, and beers. They use distilled botanicals, dealcoholization technology, and functional ingredients to create beverages that stand on their own.
                 </p>
                 <p className="text-muted-foreground mb-6">
-                  The zero-proof category has exploded since 2020, driven by a cultural shift toward mindful drinking. More than half of US adults are actively reducing their alcohol intake, and the market for alcohol alternative drinks is projected to exceed $13 billion globally by 2025.
+                  The zero-proof category has exploded since 2020, driven by a cultural shift toward mindful drinking. Gallup's 2025 survey found 54% of US adults say they drink, the lowest in its records, and 53% say even moderate drinking is bad for your health.
                 </p>
 
                 <div className="bg-muted/50 rounded-xl p-6 border border-border">
@@ -287,14 +287,14 @@ const ZeroProofNearby = () => {
             {/* Rise stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
               {[
-                { value: "$13B+", label: "Global NA Market" },
-                { value: "52%", label: "Adults Reducing Alcohol" },
-                { value: "315%", label: "NA Spirit Growth (2020-25)" },
+                { value: "54%", label: "US Adults Who Drink, a Record Low (Gallup, 2025)" },
+                { value: "53%", label: "Say Moderate Drinking Is Unhealthy (Gallup, 2025)" },
+                { value: "2", label: "San Diego Tasting Rooms" },
                 { value: "450+", label: "Products We Carry" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center bg-card border border-border rounded-2xl p-6">
                   <p className="text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</p>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="text-sm text-muted-foreground text-balance">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -311,7 +311,7 @@ const ZeroProofNearby = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-8">
               {/* Zero-Proof Spirits */}
               <div className="bg-card border border-border rounded-2xl p-8">
                 <Martini className="h-8 w-8 text-primary mb-4" />
@@ -320,11 +320,11 @@ const ZeroProofNearby = () => {
                   The backbone of the zero-proof cocktail movement. These are distilled or macerated botanical blends designed to replace gin, whiskey, tequila, rum, and vodka in your favorite cocktails. The best zero-proof spirits deliver genuine complexity: juniper-forward gin alternatives, smoky whiskey substitutes, and agave-based tequila replicas.
                 </p>
                 <p className="text-muted-foreground mb-5">
-                  Leading brands include Abstinence Spirits, Almave (from the makers of Clase Azul), Seedlip, Lyre's, and Ritual Zero-Proof. Each takes a different approach to flavor construction, and the results vary widely, which is why tasting before buying matters.
+                  Leading brands include Abstinence Spirits, Almave (founded by Lewis Hamilton and Casa Lumbre), Amethyst, Spiritless, and ISH. Each takes a different approach to flavor construction, and the results vary widely, which is why tasting before buying matters.
                 </p>
                 <div className="space-y-3">
                   <ProductCard handle="abstinence-spirits-cape-spice" />
-                  <ProductCard handle="almave-blanco" />
+                  <ProductCard handle="almave-ambar" />
                 </div>
               </div>
 
@@ -336,7 +336,7 @@ const ZeroProofNearby = () => {
                   Non-alcoholic wines are made from real wine grapes that undergo traditional fermentation before the alcohol is gently removed through vacuum distillation or reverse osmosis. The result preserves the tannin structure, acidity, and varietal character of the original wine.
                 </p>
                 <p className="text-muted-foreground mb-5">
-                  Look for brands like Leitz, Proxies, Surely, and Giesen. The category has moved far beyond the sugary grape juice of a decade ago. Today's best NA wines pair beautifully with food and hold their own at dinner parties.
+                  Look for brands like Oceano Zero, Bolle, Sovi, and Tomorrow Cellars. The category has moved far beyond the sugary grape juice of a decade ago. Today's best NA wines pair beautifully with food and hold their own at dinner parties.
                 </p>
                 <Button asChild variant="outline" className="rounded-full">
                   <Link to="/collections/wine-alternatives">Browse Non-Alcoholic Wines <ArrowRight className="ml-2 h-4 w-4" /></Link>
@@ -348,7 +348,7 @@ const ZeroProofNearby = () => {
                 <Beer className="h-8 w-8 text-primary mb-4" />
                 <h3 className="font-serif text-2xl text-foreground mb-3">Craft Non-Alcoholic Beer</h3>
                 <p className="text-muted-foreground mb-4">
-                  Craft NA beer is the most mature segment of the zero-proof market, and it is where most people start their alcohol-free journey. Athletic Brewing, Bravus, Gruvi, and Partake produce IPAs, lagers, stouts, and wheat beers that are nearly indistinguishable from their alcoholic counterparts.
+                  Craft NA beer is the most mature segment of the zero-proof market, and it is where most people start their alcohol-free journey. Go Brewing, Below Brew Co., Beaglepuss, and Mash Gang make IPAs, lagers, and stouts that hold their own next to any craft beer.
                 </p>
                 <p className="text-muted-foreground mb-5">
                   The technology behind NA beer has advanced dramatically: vacuum distillation, arrested fermentation, and lazy yeast strains all contribute to better flavor retention at 0.0% to 0.5% ABV.
@@ -366,7 +366,7 @@ const ZeroProofNearby = () => {
                   An entirely new category that goes beyond replicating alcohol. Functional beverages use adaptogens (ashwagandha, reishi, lion's mane), nootropics (L-theanine, GABA), and plant compounds (kava, hemp) to deliver mood-altering effects: relaxation, social ease, focus, or calm.
                 </p>
                 <p className="text-muted-foreground mb-5">
-                  Brands like Kin Euphorics, Hiyo, Curious Elixirs, and De Soi lead this space. These are not trying to taste like alcohol; they are creating something entirely new.
+                  Kava Haven, Ceybon AF, Curious Elixir, and Sentia are four we carry. These are not trying to taste like alcohol; they are creating something entirely new.
                 </p>
                 <Button asChild variant="outline" className="rounded-full">
                   <Link to="/collections/functional">Browse Functional Drinks <ArrowRight className="ml-2 h-4 w-4" /></Link>
@@ -379,7 +379,7 @@ const ZeroProofNearby = () => {
         {/* Finding Nearby */}
         <section id="find-nearby" className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div className="relative rounded-2xl overflow-hidden aspect-[4/5]">
                 <img src={naBotanicalDark} alt="Monday Morning Bottle Shop interior with zero-proof products" className="w-full h-full object-cover" loading="lazy" />
               </div>
@@ -412,7 +412,7 @@ const ZeroProofNearby = () => {
 
             {/* Store locations CTA */}
             <div className="mt-16 bg-card border border-border rounded-2xl overflow-hidden">
-              <div className="grid md:grid-cols-2">
+              <div className="grid [&>*]:min-w-0 md:grid-cols-2">
                 <div className="p-8 md:p-12">
                   <p className="text-xs uppercase tracking-widest text-primary font-medium mb-3">San Diego's Zero-Proof Destination</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4">Monday Morning Bottle Shop</h3>
@@ -463,7 +463,7 @@ const ZeroProofNearby = () => {
         {/* Mocktails and Dry Cocktails */}
         <section id="mocktails" className="py-16 md:py-24 bg-muted/30">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div>
                 <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-6">Mocktails and Dry Cocktails</h2>
                 <p className="text-muted-foreground mb-4">
@@ -483,7 +483,7 @@ const ZeroProofNearby = () => {
                       <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />3 dashes All The Bitter Aromatic Bitters</li>
                       <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />Orange peel, luxardo cherry</li>
                     </ul>
-                    <ProductCard handle="almave-ambar" />
+                    <ProductCard handle="amethyst-na-spirits-grapefruit-basil" />
                   </div>
 
                   <div className="bg-background rounded-xl p-5 border border-border">
@@ -503,7 +503,7 @@ const ZeroProofNearby = () => {
                       <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />1 oz fresh lime juice</li>
                       <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />0.75 oz agave syrup, Tajin rim</li>
                     </ul>
-                    <ProductCard handle="almave-blanco" />
+                    <ProductCard handle="almave-ambar" />
                   </div>
                 </div>
               </div>
@@ -518,7 +518,7 @@ const ZeroProofNearby = () => {
         {/* Healthy Drink Alternatives */}
         <section id="healthy-alternatives" className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid [&>*]:min-w-0 md:grid-cols-2 gap-12 items-center">
               <div className="relative rounded-2xl overflow-hidden aspect-[4/5] md:order-1">
                 <img src={functionalWellness} alt="Healthy zero-proof functional drinks" className="w-full h-full object-cover" loading="lazy" />
               </div>
@@ -564,18 +564,18 @@ const ZeroProofNearby = () => {
             <div className="text-center mb-16">
               <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">Zero Alcohol Brands Worth Knowing</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Not all zero-proof brands are created equal. These are the ones we stock, recommend, and pour at our tasting rooms.
+                Not all zero-proof brands are created equal. These are a few of the ones we stock and recommend.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid [&>*]:min-w-0 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
                 { name: "Abstinence Spirits", category: "Zero-Proof Spirits", description: "South African botanical spirits using indigenous ingredients like African Wormwood and Cape Rose Geranium. Six distinct expressions covering gin, whiskey, and aperitif territory.", link: "/shop?search=abstinence" },
-                { name: "Almave", category: "Agave Spirits", description: "Made from true Blue Agave in Jalisco, Mexico. Blanco and Ambar expressions deliver authentic tequila and reposado character without alcohol.", link: "/shop?search=almave" },
-                { name: "Athletic Brewing", category: "Craft NA Beer", description: "The category leader in non-alcoholic craft beer. Their Run Wild IPA and Free Wave Hazy IPA are consistently rated among the best beers, period.", link: "/collections/na-beer" },
+                { name: "Almave", category: "Agave Spirits", description: "Made from true Blue Agave in Jalisco, Mexico. Ámbar is made for sipping, and Humo brings the smoke.", link: "/shop?search=almave" },
+                { name: "Go Brewing", category: "Craft NA Beer", description: "One of the deepest beer lineups we carry, from The Story Double IPA to Cold Standard and Sunbeam Pils.", link: "/collections/na-beer" },
                 { name: "All The Bitter", category: "NA Bitters", description: "Organic, functional bitters that work in zero-proof cocktails. Their Aromatic, New Orleans, and Cherry Coffee Blast expressions are essential for any home bar.", link: "/shop?search=bitter" },
                 { name: "Portland Syrups", category: "Premium Mixers", description: "Small-batch cocktail syrups made with whole ingredients in Oregon. Lavender, Ginger, Margarita, and more, each one designed for serious mixing.", link: "/shop?search=portland" },
-                { name: "Kin Euphorics", category: "Functional", description: "Adaptogen and nootropic-infused beverages that create a mood shift without alcohol. Their Dream Light and Spritz expressions are designed for evening and social occasions.", link: "/collections/functional" },
+                { name: "Ceybon AF", category: "Functional", description: "Functional aperitifs named for the mood: Happy AF, Chill AF, and Bright AF. Pour one over ice or build a drink around it.", link: "/collections/functional" },
               ].map((brand) => (
                 <Link key={brand.name} to={brand.link} className="group bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-all hover:border-primary/30">
                   <p className="text-xs uppercase tracking-widest text-primary font-medium mb-2">{brand.category}</p>
