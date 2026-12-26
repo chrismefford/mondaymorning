@@ -11,7 +11,7 @@ const BestNABarsSanDiego = () => (
     eyebrow="San Diego Local"
     h1="The best non-alcoholic bars in San Diego"
     subhead="San Diego has quietly become one of the country's strongest cities for zero-proof drinking. Here are the bottle shops, tasting rooms, and bar programs worth visiting."
-    tldr="San Diego has emerged as a leader for non-alcoholic drinking thanks to a strong sober-curious culture and a critical mass of dedicated venues. The standouts: Monday Morning Bottle Shop (two locations, 500+ NA drinks, tasting bars), a few dedicated alcohol-free bars, and 20+ bars and restaurants that pour the NA brands we distribute. For visitors, hit Pacific Beach for the bottle shop scene and North Park for the bar program scene. For locals, build your home bar at Monday Morning and use our hospitality partners for nights out."
+    tldr="San Diego has emerged as a leader for non-alcoholic drinking thanks to a strong sober-curious culture and a critical mass of dedicated venues. The standouts: Monday Morning Bottle Shop (two locations, 450+ NA drinks, tasting bars), a few dedicated alcohol-free bars, and 20+ bars and restaurants that pour the NA brands we distribute. For visitors, hit Pacific Beach for the bottle shop scene and North Park for the bar program scene. For locals, build your home bar at Monday Morning and use our hospitality partners for nights out."
     heroImage={`${SITE_URL}/og-best-na-bars-san-diego.jpg`}
     ctaPrimary={{ label: "Visit our tasting rooms", href: "/locations" }}
     ctaSecondary={{ label: "Read the SD pillar guide", href: "/non-alcoholic-drinks-san-diego" }}
@@ -63,7 +63,7 @@ const BestNABarsSanDiego = () => (
               Disclosure: this is us. Monday Morning opened as San Diego's first dedicated non-alcoholic bottle shop and has led the city's kava scene from the start. Today we run two dedicated NA bottle shops and distribute Kava Haven and other non-alcoholic brands to more than 20 bars and restaurants across San Diego County.
             </p>
             <p>
-              <strong>Pacific Beach:</strong> 1854 Garnet Ave. Two minutes from the boardwalk. 500+ non-alcoholic drinks across beer, wine, spirits, and functional. At the tasting bar we pour tastes of NA spirits and functional drinks to help you find your thing. Beer comes by the single can, so you can try one before you commit to a pack, and wine has regular flight nights. Open Tue to Sat 11am to 8pm, Sun 11am to 6pm. Closed Monday (open by appointment for industry).
+              <strong>Pacific Beach:</strong> 1854 Garnet Ave. Two minutes from the boardwalk. 450+ non-alcoholic drinks across beer, wine, spirits, and functional. At the tasting bar we pour tastes of NA spirits and functional drinks to help you find your thing. Beer comes by the single can, so you can try one before you commit to a pack, and wine has regular flight nights. Open Tue to Sat 11am to 8pm, Sun 11am to 6pm. Closed Monday (open by appointment for industry).
             </p>
             <p>
               <strong>Ocean Beach:</strong> 4967 Newport Ave. Same selection, same tasting program, with a slightly more local crowd and easier parking. Open Wed 3pm to 8pm, Thu to Sun 12pm to 6pm. Closed Monday and Tuesday.
@@ -139,7 +139,7 @@ const BestNABarsSanDiego = () => (
       },
     ]}
     faqs={[
-      { question: "What is the best non-alcoholic bottle shop in San Diego?", answer: "Monday Morning Bottle Shop. Two locations (Pacific Beach and Ocean Beach), 500+ non-alcoholic drinks, tasting rooms at both stores, and the largest curated selection in the city. Open Tuesday through Sunday; hours vary by location, so check the Locations page." },
+      { question: "What is the best non-alcoholic bottle shop in San Diego?", answer: "Monday Morning Bottle Shop. Two locations (Pacific Beach and Ocean Beach), 450+ non-alcoholic drinks, tasting rooms at both stores, and the largest curated selection in the city. Open Tuesday through Sunday; hours vary by location, so check the Locations page." },
       { question: "Where can I order non-alcoholic cocktails in San Diego?", answer: "At Monday Morning's hospitality partners: more than 20 San Diego bars and restaurants that pour the NA brands we distribute (see the Stockists page). Elsewhere, ask for the NA cocktail menu specifically, not just a mocktail." },
       { question: "Is there a sober bar in San Diego?", answer: "Yes. Monday Morning's tasting bars at 1854 Garnet Ave in Pacific Beach and 4967 Newport Ave in Ocean Beach serve only non-alcoholic drinks. Pacific Beach has a lounge that seats 25, plus live music and classes." },
       { question: "Where can I drink kava in San Diego?", answer: "Monday Morning pours Kava Haven, our own kava-infused spirit, at both shops, including kava slushies. We also carry canned and bottled kava to take home." },

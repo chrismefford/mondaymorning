@@ -64,7 +64,7 @@ const GiftCards = () => {
     <div className="min-h-screen bg-cream brand-type">
       <SEO
         title="Gift Cards"
-        description="Give the gift of drinking differently. A Monday Morning gift card unlocks 500+ non-alcoholic beers, wines, spirits and Vibations, redeemable online and at our two San Diego tasting rooms."
+        description="Give the gift of drinking differently. A Monday Morning gift card unlocks 450+ non-alcoholic beers, wines, spirits and Vibations, redeemable online and at our two San Diego tasting rooms."
         path="/gift-cards"
         type="product"
         schema={giftCardSchema}
@@ -84,7 +84,7 @@ const GiftCards = () => {
               <span className="text-gold">Gift Cards</span>
             </h1>
             <p className="font-sans text-lg text-cream/70 max-w-xl leading-relaxed">
-              The easiest way to introduce someone to drinking differently. One card, 500+
+              The easiest way to introduce someone to drinking differently. One card, 450+
               non-alcoholic beers, wines, spirits and Vibations to explore. Redeem online or at
               either San Diego tasting room.
             </p>

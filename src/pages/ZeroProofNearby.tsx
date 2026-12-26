@@ -91,7 +91,7 @@ const ProductCard = ({ handle }: { handle: string }) => {
 const faqs = [
   {
     question: "Where can I find zero-proof alcohol nearby?",
-    answer: "Monday Morning Bottle Shop has two locations in San Diego: Pacific Beach (1854 Garnet Ave) and Ocean Beach (4967 Newport Ave). We carry over 500 zero-proof options including NA beer, wine, spirits, and functional drinks. You can also shop online with nationwide shipping at mondaymorning-af.com."
+    answer: "Monday Morning Bottle Shop has two locations in San Diego: Pacific Beach (1854 Garnet Ave) and Ocean Beach (4967 Newport Ave). We carry over 450 zero-proof options including NA beer, wine, spirits, and functional drinks. You can also shop online with nationwide shipping at mondaymorning-af.com."
   },
   {
     question: "What is zero-proof alcohol?",
@@ -192,7 +192,7 @@ const ZeroProofNearby = () => {
     <>
       <SEO
         title="Zero-Proof Drinks Near Me: Where to Buy NA Drinks Locally | Monday Morning"
-        description="Looking for zero-proof drinks nearby? Two San Diego tasting rooms with 500+ NA beers, wines and spirits, fast local delivery, plus 17 partner bars and restaurants."
+        description="Looking for zero-proof drinks nearby? Two San Diego tasting rooms with 450+ NA beers, wines and spirits, fast local delivery, plus 17 partner bars and restaurants."
         path="/zero-proof-alcohol-nearby"
         type="article"
         schema={[articleSchema, faqSchema, breadcrumbSchema, websiteSchema, localBusinessSchema]}
@@ -290,7 +290,7 @@ const ZeroProofNearby = () => {
                 { value: "$13B+", label: "Global NA Market" },
                 { value: "52%", label: "Adults Reducing Alcohol" },
                 { value: "315%", label: "NA Spirit Growth (2020-25)" },
-                { value: "500+", label: "Products We Carry" },
+                { value: "450+", label: "Products We Carry" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center bg-card border border-border rounded-2xl p-6">
                   <p className="text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</p>
@@ -417,7 +417,7 @@ const ZeroProofNearby = () => {
                   <p className="text-xs uppercase tracking-widest text-primary font-medium mb-3">San Diego's Zero-Proof Destination</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4">Monday Morning Bottle Shop</h3>
                   <p className="text-muted-foreground mb-6">
-                    Two tasting rooms in Pacific Beach and Ocean Beach with over 500 zero-proof products. Try before you buy, get expert recommendations, and discover your new favorite alcohol-free drink.
+                    Two tasting rooms in Pacific Beach and Ocean Beach with over 450 zero-proof products. Try before you buy, get expert recommendations, and discover your new favorite alcohol-free drink.
                   </p>
                   <div className="space-y-3 mb-6">
                     <div className="flex items-start gap-3">
@@ -625,7 +625,7 @@ const ZeroProofNearby = () => {
           <div className="max-w-4xl mx-auto px-6 text-center">
             <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">Ready to Find Zero-Proof Near You?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-              Whether you visit our San Diego tasting rooms or shop our full catalog online, Monday Morning Bottle Shop is your destination for the best zero-proof alcohol available. Over 500 products, expert curation, and a try-before-you-buy experience.
+              Whether you visit our San Diego tasting rooms or shop our full catalog online, Monday Morning Bottle Shop is your destination for the best zero-proof alcohol available. Over 450 products, expert curation, and a try-before-you-buy experience.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="bg-ocean hover:bg-ocean/90 text-white rounded-full px-8">

@@ -294,7 +294,7 @@ const AlcoholAlternatives = () => {
                     { value: "52%", label: "Adults Reducing Intake" },
                     { value: "$13B+", label: "Global NA Market" },
                     { value: "315%", label: "NA Spirit Growth" },
-                    { value: "500+", label: "Products We Carry" },
+                    { value: "450+", label: "Products We Carry" },
                   ].map((stat) => (
                     <div key={stat.label} className="text-center bg-card border border-border rounded-xl p-5">
                       <p className="text-2xl md:text-3xl font-bold text-primary mb-1">{stat.value}</p>
@@ -601,7 +601,7 @@ const AlcoholAlternatives = () => {
                   <p className="text-xs uppercase tracking-widest text-primary font-medium mb-3">San Diego's Alcohol Alternative Destination</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4">Monday Morning Bottle Shop</h3>
                   <p className="text-muted-foreground mb-6">
-                    Two tasting rooms in Pacific Beach and Ocean Beach with over 500 alcohol alternatives. Try before you buy, get expert recommendations, and discover your new favorite drink.
+                    Two tasting rooms in Pacific Beach and Ocean Beach with over 450 alcohol alternatives. Try before you buy, get expert recommendations, and discover your new favorite drink.
                   </p>
                   <div className="space-y-3 mb-6">
                     <div className="flex items-start gap-3">

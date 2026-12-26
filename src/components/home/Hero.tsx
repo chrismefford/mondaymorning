@@ -45,7 +45,7 @@ const Hero = () => {
 
           {/* H2 - SEO secondary heading */}
           <p className="mb-2 font-serif uppercase text-xl leading-tight tracking-tight text-cream/90 animate-fade-up delay-100" aria-hidden="true">
-            500+ Zero-Proof Wines, Beers & Spirits
+            500+ Zero-Proof Drinks a Year
           </p>
           <p className="mb-4 font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-cream/70 animate-fade-up delay-100">
             Bottle Shops <span className="text-gold">·</span> Hospitality
@@ -53,14 +53,14 @@ const Hero = () => {
 
           {/* Supporting paragraph */}
           <p className="font-sans text-sm text-cream/80 max-w-[300px] mb-6 animate-fade-up delay-200">
-            People go alcohol-free because they want better, not less. 500+ NA wines, beers, and zero-proof spirits, hand-picked in San Diego. You're welcome here.
+            People go alcohol-free because they want better, not less. 500+ NA wines, beers, and zero-proof spirits a year, hand-picked in San Diego. You're welcome here.
           </p>
 
           {/* Stats row */}
           <div className="flex gap-6 mb-6 animate-fade-up delay-300">
             <div className="text-center">
               <span className="block font-serif text-2xl font-bold text-gold">500+</span>
-              <span className="font-sans text-[9px] uppercase tracking-wider text-cream/60">Flavors</span>
+              <span className="font-sans text-[9px] uppercase tracking-wider text-cream/60">Drinks a Year</span>
             </div>
             <div className="text-center">
               <span className="block font-serif text-2xl font-bold text-gold">2</span>
@@ -120,7 +120,7 @@ const Hero = () => {
 
           {/* H2 - SEO secondary heading */}
           <h2 className="mb-3 font-serif text-3xl xl:text-4xl leading-tight tracking-tight text-muted-foreground animate-fade-up delay-100">
-            500+ Zero-Proof Wines, Beers & Spirits
+            500+ Zero-Proof Wines, Beers & Spirits a Year
           </h2>
           <p className="mb-6 font-sans text-xs xl:text-sm font-bold uppercase tracking-[0.25em] text-forest/70 animate-fade-up delay-100">
             Bottle Shops <span className="text-gold">·</span> Hospitality
@@ -128,14 +128,14 @@ const Hero = () => {
 
           {/* Supporting paragraph */}
           <p className="font-sans text-lg xl:text-xl text-muted-foreground max-w-xl mb-8 animate-fade-up delay-200">
-            People aren't going alcohol-free because they want less. They want better. That's what we pour: 500+ non-alcoholic wines, craft NA beers, and zero-proof spirits, hand-picked at our San Diego bottle shops to turn skeptics into regulars. Curious, committed, or just sober-curious, you're welcome here.
+            People aren't going alcohol-free because they want less. They want better. That's what we pour: 500+ non-alcoholic wines, craft NA beers, and zero-proof spirits a year, hand-picked at our San Diego bottle shops to turn skeptics into regulars. Curious, committed, or just sober-curious, you're welcome here.
           </p>
 
           {/* Stats row */}
           <div className="flex justify-between gap-6 mb-10 py-6 border-y-2 border-forest/20 max-w-lg animate-fade-up delay-300">
             <div>
               <span className="block font-serif text-4xl font-bold text-gold">500+</span>
-              <span className="font-sans text-xs uppercase tracking-wider text-muted-foreground">Flavors & Styles</span>
+              <span className="font-sans text-xs uppercase tracking-wider text-muted-foreground">Drinks a Year</span>
             </div>
             <div>
               <span className="block font-serif text-4xl font-bold text-gold">2</span>
@@ -218,7 +218,7 @@ const Hero = () => {
           <span className="inline-block font-sans text-xs lg:text-sm uppercase tracking-[0.2em]">
             <span className="mx-8 lg:mx-12">Drink Differently</span>
             <span className="text-teal-dark/40">✦</span>
-            <span className="mx-8 lg:mx-12">500+ Flavors</span>
+            <span className="mx-8 lg:mx-12">500+ Drinks a Year</span>
             <span className="text-teal-dark/40">✦</span>
             <span className="mx-8 lg:mx-12">Ocean Beach</span>
             <span className="text-teal-dark/40">✦</span>
@@ -228,7 +228,7 @@ const Hero = () => {
             <span className="text-teal-dark/40">✦</span>
             <span className="mx-8 lg:mx-12">Drink Differently</span>
             <span className="text-teal-dark/40">✦</span>
-            <span className="mx-8 lg:mx-12">500+ Flavors</span>
+            <span className="mx-8 lg:mx-12">500+ Drinks a Year</span>
             <span className="text-teal-dark/40">✦</span>
             <span className="mx-8 lg:mx-12">Ocean Beach</span>
             <span className="text-teal-dark/40">✦</span>

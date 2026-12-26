@@ -67,10 +67,10 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     tagline: "Our flagship bottle shop and non-alcoholic lounge",
     intro: [
       "Pacific Beach is where Monday Morning started, and it is still the full experience: San Diego's original dedicated non-alcoholic bottle shop, with a proper lounge to hang out in and a tasting bar so you can try before you buy.",
-      "Two minutes from the boardwalk on Garnet Ave, with a rare thing in PB, easy parking. Come browse 500+ alcohol-free drinks, post up in the lounge, or catch live music and an event.",
+      "Two minutes from the boardwalk on Garnet Ave, with a rare thing in PB, easy parking. Come browse 450+ alcohol-free drinks, post up in the lounge, or catch live music and an event.",
     ],
     highlights: [
-      "500+ non-alcoholic beers, wines, spirits, and functional drinks",
+      "450+ non-alcoholic beers, wines, spirits, and functional drinks",
       "Tasting bar for NA spirits and functional drinks",
       "Kava Haven slushies and Vibations, our craft alcohol-free cocktails",
     ],
@@ -103,7 +103,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     image: "/images/pacific-beach-location.jpg",
     metaTitle: "Non-Alcoholic Bottle Shop in Pacific Beach | Monday Morning",
     metaDescription:
-      "Monday Morning's flagship non-alcoholic bottle shop and lounge in Pacific Beach. 500+ NA beers, wines, spirits and functional drinks, a tasting bar, free wifi, seating for 25, and easy parking. 1854 Garnet Ave.",
+      "Monday Morning's flagship non-alcoholic bottle shop and lounge in Pacific Beach. 450+ NA beers, wines, spirits and functional drinks, a tasting bar, free wifi, seating for 25, and easy parking. 1854 Garnet Ave.",
     googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJG-eShv4B3IARyUdY1QTXgi4",
   },
   {

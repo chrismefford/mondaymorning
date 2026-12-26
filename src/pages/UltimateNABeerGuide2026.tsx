@@ -256,7 +256,7 @@ const UltimateNABeerGuide2026 = () => {
               </p>
               <p>
                 This guide exists because the category got too big to navigate
-                without help. We carry over 500 alcohol-free options at our
+                without help. We carry over 450 alcohol-free options at our
                 Pacific Beach and Ocean Beach shops, and we taste new arrivals
                 every week. What follows is the shortlist: every NA beer
                 currently on our shelf, organized by style, with the brands and
@@ -566,7 +566,7 @@ const UltimateNABeerGuide2026 = () => {
               <p>
                 The Ultimate Non-Alcoholic Beer Guide is curated by Zane Curtis,
                 founder of Monday Morning Bottle Shop in San Diego. Monday
-                Morning carries over 500 alcohol-free beverages and was San
+                Morning carries over 450 alcohol-free beverages and was San
                 Diego's first dedicated NA bottle shop. We taste every beer we
                 sell. We update this guide quarterly as new brands launch and
                 existing brands reformulate.

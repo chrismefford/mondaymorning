@@ -13,7 +13,7 @@ const NonAlcoholicDrinks = () => (
     subhead="Beer, wine, spirits, and functional drinks that deliver the ritual of a great drink without the alcohol. This is the complete map. Use it, share it, drink from it."
     tldr="Non-alcoholic drinks are beverages under 0.5% ABV designed to replace alcohol without sacrificing taste. The category now spans craft NA beer, dealcoholized wine, complex zero-proof spirits, and functional drinks made with adaptogens or kava. The best place to start is with whatever you already drink: NA versions of beer, wine, and cocktails are now genuinely good. Skip the supermarket basics and try the small craft makers, that is where the category got serious."
     heroImage={`${SITE_URL}/og-non-alcoholic-drinks.jpg`}
-    ctaPrimary={{ label: "Shop 500+ NA drinks", href: "/shop" }}
+    ctaPrimary={{ label: "Shop 450+ NA drinks", href: "/shop" }}
     ctaSecondary={{ label: "Visit a tasting room", href: "/locations" }}
     breadcrumbs={[
       { name: "Home", url: SITE_URL },
@@ -92,7 +92,7 @@ const NonAlcoholicDrinks = () => (
               <strong>Online specialty retailers.</strong> Wide selection, ships nationally. The downside is shipping cost on heavy bottles and not being able to try before you buy.
             </p>
             <p>
-              <strong>Dedicated NA bottle shops.</strong> Best of both worlds, especially with an in store tasting bar. Monday Morning carries 500+ drinks across both <Link to="/locations">San Diego locations</Link> in Pacific Beach and Ocean Beach, and ships everything online. If you are in San Diego, see <Link to="/non-alcoholic-drinks-san-diego">our local guide</Link>.
+              <strong>Dedicated NA bottle shops.</strong> Best of both worlds, especially with an in store tasting bar. Monday Morning carries 450+ drinks across both <Link to="/locations">San Diego locations</Link> in Pacific Beach and Ocean Beach, and ships everything online. If you are in San Diego, see <Link to="/non-alcoholic-drinks-san-diego">our local guide</Link>.
             </p>
           </>
         ),

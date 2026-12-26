@@ -42,7 +42,7 @@ const partners = [
 
 const Locations = () => {
   const pageTitle = "Visit Our NA Bottle Shops in San Diego: PB & OB | Monday Morning";
-  const pageDescription = "Find Monday Morning across San Diego: our Pacific Beach and Ocean Beach non-alcoholic bottle shops, each with a tasting bar and 500+ alcohol-free drinks.";
+  const pageDescription = "Find Monday Morning across San Diego: our Pacific Beach and Ocean Beach non-alcoholic bottle shops, each with a tasting bar and 450+ alcohol-free drinks.";
   const canonicalUrl = getCanonicalUrl("/locations");
 
   return (
@@ -95,7 +95,7 @@ const Locations = () => {
               Visit <span className="font-script text-gold text-[1.15em] leading-none">Monday Morning</span>
             </h1>
             <p className="font-sans text-muted-foreground max-w-2xl mx-auto text-lg">
-              Stop by one of our locations to explore 500+ flavors, or find us at your favorite local restaurant or bar.
+              Stop by one of our locations to explore 450+ flavors, or find us at your favorite local restaurant or bar.
             </p>
           </div>
         </section>

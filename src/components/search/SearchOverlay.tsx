@@ -213,7 +213,7 @@ const SearchOverlay = ({ isOpen, onClose }: SearchOverlayProps) => {
           {!debouncedQuery && (
             <div className="text-center mb-6 lg:mb-8">
               <span className="font-sans text-[11px] lg:text-xs font-bold uppercase tracking-[0.3em] text-gold mb-3 block">
-                500+ zero-proof drinks
+                450+ zero-proof drinks
               </span>
               <h2 className="font-serif text-3xl lg:text-5xl text-forest leading-[1.02]">
                 Find your <span className="font-script text-gold text-[1.2em] leading-none">Vibation.</span>
@@ -230,7 +230,7 @@ const SearchOverlay = ({ isOpen, onClose }: SearchOverlayProps) => {
                 aria-label="Search products"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search 500+ drinks..."
+                placeholder="Search 450+ drinks..."
                 className="w-full bg-transparent py-5 pl-14 pr-4 font-serif text-xl lg:text-2xl text-forest placeholder:text-forest/40 focus:outline-none"
               />
               {query && (

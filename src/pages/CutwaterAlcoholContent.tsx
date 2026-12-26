@@ -724,7 +724,7 @@ const CutwaterAlcoholContent = () => {
               Ready to Try Non-Alcoholic Cocktails?
             </h2>
             <p className="font-sans text-forest/70 mb-8 max-w-lg mx-auto">
-              Explore 500+ non-alcoholic drinks at Monday Morning Bottle Shop. Same convenience as Cutwater, zero alcohol, zero compromise.
+              Explore 450+ non-alcoholic drinks at Monday Morning Bottle Shop. Same convenience as Cutwater, zero alcohol, zero compromise.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link to="/shop">

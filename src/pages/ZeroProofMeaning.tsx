@@ -839,7 +839,7 @@ const ZeroProofMeaning = () => {
               Ready to Go Zero-Proof?
             </h2>
             <p className="font-sans text-forest/70 mb-8 max-w-lg mx-auto">
-              Explore 500+ non-alcoholic drinks at Monday Morning Bottle Shop. Shop online or visit our San Diego tasting rooms.
+              Explore 450+ non-alcoholic drinks at Monday Morning Bottle Shop. Shop online or visit our San Diego tasting rooms.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link to="/shop">

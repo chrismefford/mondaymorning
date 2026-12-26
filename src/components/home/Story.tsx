@@ -11,7 +11,7 @@ const Story = () => {
       icon: Store,
       title: "Retail",
       subtitle: "Bottle Shops & Tasting Rooms",
-      description: "Our bottle shops let you try before you buy, so you leave with confidence, not a guess. 500+ options, free tastings, zero pressure.",
+      description: "Our bottle shops let you try before you buy, so you leave with confidence, not a guess. 450+ options, free tastings, zero pressure.",
       href: "/locations",
     },
     {
@@ -33,7 +33,7 @@ const Story = () => {
   const stats = [
     { value: "61%", label: "of Gen Z are drinking less" },
     { value: "49%", label: "of Millennials are cutting back" },
-    { value: "500+", label: "flavors to discover" },
+    { value: "500+", label: "different drinks a year" },
   ];
 
   return (
@@ -92,7 +92,7 @@ const Story = () => {
                   I'm Zane. I still love a good night out. I just got tired of paying for it the next morning. When I went looking for alcohol-free drinks that didn't taste like sad, flat juice, they barely existed. So I built the place I wished I'd had.
                 </p>
                 <p>
-                  Monday Morning is San Diego's first non-alcoholic bottle shop and lounge. No lectures, no judgment, no wellness-influencer energy. Just <strong className="text-forest">500+ genuinely good drinks</strong> and a crew that gets it, whether you're sober, sober-curious, pregnant, training, or just done waking up feeling like garbage.
+                  Monday Morning is San Diego's first non-alcoholic bottle shop and lounge. No lectures, no judgment, no wellness-influencer energy. Just <strong className="text-forest">450+ genuinely good drinks</strong> and a crew that gets it, whether you're sober, sober-curious, pregnant, training, or just done waking up feeling like garbage.
                 </p>
                 <p className="text-lg lg:text-xl font-medium text-forest">
                   Our favorite customers? The ones who don't believe us yet.

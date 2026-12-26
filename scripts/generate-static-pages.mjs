@@ -252,7 +252,7 @@ function generateAuthorityBody(entry) {
       </section>${sections}${faqs}${related}
       <section>
         <h2>Try before you buy</h2>
-        <p>Two San Diego tasting rooms. 500+ non-alcoholic drinks on the shelf. Try before you commit, or shop the full catalog online.</p>
+        <p>Two San Diego tasting rooms. 450+ non-alcoholic drinks in our lineup. Try before you commit, or shop the full catalog online.</p>
         <p><a href="/shop">Shop online</a> | <a href="/locations">Visit a tasting room</a></p>
       </section>
     </article>
@@ -542,7 +542,7 @@ const localBusinessSchema = {
   "@type": "Store",
   name: SITE_NAME,
   description:
-    "San Diego's dedicated non-alcoholic bottle shop with 500+ NA beers, wines, spirits, and functional drinks. Try before you buy at our Pacific Beach and Ocean Beach shops.",
+    "San Diego's dedicated non-alcoholic bottle shop with 450+ NA beers, wines, spirits, and functional drinks. Try before you buy at our Pacific Beach and Ocean Beach shops.",
   keywords: "non-alcoholic bottle shop, NA beer, NA wine, NA spirits, alcohol-free drinks, San Diego",
   url: SITE_URL,
   telephone: "+1-858-412-3253",
@@ -725,15 +725,15 @@ function generateHomepageBody() {
     <section>
       ${img("logo-primary-gold", "Monday Morning Bottle Shop logo", 'width="200" height="80" ')}
       <h1>America's #1 Non-Alcoholic Bottle Shop &amp; Tasting Room</h1>
-      <h2>500+ Zero Proof Wines, Beers &amp; Spirits</h2>
-      <p>Think non-alcoholic drinks can't taste good? We love skeptics. Come in, try something, and we'll make you a believer. Shop over 500 alcohol-free wines, craft NA beers, zero-proof spirits, and functional drinks online or at our San Diego locations in Pacific Beach and Ocean Beach.</p>
-      <p>Monday Morning is San Diego's premier non-alcoholic bottle shop with 500+ flavors. Try before you buy at our Pacific Beach and Ocean Beach tasting rooms.</p>
+      <h2>500+ Zero Proof Wines, Beers &amp; Spirits a Year</h2>
+      <p>Think non-alcoholic drinks can't taste good? We love skeptics. Come in, try something, and we'll make you a believer. Shop over 450 alcohol-free wines, craft NA beers, zero-proof spirits, and functional drinks online or at our San Diego locations in Pacific Beach and Ocean Beach.</p>
+      <p>Monday Morning is San Diego's premier non-alcoholic bottle shop with 450+ flavors. Try before you buy at our Pacific Beach and Ocean Beach tasting rooms.</p>
       <p><a href="https://youtu.be/kVIqnUY-SvY">As seen on ABC 10News: Inside San Diego's Growing Nonalcoholic Beverage Scene</a></p>
       ${img("kava-haven", "Kava Haven non-alcoholic kava drink at Monday Morning Bottle Shop", 'width="300" height="400" ')}
       ${img("sentia-gold", "Sentia Gold non-alcoholic spirit with botanical ingredients", 'width="300" height="400" ')}
       ${img("bolle-rose", "Bollé Rosé non-alcoholic sparkling wine", 'width="300" height="400" ')}
       <ul>
-        <li>500+ Flavors &amp; Styles</li>
+        <li>500+ Drinks a Year</li>
         <li>2 San Diego Locations, Pacific Beach &amp; Ocean Beach</li>
         <li>#1 NA Bottle Shop in America</li>
       </ul>
@@ -788,7 +788,7 @@ function generateHomepageBody() {
     <section>
       <h2>Follow Us on Instagram</h2>
       ${img("ig-storefront", "Monday Morning Bottle Shop storefront in Pacific Beach San Diego", 'width="300" height="300" ')}
-      ${img("ig-shop-interior", "Inside Monday Morning Bottle Shop, 500+ non-alcoholic drinks on display", 'width="300" height="300" ')}
+      ${img("ig-shop-interior", "Inside Monday Morning Bottle Shop, 450+ non-alcoholic drinks on display", 'width="300" height="300" ')}
       ${img("ig-friends-cheers", "Friends cheering with non-alcoholic drinks at Monday Morning", 'width="300" height="300" ')}
       ${img("ig-beer-shelf", "Non-alcoholic craft beer selection at Monday Morning Bottle Shop", 'width="300" height="300" ')}
       ${img("ig-amethyst", "Amethyst non-alcoholic drink at Monday Morning Bottle Shop", 'width="300" height="300" ')}
@@ -808,7 +808,7 @@ function generateShopBody() {
   <main>
     <section>
       <h1>Shop Non-Alcoholic Drinks</h1>
-      <p>500+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room.</p>
+      <p>450+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room.</p>
     </section>
     <section>
       <h2>Beach Day</h2>
@@ -876,7 +876,7 @@ function generateAboutBody() {
     </section>
     <section>
       <h2>Sip, Sit, Shop</h2>
-      ${img("ig-shop-interior", "Inside Monday Morning Bottle Shop, browse 500+ non-alcoholic drinks", 'width="600" height="400" ')}
+      ${img("ig-shop-interior", "Inside Monday Morning Bottle Shop, browse 450+ non-alcoholic drinks", 'width="600" height="400" ')}
       <p><strong>Sip:</strong> Sample AF options until you find your favorite. Every bottle is available to try, no purchase necessary.</p>
       <p><strong>Sit:</strong> Grab a seat at our tasting bar. Enjoy craft NA cocktails in a space built for connection.</p>
       <p><strong>Shop:</strong> Take your favorites home. We ship nationwide or pick up in-store at OB or PB.</p>
@@ -913,7 +913,7 @@ function generateLocationsBody() {
   <main>
     <section>
       <h1>Monday Morning Store Locations, San Diego NA Bottle Shop</h1>
-      <p>Visit our two San Diego locations to try before you buy. Sample from 500+ non-alcoholic beverages at our Pacific Beach and Ocean Beach tasting rooms.</p>
+      <p>Visit our two San Diego locations to try before you buy. Taste NA spirits and functional drinks at our Pacific Beach and Ocean Beach tasting rooms, and shop 450+ non-alcoholic drinks.</p>
       ${img("ig-storefront", "Monday Morning Bottle Shop storefront in Pacific Beach, San Diego", 'width="600" height="400" ')}
     </section>
     <section>
@@ -971,13 +971,13 @@ function generateServicesBody() {
     <section>
       <h1>Wholesale &amp; B2B Services, Non-Alcoholic Beverages for Bars &amp; Restaurants</h1>
       <p>Partner with Monday Morning for wholesale non-alcoholic beverages. Premium NA beer, wine, spirits, and mocktails for bars, restaurants, hotels, and retailers in San Diego and beyond.</p>
-      ${img("ig-beer-shelf", "Non-alcoholic beverage selection for wholesale, 500+ products available at Monday Morning", 'width="600" height="400" ')}
+      ${img("ig-beer-shelf", "Non-alcoholic beverage selection for wholesale, 450+ products available at Monday Morning", 'width="600" height="400" ')}
     </section>
     <section>
       <h2>Why Partner with Monday Morning?</h2>
       <p>The non-alcoholic beverage market is booming. 61% of Gen Z and 49% of Millennials are drinking less. Adding premium NA options to your menu captures this growing demand and increases revenue per guest.</p>
       <ul>
-        <li>Curated selection of 500+ premium NA beverages</li>
+        <li>Curated selection of 450+ premium NA beverages</li>
         <li>Staff training and menu development</li>
         <li>Competitive wholesale pricing</li>
         <li>Local San Diego delivery</li>
@@ -1132,7 +1132,7 @@ function generateNADrinksSanDiegoBody() {
     <section>
       <h1>Non-Alcoholic Drinks in San Diego</h1>
       ${img("beach-bonfire-beers", "Friends enjoying non-alcoholic drinks at a San Diego beach bonfire", 'width="1200" height="600" ')}
-      <p>Monday Morning is San Diego's dedicated non-alcoholic bottle shop. We stock over 500 zero-proof beers, wines, spirits, and functional drinks. Walk into our Pacific Beach or Ocean Beach locations and try before you commit: tastes of NA spirits and functional drinks, beer by the single can, and wine flight nights. Prefer to shop from home? Our full catalog is available online with fast shipping.</p>
+      <p>Monday Morning is San Diego's dedicated non-alcoholic bottle shop. We carry over 450 zero-proof beers, wines, spirits, and functional drinks. Walk into our Pacific Beach or Ocean Beach locations and try before you commit: tastes of NA spirits and functional drinks, beer by the single can, and wine flight nights. Prefer to shop from home? Our full catalog is available online with fast shipping.</p>
       <a href="/collections/all">Shop Online</a>
       <a href="/locations">Visit Our San Diego Locations</a>
     </section>
@@ -1146,7 +1146,7 @@ function generateNADrinksSanDiegoBody() {
     <section>
       <h2>Largest Selection of Non-Alcoholic Drinks in San Diego</h2>
       ${img("na-wine-cheers", "Non-alcoholic wine tasting in San Diego at Monday Morning Bottle Shop", 'width="600" height="500" ')}
-      <p>No other store in San Diego comes close to our range. Over 500 products across every category. Here is what you will find:</p>
+      <p>No other store in San Diego comes close to our range. Over 450 products across every category. Here is what you will find:</p>
       <ul>
         <li><strong>Non-Alcoholic Beer</strong>, IPAs, lagers, stouts, sours, and wheat beers from Athletic Brewing, Bravus, Partake, and dozens more.</li>
         <li><strong>Non-Alcoholic Wine</strong>, Reds, whites, ros\u00e9s, and sparkling wines that deliver real complexity. No compromise on taste.</li>
@@ -1154,7 +1154,7 @@ function generateNADrinksSanDiegoBody() {
         <li><strong>Ready-to-Drink Mocktails</strong>, Grab-and-go options for picnics, parties, and weeknight dinners. Open and enjoy.</li>
         <li><strong>Functional Beverages</strong>, Adaptogens, nootropics, CBD, and botanical blends. Drinks that do more than taste good.</li>
       </ul>
-      <a href="/collections/all">Browse All 500+ Products</a>
+      <a href="/collections/all">Browse All 450+ Products</a>
     </section>
     <section>
       <h2>Visit Our San Diego Bottle Shop</h2>
@@ -1174,7 +1174,7 @@ function generateNADrinksSanDiegoBody() {
     <section>
       <h2>Frequently Asked Questions About Non-Alcoholic Drinks in San Diego</h2>
       <h3>Where can I buy non-alcoholic drinks in San Diego?</h3>
-      <p>Monday Morning has two dedicated non-alcoholic bottle shops in San Diego. Visit us at 1854 Garnet Ave in Pacific Beach or 4967 Newport Ave in Ocean Beach. We carry over 500 zero-proof beers, wines, spirits, and functional drinks. You can also shop our full catalog online with shipping available.</p>
+      <p>Monday Morning has two dedicated non-alcoholic bottle shops in San Diego. Visit us at 1854 Garnet Ave in Pacific Beach or 4967 Newport Ave in Ocean Beach. We carry over 450 zero-proof beers, wines, spirits, and functional drinks. You can also shop our full catalog online with shipping available.</p>
       <h3>Do non-alcoholic drinks contain alcohol?</h3>
       <p>Most non-alcoholic drinks contain less than 0.5% ABV, which is the legal threshold. Many of our products are completely 0.0% ABV. For reference, a ripe banana contains roughly the same amount of alcohol as a 0.5% drink. Our staff can help you find options that match your preferences.</p>
       <h3>What are the best non-alcoholic beers in San Diego?</h3>
@@ -1298,7 +1298,7 @@ function generateBestNADrinksBody() {
       <p>Five years ago, choosing a non-alcoholic drink at a bar or restaurant meant sparkling water or a sugary mocktail. That era is over. The non-alcoholic beverage industry has undergone a complete transformation, driven by consumer demand, investment in brewing technology, and a cultural shift in how people think about drinking.</p>
       <p>The sober-curious movement is not fringe. According to industry data, over 40% of adults now actively reduce their alcohol consumption. The reasons vary: health, fitness, mental clarity, pregnancy, recovery, religion, or simply preference. What unites them is the demand for great-tasting alternatives.</p>
       <p>Non-alcoholic beer, wine, spirits, and functional beverages have answered that demand. The best options today compete directly with their alcoholic counterparts on flavor, complexity, and experience. The only thing missing is the alcohol.</p>
-      <p>At Monday Morning Bottle Shop, we carry over 500 non-alcoholic products across every category. This guide is designed to help you navigate the best of what the category has to offer.</p>
+      <p>At Monday Morning Bottle Shop, we carry over 450 non-alcoholic products across every category. This guide is designed to help you navigate the best of what the category has to offer.</p>
     </section>
     <section>
       <h2>Best Non-Alcoholic Drinks by Category</h2>
@@ -1359,7 +1359,7 @@ function generateBestNADrinksBody() {
       <p>Absolutely. Non-alcoholic spirits are designed for mixing. Use them exactly as you would regular spirits in any cocktail recipe.</p>
     </section>
     <section>
-      <h2>Explore 500+ Non-Alcoholic Drinks</h2>
+      <h2>Explore 450+ Non-Alcoholic Drinks</h2>
       ${img("sparkling-celebration", "Sparkling non-alcoholic drinks for celebrations at Monday Morning Bottle Shop", 'width="600" height="500" ')}
       <p>Shop our full catalog online or visit Monday Morning Bottle Shop in San Diego. Every category. Every style. Something for everyone.</p>
       <a href="/shop">Shop All Drinks</a>
@@ -1523,7 +1523,7 @@ function generateAlcoholFreeLifestyleBody() {
       <p>Having quality non-alcoholic drinks in your fridge makes the swap effortless. Start with what you already like.</p>
       <h3>Step 3: Let results speak</h3>
       <p>Notice your sleep, your mornings, your mood. The benefits create their own momentum.</p>
-      <p>Monday Morning carries over 500 non-alcoholic drinks across every category. Whatever your starting point, we have something that will make the transition feel less like sacrifice and more like discovery.</p>
+      <p>Monday Morning carries over 450 non-alcoholic drinks across every category. Whatever your starting point, we have something that will make the transition feel less like sacrifice and more like discovery.</p>
       <a href="/shop">Start Shopping</a>
       <a href="/recipes">Explore Recipes</a>
     </section>
@@ -1549,7 +1549,7 @@ function generateAlcoholFreeLifestyleBody() {
     <section>
       <h2>Your Alcohol-Free Journey Starts Here</h2>
       ${img("garden-party-toast", "Garden party toast with non-alcoholic drinks celebrating the alcohol-free lifestyle", 'width="600" height="500" ')}
-      <p>Explore 500+ non-alcoholic drinks that make the alcohol-free lifestyle easy, enjoyable, and genuinely satisfying.</p>
+      <p>Explore 450+ non-alcoholic drinks that make the alcohol-free lifestyle easy, enjoyable, and genuinely satisfying.</p>
       <a href="/shop">Shop All Drinks</a>
       <a href="/blog">Read Our Blog</a>
     </section>
@@ -1583,7 +1583,7 @@ function generateCollectionBody(route, allProducts) {
     "beach-bonfire": ["beach-sunset-1", "Beach bonfire vibes with non-alcoholic drinks at sunset"],
     "weddings": ["sparkling-celebration", "Non-alcoholic sparkling wine for weddings and celebrations"],
     "aperitifs": ["aperitif-golden-hour", "Non-alcoholic aperitifs and digestifs for golden hour"],
-    "all": ["ig-shop-interior", "Browse all 500+ non-alcoholic drinks at Monday Morning Bottle Shop"],
+    "all": ["ig-shop-interior", "Browse all 450+ non-alcoholic drinks at Monday Morning Bottle Shop"],
     "beach-day": ["friends-beach-toast", "Non-alcoholic drinks for a perfect beach day in San Diego"],
     "date-night": ["dinner-party-toast", "Sophisticated non-alcoholic drinks for date night"],
     "golden-hour": ["rooftop-cheers", "Non-alcoholic aperitifs and spritzes for golden hour"],
@@ -1811,8 +1811,8 @@ const staticRoutes = [
   {
     path: "/",
     // Must match src/pages/Index.tsx (what the rendered page shows).
-    title: "Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits | Monday Morning",
-    description: "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Taste before you buy at our Pacific Beach and Ocean Beach bars, or ship nationwide.",
+    title: "Non-Alcoholic Drinks: 450+ NA Beer, Wine & Spirits | Monday Morning",
+    description: "Shop 450+ non-alcoholic beers, wines, spirits and mocktails. Taste before you buy at our Pacific Beach and Ocean Beach bars, or ship nationwide.",
     schema: [organizationSchema, websiteSchema, localBusinessSchema],
   },
   {
@@ -1824,13 +1824,13 @@ const staticRoutes = [
   {
     path: "/gift-cards",
     title: "Gift Cards | Monday Morning Bottle Shop",
-    description: "Give the gift of drinking differently. A Monday Morning gift card unlocks 500+ non-alcoholic beers, wines, and spirits, redeemable online and at both San Diego tasting rooms. Amounts from $25 to $500.",
+    description: "Give the gift of drinking differently. A Monday Morning gift card unlocks 450+ non-alcoholic beers, wines, and spirits, redeemable online and at both San Diego tasting rooms. Amounts from $25 to $500.",
     schema: [organizationSchema],
   },
   {
     path: "/about",
     title: "Our Story: San Diego's Non-Alcoholic Bottle Shop | Monday Morning",
-    description: "Meet Zane, the founder of Monday Morning. Discover why we created San Diego's premier non-alcoholic bottle shop with 500+ flavors to help you drink differently.",
+    description: "Meet Zane, the founder of Monday Morning. Discover why we created San Diego's premier non-alcoholic bottle shop with 450+ flavors to help you drink differently.",
     schema: [organizationSchema],
   },
   {
@@ -1842,13 +1842,13 @@ const staticRoutes = [
   {
     path: "/locations",
     title: "Visit Our NA Bottle Shops in San Diego: PB & OB | Monday Morning",
-    description: "Find Monday Morning across San Diego: our Pacific Beach and Ocean Beach non-alcoholic bottle shops, each with a tasting bar and 500+ alcohol-free drinks.",
+    description: "Find Monday Morning across San Diego: our Pacific Beach and Ocean Beach non-alcoholic bottle shops, each with a tasting bar and 450+ alcohol-free drinks.",
     schema: [organizationSchema, localBusinessSchema],
   },
   {
     path: "/locations/pacific-beach",
     title: "Non-Alcoholic Bottle Shop in Pacific Beach | Monday Morning",
-    description: "Monday Morning's flagship non-alcoholic bottle shop and lounge in Pacific Beach. 500+ NA beers, wines, spirits and functional drinks, a tasting bar, free wifi, seating for 25, and easy parking. 1854 Garnet Ave.",
+    description: "Monday Morning's flagship non-alcoholic bottle shop and lounge in Pacific Beach. 450+ NA beers, wines, spirits and functional drinks, a tasting bar, free wifi, seating for 25, and easy parking. 1854 Garnet Ave.",
     ogImage: `${SITE_URL}/images/pacific-beach-location.jpg`,
     schema: [{
       "@context": "https://schema.org",
@@ -1955,8 +1955,8 @@ const staticRoutes = [
   },
   {
     path: "/non-alcoholic-drinks-san-diego",
-    title: "Non-Alcoholic Drinks San Diego | 500+ Zero Proof Options",
-    description: "San Diego's largest non-alcoholic bottle shop. 500+ zero-proof beers, wines, spirits and functional drinks. Visit our Pacific Beach and Ocean Beach locations or shop online.",
+    title: "Non-Alcoholic Drinks San Diego | 450+ Zero Proof Options",
+    description: "San Diego's largest non-alcoholic bottle shop. 450+ zero-proof beers, wines, spirits and functional drinks. Visit our Pacific Beach and Ocean Beach locations or shop online.",
     schema: [
       organizationSchema,
       localBusinessSchema,
@@ -1969,7 +1969,7 @@ const staticRoutes = [
             name: "Where can I buy non-alcoholic drinks in San Diego?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Monday Morning has two dedicated non-alcoholic bottle shops in San Diego. Visit us at 1854 Garnet Ave in Pacific Beach or 4967 Newport Ave in Ocean Beach. We carry over 500 zero-proof beers, wines, spirits, and functional drinks. You can also shop our full catalog online with shipping available.",
+              text: "Monday Morning has two dedicated non-alcoholic bottle shops in San Diego. Visit us at 1854 Garnet Ave in Pacific Beach or 4967 Newport Ave in Ocean Beach. We carry over 450 zero-proof beers, wines, spirits, and functional drinks. You can also shop our full catalog online with shipping available.",
             },
           },
           {
@@ -2034,7 +2034,7 @@ const staticRoutes = [
   {
     path: "/best-non-alcoholic-drinks",
     title: "Best Non-Alcoholic Drinks in 2026 | Complete Category Guide",
-    description: "Discover the best non-alcoholic drinks across every category, beer, wine, spirits, and functional beverages. Expert picks, occasion guides, and 500+ options at Monday Morning.",
+    description: "Discover the best non-alcoholic drinks across every category, beer, wine, spirits, and functional beverages. Expert picks, occasion guides, and 450+ options at Monday Morning.",
     schema: [
       organizationSchema,
       {
@@ -2180,7 +2180,7 @@ const staticRoutes = [
   {
     path: "/non-alcoholic-breweries-san-diego",
     title: "Non-Alcoholic Breweries in San Diego (2026): Where to Find Local NA Beer | Monday Morning",
-    description: "Which San Diego breweries make non-alcoholic beer, and where can you taste and buy it? The honest local landscape, plus 500+ alcohol-free beers at Monday Morning in Pacific Beach and Ocean Beach.",
+    description: "Which San Diego breweries make non-alcoholic beer, and where can you taste and buy it? The honest local landscape, plus 450+ alcohol-free drinks at Monday Morning in Pacific Beach and Ocean Beach.",
     schema: [organizationSchema],
   },
   {
@@ -2243,7 +2243,7 @@ const staticRoutes = [
   {
     path: "/cart",
     title: "Shopping Cart | Monday Morning Bottle Shop",
-    description: "Review your cart and checkout. Shop 500+ non-alcoholic drinks at Monday Morning Bottle Shop.",
+    description: "Review your cart and checkout. Shop 450+ non-alcoholic drinks at Monday Morning Bottle Shop.",
     noIndex: true,
     schema: [],
   },
@@ -2342,9 +2342,9 @@ const staticRoutes = [
   },
   {
     path: "/collections/all",
-    title: "All Products | 500+ Non-Alcoholic Drinks | Monday Morning Bottle Shop",
-    description: "Browse our complete collection of 500+ non-alcoholic drinks. NA beer, wine, spirits, mocktails, functional elixirs & more at Monday Morning Bottle Shop.",
-    schema: [organizationSchema, collectionPageSchema("All Products", "Browse our complete collection of 500+ non-alcoholic drinks.", "all")],
+    title: "All Products | 450+ Non-Alcoholic Drinks | Monday Morning Bottle Shop",
+    description: "Browse our complete collection of 450+ non-alcoholic drinks. NA beer, wine, spirits, mocktails, functional elixirs & more at Monday Morning Bottle Shop.",
+    schema: [organizationSchema, collectionPageSchema("All Products", "Browse our complete collection of 450+ non-alcoholic drinks.", "all")],
   },
   {
     path: "/collections/beach-day",
@@ -2780,7 +2780,7 @@ async function main() {
   const notFoundRoute = {
     path: "/404",
     title: "Page Not Found | Monday Morning Bottle Shop",
-    description: "The page you are looking for does not exist. Browse our collection of 500+ non-alcoholic drinks at Monday Morning Bottle Shop.",
+    description: "The page you are looking for does not exist. Browse our collection of 450+ non-alcoholic drinks at Monday Morning Bottle Shop.",
     noIndex: true,
     schema: [],
   };

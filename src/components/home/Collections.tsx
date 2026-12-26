@@ -91,7 +91,7 @@ const Collections = () => {
               size="lg"
               className="font-sans text-sm font-bold uppercase tracking-widest bg-forest text-cream hover:bg-forest-deep px-8 py-6 group"
             >
-              Browse all 500+
+              Browse all 450+
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </Link>

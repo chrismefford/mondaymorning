@@ -262,7 +262,7 @@ const AlcoholFreeLifestyle = () => {
                   ))}
                 </div>
                 <p>
-                  Monday Morning carries over 500 non-alcoholic drinks across every category. Whatever your starting point, we have something that will make the transition feel less like sacrifice and more like discovery.
+                  Monday Morning carries over 450 non-alcoholic drinks across every category. Whatever your starting point, we have something that will make the transition feel less like sacrifice and more like discovery.
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">
@@ -312,7 +312,7 @@ const AlcoholFreeLifestyle = () => {
               Your Alcohol-Free Journey Starts Here
             </h2>
             <p className="font-sans text-forest/70 mb-8 max-w-lg mx-auto">
-              Explore 500+ non-alcoholic drinks that make the alcohol-free lifestyle easy, enjoyable, and genuinely satisfying.
+              Explore 450+ non-alcoholic drinks that make the alcohol-free lifestyle easy, enjoyable, and genuinely satisfying.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link to="/shop">

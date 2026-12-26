@@ -44,7 +44,7 @@ const Newsletter = () => {
           </h2>
           
           <p className="font-sans text-sm text-forest/70 mb-8">
-            Be the first to know about new flavors hitting our 500+ selection
+            Be the first to know about new flavors hitting our 450+ selection
             and tastings at OB & PB.
           </p>
 
@@ -102,7 +102,7 @@ const Newsletter = () => {
             </h2>
             
             <p className="font-sans text-lg text-forest/70 mb-10">
-              Because Monday Mornings don't have to suck anymore. New flavors drop weekly across our 500+ selection, and you get first dibs on tastings at Ocean Beach & Pacific Beach.
+              Because Monday Mornings don't have to suck anymore. New flavors drop weekly across our 450+ selection, and you get first dibs on tastings at Ocean Beach & Pacific Beach.
             </p>
 
             <form 
@@ -165,7 +165,7 @@ const Newsletter = () => {
             <span className="text-teal-dark/40">✦</span>
             <span className="mx-8 lg:mx-12">Pacific Beach</span>
             <span className="text-teal-dark/40">✦</span>
-            <span className="mx-8 lg:mx-12">500+ Flavors</span>
+            <span className="mx-8 lg:mx-12">500+ Drinks a Year</span>
             <span className="text-teal-dark/40">✦</span>
             <span className="mx-8 lg:mx-12">Try Before You Buy</span>
             <span className="text-teal-dark/40">✦</span>
@@ -175,7 +175,7 @@ const Newsletter = () => {
             <span className="text-teal-dark/40">✦</span>
             <span className="mx-8 lg:mx-12">Pacific Beach</span>
             <span className="text-teal-dark/40">✦</span>
-            <span className="mx-8 lg:mx-12">500+ Flavors</span>
+            <span className="mx-8 lg:mx-12">500+ Drinks a Year</span>
             <span className="text-teal-dark/40">✦</span>
             <span className="mx-8 lg:mx-12">Try Before You Buy</span>
             <span className="text-teal-dark/40">✦</span>

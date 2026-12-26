@@ -210,7 +210,7 @@ const DryJanuarySanDiego = () => (
       {
         question: "Where can I buy non-alcoholic drinks in San Diego for Dry January?",
         answer:
-          "Monday Morning is San Diego's dedicated non-alcoholic bottle shop, with 500+ NA beers, wines, spirits and functional drinks at two shops: Pacific Beach (1854 Garnet Ave) and Ocean Beach (4967 Newport Ave). You can also order online for free in-store pickup.",
+          "Monday Morning is San Diego's dedicated non-alcoholic bottle shop, with 450+ NA beers, wines, spirits and functional drinks at two shops: Pacific Beach (1854 Garnet Ave) and Ocean Beach (4967 Newport Ave). You can also order online for free in-store pickup.",
       },
       {
         question: "Is there a non-alcoholic bar in San Diego?",

@@ -5,15 +5,15 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 const NonAlcoholicBreweriesSanDiego = () => (
   <AuthorityPage
     title="San Diego Non-Alcoholic Breweries & Local NA Beer | Monday Morning"
-    description="Which San Diego breweries make non-alcoholic beer, and where can you taste and buy it? The honest local landscape, plus 500+ alcohol-free beers at Monday Morning in Pacific Beach and Ocean Beach."
+    description="Which San Diego breweries make non-alcoholic beer, and where can you taste and buy it? The honest local landscape, plus 450+ alcohol-free drinks at Monday Morning in Pacific Beach and Ocean Beach."
     path="/non-alcoholic-breweries-san-diego"
     ogImage={DEFAULT_OG_IMAGE}
     eyebrow="San Diego Local"
     h1="Non-alcoholic breweries in San Diego"
     subhead="San Diego is a craft beer capital, so the alcohol-free question comes up a lot: is anyone here actually brewing NA beer, and where do you go to drink it? Here is the honest landscape and where to find the good stuff."
-    tldr="A few established San Diego breweries, like Pure Project and AleSmith, make their own non-alcoholic beers alongside their regular lineup. For the widest selection in one place, Monday Morning's two bottle shops (Pacific Beach and Ocean Beach) carry 500+ non-alcoholic beers, wines, spirits, and functional drinks, with a tasting bar at each so you can try before you buy."
+    tldr="A few established San Diego breweries, like Pure Project and AleSmith, make their own non-alcoholic beers alongside their regular lineup. For the widest selection in one place, Monday Morning's two bottle shops (Pacific Beach and Ocean Beach) carry 450+ non-alcoholic beers, wines, spirits, and functional drinks, with a tasting bar at each so you can try before you buy."
     ctaPrimary={{ label: "Find our shops", href: "/locations" }}
-    ctaSecondary={{ label: "Shop 500+ NA drinks", href: "/shop" }}
+    ctaSecondary={{ label: "Shop 450+ NA drinks", href: "/shop" }}
     breadcrumbs={[
       { name: "Home", url: SITE_URL },
       { name: "San Diego NA Drinks", url: `${SITE_URL}/non-alcoholic-drinks-san-diego` },
@@ -70,7 +70,7 @@ const NonAlcoholicBreweriesSanDiego = () => (
               </li>
             </ul>
             <p>
-              Between them we carry 500+ non-alcoholic beers, wines, spirits, and functional drinks. For a night out, more than 20 San Diego bars and restaurants pour the NA beers and drinks we distribute: <Link to="/stockists">see our hospitality partners</Link>. See all <Link to="/locations">our locations and hours</Link>, or browse the <Link to="/non-alcoholic-beer-guide">non-alcoholic beer guide</Link>.
+              Between them we carry 450+ non-alcoholic beers, wines, spirits, and functional drinks. For a night out, more than 20 San Diego bars and restaurants pour the NA beers and drinks we distribute: <Link to="/stockists">see our hospitality partners</Link>. See all <Link to="/locations">our locations and hours</Link>, or browse the <Link to="/non-alcoholic-beer-guide">non-alcoholic beer guide</Link>.
             </p>
           </>
         ),
@@ -85,7 +85,7 @@ const NonAlcoholicBreweriesSanDiego = () => (
       {
         question: "Where can I buy non-alcoholic beer in San Diego?",
         answer:
-          "Monday Morning is San Diego's dedicated non-alcoholic bottle shop, with two locations: 1854 Garnet Ave in Pacific Beach and 4967 Newport Ave in Ocean Beach. Both have tasting bars and carry 500+ non-alcoholic beers, wines, spirits, and functional drinks.",
+          "Monday Morning is San Diego's dedicated non-alcoholic bottle shop, with two locations: 1854 Garnet Ave in Pacific Beach and 4967 Newport Ave in Ocean Beach. Both have tasting bars, and between them we carry 450+ non-alcoholic beers, wines, spirits, and functional drinks.",
       },
       {
         question: "Can I taste non-alcoholic beer before I buy it?",

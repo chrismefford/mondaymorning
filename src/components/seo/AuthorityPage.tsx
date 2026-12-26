@@ -255,8 +255,8 @@ const AuthorityPage = ({
               Try before you buy
             </h2>
             <p className="font-sans text-cream/85 mb-8 max-w-xl mx-auto">
-              Two San Diego tasting rooms. 500+ non-alcoholic drinks on the
-              shelf. Taste NA spirits and functionals, try beer by the single
+              Two San Diego tasting rooms. 450+ non-alcoholic drinks in our
+              lineup. Taste NA spirits and functionals, try beer by the single
               can, or shop the full catalog online.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">

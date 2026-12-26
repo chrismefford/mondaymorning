@@ -24,8 +24,8 @@ import {
 } from "@/lib/seo";
 
 const Index = () => {
-  const pageTitle = "Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits";
-  const pageDescription = "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Taste before you buy at our Pacific Beach and Ocean Beach bars, or ship nationwide.";
+  const pageTitle = "Non-Alcoholic Drinks: 450+ NA Beer, Wine & Spirits";
+  const pageDescription = "Shop 450+ non-alcoholic beers, wines, spirits and mocktails. Taste before you buy at our Pacific Beach and Ocean Beach bars, or ship nationwide.";
   const canonicalUrl = SITE_URL;
 
   return (

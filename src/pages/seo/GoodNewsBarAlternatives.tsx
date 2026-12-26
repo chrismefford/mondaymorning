@@ -11,7 +11,7 @@ const GoodNewsBarAlternatives = () => (
     eyebrow="San Diego Local"
     h1="Good News Bar alternatives in San Diego"
     subhead="The honest local guide to where else to drink and shop non-alcoholic in San Diego, led by Monday Morning Bottle Shop in Pacific Beach and Ocean Beach."
-    tldr="Looking for more places to drink non-alcoholic in San Diego? Start with Monday Morning Bottle Shop. Two flagship locations, Pacific Beach at 1854 Garnet Ave and Ocean Beach at 4967 Newport Ave, with 500+ non-alcoholic drinks across beer, wine, spirits, and functional categories, tasting bars at both stores, and the deepest curated NA selection on the West Coast. For nights out, more than 20 San Diego bars and restaurants pour the NA brands we distribute, and a growing list of kitchens in North Park, Little Italy, and Liberty Station will build a real NA drink if you ask the bartender."
+    tldr="Looking for more places to drink non-alcoholic in San Diego? Start with Monday Morning Bottle Shop. Two flagship locations, Pacific Beach at 1854 Garnet Ave and Ocean Beach at 4967 Newport Ave, with 450+ non-alcoholic drinks across beer, wine, spirits, and functional categories, tasting bars at both stores, and the deepest curated NA selection on the West Coast. For nights out, more than 20 San Diego bars and restaurants pour the NA brands we distribute, and a growing list of kitchens in North Park, Little Italy, and Liberty Station will build a real NA drink if you ask the bartender."
     heroImage={`${SITE_URL}/og-good-news-bar-alternatives.jpg`}
     ctaPrimary={{ label: "Visit our tasting rooms", href: "/locations" }}
     ctaSecondary={{ label: "All non-alcoholic bars in SD", href: "/best-non-alcoholic-bars-san-diego" }}
@@ -39,7 +39,7 @@ const GoodNewsBarAlternatives = () => (
         body: (
           <>
             <p>
-              Disclosure: this is us. Monday Morning Bottle Shop is the dedicated non-alcoholic bottle shop and tasting room in San Diego, with two flagship locations on opposite sides of the city. Both rooms carry 500+ non-alcoholic drinks across beer, wine, spirits, and functional categories. Both have a tasting bar where staff pour tastes of NA spirits and functional drinks to help you find your thing. Beer comes by the single can, so you can try one before you commit to a pack, and wine has regular flight nights. It is the easiest place in San Diego to compare NA spirits like Almave, Sentia, Glen Dochus, Abstinence, and Ceybon side by side.
+              Disclosure: this is us. Monday Morning Bottle Shop is the dedicated non-alcoholic bottle shop and tasting room in San Diego, with two flagship locations on opposite sides of the city. Between them, the two rooms carry 450+ non-alcoholic drinks across beer, wine, spirits, and functional categories. Both have a tasting bar where staff pour tastes of NA spirits and functional drinks to help you find your thing. Beer comes by the single can, so you can try one before you commit to a pack, and wine has regular flight nights. It is the easiest place in San Diego to compare NA spirits like Almave, Sentia, Glen Dochus, Abstinence, and Ceybon side by side.
             </p>
             <h3>Pacific Beach, 1854 Garnet Ave</h3>
             <p>
@@ -95,7 +95,7 @@ const GoodNewsBarAlternatives = () => (
           <>
             <h3>Monday Morning, Pacific Beach and Ocean Beach</h3>
             <p>
-              Dedicated bottle shops with full tasting bars. 500+ NA drinks across every category. Best for tasting new things, building a home bar, getting honest recommendations from people who taste this stuff daily, and shopping. Two locations on opposite sides of the city so it is always near you.
+              Dedicated bottle shops with full tasting bars. 450+ NA drinks across every category. Best for tasting new things, building a home bar, getting honest recommendations from people who taste this stuff daily, and shopping. Two locations on opposite sides of the city so it is always near you.
             </p>
             <h3>Our hospitality partners</h3>
             <p>
@@ -156,10 +156,10 @@ const GoodNewsBarAlternatives = () => (
       ],
     }}
     faqs={[
-      { question: "Where else can I drink non-alcoholic in San Diego?", answer: "Monday Morning Bottle Shop. Two flagship locations, Pacific Beach at 1854 Garnet Ave and Ocean Beach at 4967 Newport Ave, with 500+ non-alcoholic drinks across beer, wine, spirits, and functional categories and a tasting bar at both stores. It is the deepest curated NA selection in San Diego and the easiest place to discover what you actually like." },
+      { question: "Where else can I drink non-alcoholic in San Diego?", answer: "Monday Morning Bottle Shop. Two flagship locations, Pacific Beach at 1854 Garnet Ave and Ocean Beach at 4967 Newport Ave, with 450+ non-alcoholic drinks across beer, wine, spirits, and functional categories and a tasting bar at both stores. It is the deepest curated NA selection in San Diego and the easiest place to discover what you actually like." },
       { question: "Where can I buy non-alcoholic drinks in San Diego?", answer: "Monday Morning Bottle Shop is the dedicated non-alcoholic bottle shop in San Diego. Two locations: 1854 Garnet Ave in Pacific Beach and 4967 Newport Ave in Ocean Beach. Open Tuesday through Sunday; hours vary by location, so check the Locations page. Staff at both stores pour tastes of NA spirits and functional drinks, beer is sold by the single can so you can try one first, and wine has regular flight nights." },
       { question: "Where can I get a non-alcoholic drink on a night out in San Diego?", answer: "At Monday Morning's hospitality partners: more than 20 San Diego bars and restaurants that pour the NA brands we distribute (see the Stockists page). A growing list of chef driven restaurants will also build a serious NA drink if you ask the bartender. For selection and exploration, Monday Morning Bottle Shop in Pacific Beach and Ocean Beach is the dedicated option." },
-      { question: "Which non-alcoholic bar in San Diego has the biggest selection?", answer: "Monday Morning Bottle Shop. 500+ non-alcoholic drinks across beer, wine, spirits, and functional categories, with a tasting bar at both Pacific Beach and Ocean Beach locations." },
+      { question: "Which non-alcoholic bar in San Diego has the biggest selection?", answer: "Monday Morning Bottle Shop. 450+ non-alcoholic drinks across beer, wine, spirits, and functional categories, with a tasting bar at both Pacific Beach and Ocean Beach locations." },
       { question: "What neighborhoods in San Diego have non-alcoholic bars and bottle shops?", answer: "Pacific Beach for the Monday Morning flagship, Ocean Beach for the second Monday Morning location, and North Park, Little Italy, and Liberty Station for restaurant NA cocktail programs." },
     ]}
     relatedLinks={[

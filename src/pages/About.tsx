@@ -56,7 +56,7 @@ const About = () => {
       name: "Pacific Beach",
       tag: "The Flagship",
       slug: "pacific-beach",
-      blurb: "Our first bottle shop and tasting room. The full 500+ wall, plus a bar to actually try things.",
+      blurb: "Our first bottle shop and tasting room. Our full lineup, plus a bar to actually try things.",
       address: "1854 Garnet Ave, San Diego, CA 92109",
       hours: "Tue to Sat 11am to 8pm, Sun 11am to 6pm",
       image: friendsLounge,
@@ -323,7 +323,7 @@ const About = () => {
                 </h2>
                 <div className="space-y-4 font-sans text-base lg:text-lg text-muted-foreground leading-relaxed">
                   <p>
-                    Around 500 bottles make our shelves. Plenty more never do. If it tastes like flat juice, drowns in sugar, or tries too hard, it doesn't earn a spot.
+                    Around 450 drinks make our lineup. Plenty more never do. If it tastes like flat juice, drowns in sugar, or tries too hard, it doesn't earn a spot.
                   </p>
                   <p>
                     Everything we carry is something we'd actually pour ourselves. That's the whole bar: would we drink it on a Friday and still feel great on Monday?
@@ -333,8 +333,8 @@ const About = () => {
 
               <div className="grid grid-cols-2 gap-4 lg:gap-6 mt-10 lg:mt-0">
                 <div className="bg-cream border-2 border-forest p-6 lg:p-8 text-center">
-                  <div className="font-serif text-4xl lg:text-6xl font-bold text-forest mb-1">500+</div>
-                  <div className="font-sans text-[10px] lg:text-xs uppercase tracking-[0.15em] text-muted-foreground">On the shelf</div>
+                  <div className="font-serif text-4xl lg:text-6xl font-bold text-forest mb-1">450+</div>
+                  <div className="font-sans text-[10px] lg:text-xs uppercase tracking-[0.15em] text-muted-foreground">In our lineup</div>
                 </div>
                 <div className="bg-cream border-2 border-forest p-6 lg:p-8 text-center">
                   <div className="font-serif text-4xl lg:text-6xl font-bold text-forest mb-1">0</div>
@@ -342,7 +342,7 @@ const About = () => {
                 </div>
                 <div className="bg-forest text-cream p-6 lg:p-8 text-center col-span-2">
                   <div className="font-serif text-2xl lg:text-3xl text-gold mb-1">Try before you buy</div>
-                  <div className="font-sans text-[10px] lg:text-xs uppercase tracking-[0.15em] text-cream/60">Always, on every bottle</div>
+                  <div className="font-sans text-[10px] lg:text-xs uppercase tracking-[0.15em] text-cream/60">NA spirits &amp; functional drinks</div>
                 </div>
               </div>
             </div>

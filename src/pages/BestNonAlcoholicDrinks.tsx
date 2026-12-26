@@ -87,7 +87,7 @@ const BestNonAlcoholicDrinks = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="Best Non-Alcoholic Drinks of 2026: Top NA Beers, Wines & Spirits | Monday Morning"
-        description="The best non-alcoholic drinks of 2026, tasted and ranked. Top NA beers, wines, spirits and functional drinks from the bottle shop that carries 500+ flavors."
+        description="The best non-alcoholic drinks of 2026, tasted and ranked. Top NA beers, wines, spirits and functional drinks from the bottle shop that carries 450+ flavors."
         path="/best-non-alcoholic-drinks"
         schema={[faqSchema, websiteSchema]}
       />
@@ -147,7 +147,7 @@ const BestNonAlcoholicDrinks = () => {
                   Non-alcoholic beer, wine, spirits, and functional beverages have answered that demand. The best options today compete directly with their alcoholic counterparts on flavor, complexity, and experience. The only thing missing is the alcohol.
                 </p>
                 <p>
-                  At Monday Morning Bottle Shop, we carry over 500 non-alcoholic products across every category. This guide is designed to help you navigate the best of what the category has to offer.
+                  At Monday Morning Bottle Shop, we carry over 450 non-alcoholic products across every category. This guide is designed to help you navigate the best of what the category has to offer.
                 </p>
               </div>
             </div>
@@ -337,7 +337,7 @@ const BestNonAlcoholicDrinks = () => {
         <section className="py-16 lg:py-20 bg-gold">
           <div className="container mx-auto px-4 lg:px-8 text-center">
             <h2 className="font-serif text-3xl md:text-4xl text-forest mb-4">
-              Explore 500+ Non-Alcoholic Drinks
+              Explore 450+ Non-Alcoholic Drinks
             </h2>
             <p className="font-sans text-forest/70 mb-8 max-w-lg mx-auto">
               Shop our full catalog online or visit Monday Morning Bottle Shop in San Diego. Every category. Every style. Something for everyone.

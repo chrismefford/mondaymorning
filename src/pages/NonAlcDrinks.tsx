@@ -271,7 +271,7 @@ const faqs = [
   },
   {
     question: "Where can I buy non alc drinks near me?",
-    answer: "Monday Morning Bottle Shop has two locations in San Diego: Pacific Beach (1854 Garnet Ave) and Ocean Beach (4967 Newport Ave). We carry over 500 non alc options across beer, wine, spirits, seltzers, and functional drinks. You can also shop our full catalog online with nationwide shipping."
+    answer: "Monday Morning Bottle Shop has two locations in San Diego: Pacific Beach (1854 Garnet Ave) and Ocean Beach (4967 Newport Ave). We carry over 450 non alc options across beer, wine, spirits, seltzers, and functional drinks. You can also shop our full catalog online with nationwide shipping."
   },
   {
     question: "Do non alc drinks taste like the real thing?",
@@ -675,7 +675,7 @@ const NonAlcDrinks = () => {
                   Finding quality non alc drinks used to mean scouring grocery store aisles for a single dusty O'Doul's. That era is over. Dedicated non alc bottle shops, online retailers, and specialty bars have made it easier than ever to explore the category.
                 </p>
                 <p className="text-muted-foreground mb-4">
-                  If you are in San Diego, Monday Morning Bottle Shop is your home base. We carry over 500 non alc options across every category, and our tasting rooms in Pacific Beach and Ocean Beach let you try before you buy. No guessing, no wasted money on products you might not like.
+                  If you are in San Diego, Monday Morning Bottle Shop is your home base. We carry over 450 non alc options across every category, and our tasting rooms in Pacific Beach and Ocean Beach let you try before you buy. No guessing, no wasted money on products you might not like.
                 </p>
                 <p className="text-muted-foreground mb-6">
                   For those outside San Diego, we ship nationwide through our online shop. We also stock non alc wine, non alc champagne, non alc beer, non alc spirits, functional drinks, and non-alcoholic seltzers from the best brands in the world.
@@ -703,7 +703,7 @@ const NonAlcDrinks = () => {
               {[
                 { value: "$13B+", label: "Global NA Market (2025)" },
                 { value: "7.5%", label: "Annual Growth Rate" },
-                { value: "500+", label: "Products We Carry" },
+                { value: "450+", label: "Products We Carry" },
                 { value: "52%", label: "Adults Reducing Alcohol" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center bg-card border border-border rounded-2xl p-6">

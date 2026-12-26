@@ -19,7 +19,7 @@ const faqs = [
   {
     question: "Where can I buy non-alcoholic drinks in San Diego?",
     answer:
-      "Monday Morning has two dedicated non-alcoholic bottle shops in San Diego. Visit us at 1854 Garnet Ave in Pacific Beach or 4967 Newport Ave in Ocean Beach. We carry over 500 zero-proof beers, wines, spirits, and functional drinks. You can also shop our full catalog online with shipping available.",
+      "Monday Morning has two dedicated non-alcoholic bottle shops in San Diego. Visit us at 1854 Garnet Ave in Pacific Beach or 4967 Newport Ave in Ocean Beach. We carry over 450 zero-proof beers, wines, spirits, and functional drinks. You can also shop our full catalog online with shipping available.",
   },
   {
     question: "Do non-alcoholic drinks contain alcohol?",
@@ -79,7 +79,7 @@ const NonAlcoholicDrinksSanDiego = () => {
                 Non-Alcoholic Drinks in San Diego
               </h1>
               <p className="font-sans text-lg text-cream/80 max-w-2xl mb-4 leading-relaxed">
-                Monday Morning is San Diego's dedicated non-alcoholic bottle shop. We stock over 500 zero-proof beers, wines, spirits, and functional drinks. Walk into our Pacific Beach or Ocean Beach locations and try before you commit: tastes of NA spirits and functional drinks, beer by the single can, and wine flight nights. Prefer to shop from home? Our full catalog is available online with fast shipping.
+                Monday Morning is San Diego's dedicated non-alcoholic bottle shop. We carry over 450 zero-proof beers, wines, spirits, and functional drinks. Walk into our Pacific Beach or Ocean Beach locations and try before you commit: tastes of NA spirits and functional drinks, beer by the single can, and wine flight nights. Prefer to shop from home? Our full catalog is available online with fast shipping.
               </p>
 
               <div className="flex flex-wrap gap-4 mt-8">
@@ -142,7 +142,7 @@ const NonAlcoholicDrinksSanDiego = () => {
                 </h2>
 
                 <p className="font-sans text-base text-foreground/80 mb-8 leading-relaxed">
-                  No other store in San Diego comes close to our range. Over 500 products across every category. Here is what you will find:
+                  No other store in San Diego comes close to our range. Over 450 products across every category. Here is what you will find:
                 </p>
 
                 <ul className="space-y-4">
@@ -185,7 +185,7 @@ const NonAlcoholicDrinksSanDiego = () => {
                 <div className="mt-8">
                   <Link to="/collections/all">
                     <Button className="font-sans text-sm font-bold uppercase tracking-widest bg-forest text-cream hover:bg-forest-deep px-8 py-6">
-                      Browse All 500+ Products
+                      Browse All 450+ Products
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </Link>

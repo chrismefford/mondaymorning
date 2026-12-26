@@ -97,7 +97,7 @@ export const localBusinessSchema = {
   // Store, not LiquorStore: Monday Morning sells only non-alcoholic drinks.
   "@type": "Store",
   "name": SITE_NAME,
-  "description": "San Diego's dedicated non-alcoholic bottle shop with 500+ NA beers, wines, spirits, and functional drinks. Try before you buy at our Pacific Beach and Ocean Beach shops.",
+  "description": "San Diego's dedicated non-alcoholic bottle shop with 450+ NA beers, wines, spirits, and functional drinks. Try before you buy at our Pacific Beach and Ocean Beach shops.",
   "url": SITE_URL,
   "telephone": "+1-858-412-3253",
   "priceRange": "$$",

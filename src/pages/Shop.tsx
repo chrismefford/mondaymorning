@@ -33,7 +33,7 @@ const valueProps = [
   isLocalDeliveryOn()
     ? { icon: Truck, label: "Fast local delivery", sub: "Across San Diego" }
     : { icon: Store, label: "Free store pickup", sub: "Pacific Beach and Ocean Beach" },
-  { icon: Package, label: "500+ selection", sub: "Curated by our tasting room" },
+  { icon: Package, label: "450+ selection", sub: "Curated by our tasting room" },
   { icon: Globe, label: "Ships nationwide", sub: "Right to your door" },
 ];
 
@@ -159,7 +159,7 @@ const ShopPage = () => {
                 Shop <span className="whitespace-nowrap">Non-Alcoholic</span> <span className="font-script text-gold text-[1.15em] leading-none block sm:inline">Drinks</span>
               </h1>
               <p className="font-sans text-lg lg:text-xl text-forest/70 max-w-2xl mx-auto">
-                500+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room. Try before you commit, {isLocalDeliveryOn() ? "get fast local delivery" : "pick up free in store"}, or ship nationwide.
+                450+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room. Try before you commit, {isLocalDeliveryOn() ? "get fast local delivery" : "pick up free in store"}, or ship nationwide.
               </p>
             </div>
           </div>
@@ -288,7 +288,7 @@ const ShopPage = () => {
                   Want to see <span className="font-script text-gold text-[1.2em] leading-none">everything</span>?
                 </h2>
                 <p className="font-sans text-cream/70 max-w-md mx-auto mb-8">
-                  Browse our full collection of 500+ non-alcoholic drinks, or come taste them in person.
+                  Browse our full collection of 450+ non-alcoholic drinks, or come taste them in person.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button asChild size="lg" className="font-sans text-sm font-bold uppercase tracking-widest bg-gold text-forest hover:bg-gold/90 px-10 py-6">
