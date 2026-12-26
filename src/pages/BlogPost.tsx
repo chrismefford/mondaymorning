@@ -76,6 +76,8 @@ const buildFaqSchema = (content: string | null | undefined) => {
       q = stripMd(boldQ[1]);
       continue;
     }
+    // The author link that closes older posts is a byline, not part of the answer.
+    if (/^\[[^\]]+\]\(\/blog\?author=[^)]*\)$/.test(line.trim())) continue;
     if (line.trim()) ans.push(line.trim());
   }
   flush();
