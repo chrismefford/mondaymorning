@@ -41,6 +41,7 @@ let LOC = null; // { OWNED_LOCATIONS, locationSchema, locationFaqs, locationFaqS
 // esbuild which only arrives transitively and may not be resolvable on the publish
 // server). Any failure returns null so the build falls back instead of crashing.
 let TD = null; // src/data/twelveDays.ts (12 Days of Sober)
+let LD = null; // src/data/localDelivery.ts (delivery pause)
 let BV = null; // src/data/batchedVibations.ts (Christmas batched Vibations)
 // Long-form guide pages built on AuthorityPage (src/pages/seo/*.tsx). Each page
 // component just returns <AuthorityPage {...props} />, so we read the props and
@@ -172,6 +173,7 @@ async function loadLocationModule() {
       try {
         TD = await server.ssrLoadModule("/src/data/twelveDays.ts");
         BV = await server.ssrLoadModule("/src/data/batchedVibations.ts");
+        LD = await server.ssrLoadModule("/src/data/localDelivery.ts");
       } catch (e) {
         console.warn("   ⚠️  Could not load src/data/twelveDays.ts; /12-days gets no static page:", e.message);
       }
@@ -961,14 +963,21 @@ function generateShippingBody() {
     <section>
       <h1>Shipping Policy, Monday Morning Bottle Shop</h1>
       <h2>Shipping Locations</h2>
-      <p>We currently ship to all 50 U.S. states. For local customers in San Diego, in-store pickup is available at both our Ocean Beach and Pacific Beach locations.</p>
-      <h2>Shipping Methods &amp; Timing</h2>
+      <p>We ship across the United States. Some non-alcoholic products carry state-level shipping restrictions; if your state or an item is affected, you'll see that at checkout before you pay. We do not ship internationally at this time.</p>
+      <h2>Shipping Rates &amp; Timing</h2>
+      <p>Shipping is calculated at checkout by the carrier (UPS), based on your delivery address and order size, so you always see the exact cost before you pay.</p>
       <ul>
-        <li>Standard Shipping: 5-7 business days, $8.99</li>
-        <li>Expedited Shipping: 2-3 business days, $14.99</li>
-        <li>Overnight Shipping: 1 business day, $24.99</li>
-        <li>Free Shipping: Orders over $75 qualify for free standard shipping</li>
+        <li>Standard (UPS Ground): typically 3 to 7 business days, depending on distance</li>
+        <li>Faster options: UPS 2-Day and Next Day are available at checkout</li>
       </ul>
+      <h2>Local Delivery (San Diego)</h2>
+      ${LD && !LD.isLocalDeliveryOn() ? `<p>${escapeHTML(LD.deliveryPauseNote)}</p>\n      <p>When it's back:</p>` : "<p>For eligible San Diego addresses, choose Local Delivery at checkout.</p>"}
+      <ul>
+        <li>Free on orders over $100</li>
+        <li>$12 flat on orders under $100</li>
+      </ul>
+      <h2>In-Store Pickup</h2>
+      <p>Free at both shops: Pacific Beach, 1854 Garnet Ave, San Diego, CA 92109, and Ocean Beach, 4967 Newport Ave, San Diego, CA 92107. You'll receive an email when your order is ready.</p>
     </section>
   </main>
   ${generateFooterHTML()}`;
@@ -1477,7 +1486,7 @@ function generateProductBody(product) {
       ${vendor ? `<p><strong>Brand:</strong> ${escapeHTML(vendor)}</p>` : ""}
       <p><strong>Price:</strong> $${parseFloat(price).toFixed(2)}</p>
       <p>${escapeHTML(desc)}</p>
-      <p>Shop ${escapeHTML(product.title)}, premium non-alcoholic ${escapeHTML(category.toLowerCase())} at ${SITE_NAME}. ${vendor ? `By ${escapeHTML(vendor)}. ` : ""}Free shipping on orders over $75.</p>
+      <p>Shop ${escapeHTML(product.title)}, premium non-alcoholic ${escapeHTML(category.toLowerCase())} at ${SITE_NAME}. ${vendor ? `By ${escapeHTML(vendor)}. ` : ""}Ships nationwide, or pick up free at our Pacific Beach and Ocean Beach shops in San Diego.</p>
     </article>
     <section>
       <h2>More Non-Alcoholic Drinks to Explore</h2>
@@ -1732,7 +1741,7 @@ const staticRoutes = [
   {
     path: "/shipping",
     title: "Shipping Policy | Monday Morning Bottle Shop",
-    description: "Learn about Monday Morning's shipping options, delivery times, and free shipping thresholds for non-alcoholic beverages.",
+    description: "Shipping options, timelines, and rates for Monday Morning non-alcoholic beverage orders, local San Diego delivery and nationwide.",
     schema: [organizationSchema],
   },
   {
@@ -2197,7 +2206,7 @@ function buildProductRoutes(products) {
     const category = p.productType || "Beverages";
     const vendor = p.vendor || "";
     const title = `${truncate(p.title, 50)} | ${SITE_NAME}`;
-    const description = `Shop ${p.title} - premium non-alcoholic ${category.toLowerCase()} at ${SITE_NAME}. ${vendor ? `By ${vendor}. ` : ""}Free shipping on orders over $75.`;
+    const description = `Shop ${p.title} - premium non-alcoholic ${category.toLowerCase()} at ${SITE_NAME}. ${vendor ? `By ${vendor}. ` : ""}Ships nationwide, or free pickup in San Diego.`;
     const ogImage = p.featuredImage?.url || DEFAULT_OG_IMAGE;
 
     return {

@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "@/lib/helmet-compat";
 import { ArrowLeft, Loader2 } from "lucide-react";
+import { isLocalDeliveryOn } from "@/data/localDelivery";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ProductCard from "@/components/home/ProductCard";
@@ -298,10 +299,11 @@ const CollectionPage = () => {
     { name: collectionTitle, url: canonicalUrl }
   ]);
 
+  const deliveryOn = isLocalDeliveryOn();
   // Keyword-rich intro paragraph for SEO + engagement
   const introParagraph = isBrandFilter
-    ? `Browse every ${brandName} non-alcoholic drink we stock at Monday Morning, America's #1 NA bottle shop. Each bottle is hand-picked by our tasting room team in San Diego, so you can try before you commit at our Pacific Beach and Ocean Beach shops, get fast local delivery, or ship nationwide.`
-    : `Discover the best ${collectionTitle.toLowerCase()} non-alcoholic drinks at Monday Morning, ranked America's #1 NA bottle shop. We've curated ${productCount > 0 ? `${productCount} bottles` : "a tasting-room favorite lineup"} you can sip before you buy at our Pacific Beach and Ocean Beach tasting rooms, with fast local delivery and nationwide shipping.`;
+    ? `Browse every ${brandName} non-alcoholic drink we stock at Monday Morning, America's #1 NA bottle shop. Each bottle is hand-picked by our tasting room team in San Diego, so you can try before you commit at our Pacific Beach and Ocean Beach shops, ${deliveryOn ? "get fast local delivery" : "pick up free in store"}, or ship nationwide.`
+    : `Discover the best ${collectionTitle.toLowerCase()} non-alcoholic drinks at Monday Morning, ranked America's #1 NA bottle shop. We've curated ${productCount > 0 ? `${productCount} bottles` : "a tasting-room favorite lineup"} you can sip before you buy at our Pacific Beach and Ocean Beach tasting rooms, with ${deliveryOn ? "fast local delivery" : "free store pickup"} and nationwide shipping.`;
 
   // FAQ schema for "People Also Ask" block
   const faqItems = [
@@ -319,7 +321,7 @@ const CollectionPage = () => {
     },
     {
       q: `Do you ship non-alcoholic drinks nationwide?`,
-      a: `Yes, we ship across the United States. San Diego customers can also choose fast local delivery at checkout.`,
+      a: `Yes, we ship across the United States. San Diego customers can also ${deliveryOn ? "choose fast local delivery at checkout" : "pick up free at either shop"}.`,
     },
   ];
   const faqSchema = {

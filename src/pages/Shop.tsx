@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "@/lib/helmet-compat";
 import {
   Loader2, ArrowRight, Palmtree, Heart, Sun, Moon, Sparkles,
-  Beer, Wine, Martini, Leaf, GlassWater, Truck, Package, Globe, CupSoda,
+  Beer, Wine, Martini, Leaf, GlassWater, Truck, Package, Globe, CupSoda, Store,
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -14,6 +14,7 @@ import textureCream from "@/assets/texture-cream.webp";
 import textureGreen from "@/assets/texture-green.webp";
 import stampGold from "@/assets/stamp-gold.svg";
 import { SITE_NAME, DEFAULT_OG_IMAGE, getCanonicalUrl } from "@/lib/seo";
+import { isLocalDeliveryOn } from "@/data/localDelivery";
 
 // Quick-jump categories (the chip row under the trust bar).
 const categoryChips = [
@@ -29,7 +30,9 @@ const categoryChips = [
 // Trust / value props bar.
 const valueProps = [
   { icon: GlassWater, label: "Try before you commit", sub: "Spirits tastes and single beers" },
-  { icon: Truck, label: "Fast local delivery", sub: "Across San Diego" },
+  isLocalDeliveryOn()
+    ? { icon: Truck, label: "Fast local delivery", sub: "Across San Diego" }
+    : { icon: Store, label: "Free store pickup", sub: "Pacific Beach and Ocean Beach" },
   { icon: Package, label: "500+ selection", sub: "Curated by our tasting room" },
   { icon: Globe, label: "Ships nationwide", sub: "Right to your door" },
 ];
@@ -156,7 +159,7 @@ const ShopPage = () => {
                 Shop Non-Alcoholic <span className="font-script text-gold text-[1.15em] leading-none">Drinks</span>
               </h1>
               <p className="font-sans text-lg lg:text-xl text-forest/70 max-w-2xl mx-auto">
-                500+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room. Try before you commit, get fast local delivery, or ship nationwide.
+                500+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room. Try before you commit, {isLocalDeliveryOn() ? "get fast local delivery" : "pick up free in store"}, or ship nationwide.
               </p>
             </div>
           </div>

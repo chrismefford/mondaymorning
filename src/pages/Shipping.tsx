@@ -1,6 +1,7 @@
 import Header from "@/components/layout/Header";
 import SEO from "@/components/SEO";
 import Footer from "@/components/layout/Footer";
+import { deliveryPauseNote, isLocalDeliveryOn } from "@/data/localDelivery";
 import textureCream from "@/assets/texture-cream.webp";
 
 const Shipping = () => {
@@ -29,7 +30,7 @@ const Shipping = () => {
                 <div className="space-y-4">
                   <h2 className="font-serif text-2xl text-forest">Shipping Locations</h2>
                   <p>
-                    We ship across the United States. Some non-alcoholic products carry state-level shipping restrictions; if your state or an item is affected, you'll see that at checkout before you pay. We do not ship internationally at this time. In San Diego, you can also choose local delivery or free in-store pickup, both covered below.
+                    We ship across the United States. Some non-alcoholic products carry state-level shipping restrictions; if your state or an item is affected, you'll see that at checkout before you pay. We do not ship internationally at this time. In San Diego, you can also choose {isLocalDeliveryOn() ? "local delivery or free in-store pickup, both covered below" : "free in-store pickup, covered below"}.
                   </p>
                 </div>
 
@@ -49,9 +50,16 @@ const Shipping = () => {
 
                 <div className="space-y-4">
                   <h2 className="font-serif text-2xl text-forest">Local Delivery (San Diego)</h2>
-                  <p>
-                    For eligible San Diego addresses, choose <strong className="text-forest">Local Delivery</strong> at checkout.
-                  </p>
+                  {isLocalDeliveryOn() ? (
+                    <p>
+                      For eligible San Diego addresses, choose <strong className="text-forest">Local Delivery</strong> at checkout.
+                    </p>
+                  ) : (
+                    <>
+                      <p className="bg-gold/15 border-l-4 border-gold px-4 py-3 text-forest">{deliveryPauseNote}</p>
+                      <p>When it's back:</p>
+                    </>
+                  )}
                   <ul className="list-disc pl-6 space-y-2">
                     <li><strong className="text-forest">Free</strong> on orders over $100</li>
                     <li><strong className="text-forest">$12 flat</strong> on orders under $100</li>

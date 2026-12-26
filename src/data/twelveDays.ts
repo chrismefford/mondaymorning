@@ -104,9 +104,9 @@ export const SOBER_DAYS: SoberDay[] = [
   },
   {
     n: 11, date: "2026-12-26", label: "Sat, Dec 26", shops: ["pb", "ob"],
-    title: "The day after Christmas",
-    detail: "Announced soon.",
-    soon: true,
+    // No set deal (Zane 12-26: "come by and be surprised").
+    title: "Come by and be surprised",
+    detail: "The day after Christmas is for slowing down. We're not spoiling this one, so stop in and see us.",
   },
   {
     n: 12, date: "2026-12-27", label: "Sun, Dec 27", shops: ["pb", "ob"],
