@@ -26,7 +26,7 @@ const HolidayHours = ({
       <p className={titleClass}>Holiday hours through {shortDate(days[days.length - 1].date)}</p>
       {specialHoursLines(days, liveToday).map((l) => (
         <p key={l.label} className={`${lineClass} ${l.closed || l.label === "Today" ? "font-bold" : ""}`}>
-          {l.label}: {l.time}
+          {l.label}: <span className="whitespace-nowrap">{l.time}</span>
           {l.note ? <> <span className="inline-block">({l.note})</span></> : null}
         </p>
       ))}
