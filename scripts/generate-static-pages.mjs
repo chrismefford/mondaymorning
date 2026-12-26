@@ -314,7 +314,9 @@ async function loadMarkdown() {
       import("react-markdown"),
       import("remark-gfm"),
     ]);
-    return { createElement, renderToStaticMarkup, ReactMarkdown: md.default, remarkGfm: gfm.default };
+    return { createElement, renderToStaticMarkup, ReactMarkdown: md.default, remarkGfm: gfm.default,
+      // The default drops phone and text links; the visible page allows them too.
+      urlTransform: (url) => (/^(sms|tel):\+?[\d-]+$/.test(url) ? url : md.defaultUrlTransform(url)) };
   } catch (e) {
     console.warn("   ⚠️  Markdown renderer unavailable; blog pages use excerpts:", e.message);
     return null;
@@ -1665,7 +1667,7 @@ function generateProductBody(product, allProducts) {
 function renderMarkdown(md) {
   if (!MD) return `<p>${escapeHTML(md)}</p>`;
   try {
-    return MD.renderToStaticMarkup(MD.createElement(MD.ReactMarkdown, { remarkPlugins: [MD.remarkGfm] }, md));
+    return MD.renderToStaticMarkup(MD.createElement(MD.ReactMarkdown, { remarkPlugins: [MD.remarkGfm], urlTransform: MD.urlTransform }, md));
   } catch (e) {
     console.warn("   ⚠️  markdown render failed, falling back to plain text:", e.message);
     return `<p>${escapeHTML(md)}</p>`;
