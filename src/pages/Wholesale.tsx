@@ -1,8 +1,10 @@
+import { useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Helmet } from "@/lib/helmet-compat";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import InquiryDialog from "@/components/InquiryDialog";
+import InquiryDialog, { isOffering, type Offering } from "@/components/InquiryDialog";
 import TastingFormDialog from "@/components/TastingFormDialog";
 import {
   Truck,
@@ -155,6 +157,36 @@ const OfferingCTA = ({ offering, label }: { offering: string; label: string }) =
   return <InquiryDialog offering={offering as never} trigger={btn} />;
 };
 
+// /services?form=consulting (or any other offering) opens that form on arrival.
+// Closing it drops ?form= from the address in place, so Back never reopens it.
+const FormFromLink = () => {
+  const [params, setParams] = useSearchParams();
+  const requested = params.get("form");
+  const valid = isOffering(requested) ? requested : null;
+  const last = useRef<Offering | null>(null);
+  if (valid) last.current = valid;
+  if (!last.current) return null;
+
+  return (
+    <InquiryDialog
+      key={last.current}
+      offering={last.current}
+      trigger={null}
+      open={!!valid}
+      onOpenChange={(next) => {
+        if (next) return;
+        setParams(
+          (p) => {
+            p.delete("form");
+            return p;
+          },
+          { replace: true },
+        );
+      }}
+    />
+  );
+};
+
 const Wholesale = () => {
   const pageTitle = "How We Can Help | Monday Morning Bottle Shop";
   const pageDescription =
@@ -180,6 +212,7 @@ const Wholesale = () => {
       </Helmet>
 
       <Header />
+      <FormFromLink />
 
       <main>
         {/* HERO */}

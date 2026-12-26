@@ -136,15 +136,33 @@ const schemaFor = (isB2B: boolean) =>
       : z.string().trim().max(20).optional(),
   });
 
+/** True for the values /services?form= accepts. Anything else is ignored. */
+export const isOffering = (v: string | null): v is Offering =>
+  !!v && Object.prototype.hasOwnProperty.call(COPY, v);
+
 interface InquiryDialogProps {
   offering: Offering;
+  /** Pass null for no button (the form is opened by `open` instead). */
   trigger?: React.ReactNode;
+  /** Controls the form from outside, e.g. from the page address. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export default function InquiryDialog({ offering, trigger }: InquiryDialogProps) {
+export default function InquiryDialog({
+  offering,
+  trigger,
+  open: openProp,
+  onOpenChange,
+}: InquiryDialogProps) {
   const copy = COPY[offering] ?? COPY.general;
   const isB2B = offering === "b2b";
-  const [open, setOpen] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = (next: boolean) => {
+    setOpenState(next);
+    onOpenChange?.(next);
+  };
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [formData, setFormData] = useState({
@@ -243,19 +261,21 @@ export default function InquiryDialog({ offering, trigger }: InquiryDialogProps)
         }
       }}
     >
-      <DialogTrigger asChild>
-        {trigger || (
-          <Button className="bg-gold hover:bg-gold/90 text-forest-deep font-semibold">
-            {copy.title}
-          </Button>
-        )}
-      </DialogTrigger>
+      {trigger !== null && (
+        <DialogTrigger asChild>
+          {trigger || (
+            <Button className="bg-gold hover:bg-gold/90 text-forest-deep font-semibold">
+              {copy.title}
+            </Button>
+          )}
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto bg-cream border-2 border-forest">
         <DialogHeader>
           <DialogTitle className="font-serif text-2xl text-forest">
             {copy.title}
           </DialogTitle>
-          <DialogDescription className="text-forest/70">
+          <DialogDescription className="text-forest/70 text-balance">
             {copy.blurb}
           </DialogDescription>
         </DialogHeader>

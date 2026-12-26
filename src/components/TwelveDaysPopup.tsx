@@ -28,11 +28,13 @@ const writeSeen = (v: string) => {
 };
 
 const TwelveDaysPopup = () => {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const [open, setOpen] = useState(false);
   const today = siteToday();
   const day = dayFor(today);
-  const hidden = HIDE_ON.some((p) => pathname === p || pathname.startsWith(`${p}/`)) || pathname.startsWith("/card/");
+  const hidden = HIDE_ON.some((p) => pathname === p || pathname.startsWith(`${p}/`)) || pathname.startsWith("/card/") ||
+    // A link that opens a form (/services?form=...): keep the card off the Send button.
+    (pathname === "/services" && new URLSearchParams(search).has("form"));
   const eligible = !!day && !day.soon && !hidden;
 
   useEffect(() => {
