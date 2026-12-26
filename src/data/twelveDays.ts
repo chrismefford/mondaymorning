@@ -7,8 +7,6 @@
 // every surface updates. A day with `soon: true` shows "Announced soon".
 // Everything switches off by itself after the last day (San Diego time).
 
-import { BATCHED, isBatchedOpen } from "@/data/batchedVibations";
-
 export type Shop = "pb" | "ob";
 
 export interface SoberDay {
@@ -102,9 +100,6 @@ export const SOBER_DAYS: SoberDay[] = [
     n: 10, date: "2026-12-24", label: "Thu, Dec 24", shops: ["pb"],
     where: "OB Wednesday, PB Thursday",
     title: "Fresh batched cocktails",
-    // Only while online orders are open (src/data/batchedVibations.ts).
-    get note() { return isBatchedOpen() ? "Want to order ahead? You can do that online." : undefined; },
-    link: { href: BATCHED.path, text: "See the menu" },
     detail: "Made fresh. Just stop by: Ocean Beach on Wed, Dec 23, 3 to 8 PM, or Pacific Beach on Thu, Dec 24, 9 AM to 2 PM.",
   },
   {

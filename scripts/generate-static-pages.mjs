@@ -2417,13 +2417,7 @@ async function main() {
       schema: TD.twelveDaysSchema(),
     });
   }
-  if (BV) {
-    staticRoutes.push({
-      path: BV.BATCHED.path,
-      title: `${BV.BATCHED.title} | ${SITE_NAME}`,
-      description: BV.BATCHED.description,
-    });
-  }
+  // /batched-vibations (Christmas 2026) ended Dec 24: it redirects to /events, so no static page.
 
   console.log("\n🔍 Fetching dynamic content for SEO pages...\n");
 

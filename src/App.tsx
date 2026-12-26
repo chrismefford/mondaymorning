@@ -41,7 +41,6 @@ const CCPA = lazy(() => import("./pages/CCPA"));
 const Wholesale = lazy(() => import("./pages/Wholesale"));
 const Valentines = lazy(() => import("./pages/Valentines"));
 const TwelveDays = lazy(() => import("./pages/TwelveDays"));
-const BatchedVibations = lazy(() => import("./pages/BatchedVibations"));
 const NonAlcoholicDrinksSanDiego = lazy(() => import("./pages/NonAlcoholicDrinksSanDiego"));
 const NonAlcoholicBeerGuide = lazy(() => import("./pages/NonAlcoholicBeerGuide"));
 const BestNonAlcoholicDrinks = lazy(() => import("./pages/BestNonAlcoholicDrinks"));
@@ -134,7 +133,8 @@ const AppContent = () => {
           <Route path="/valentines" element={<Valentines />} />
           <Route path="/thanksgiving" element={<Navigate to="/events" replace />} />
           <Route path="/12-days" element={<TwelveDays />} />
-          <Route path="/batched-vibations" element={<BatchedVibations />} />
+          {/* Christmas 2026 batched Vibations ended Dec 24. Page + data kept in the repo to reuse next holiday. */}
+          <Route path="/batched-vibations" element={<Navigate to="/events" replace />} />
           <Route path="/non-alcoholic-drinks-san-diego" element={<NonAlcoholicDrinksSanDiego />} />
           <Route path="/non-alcoholic-beer-guide" element={<NonAlcoholicBeerGuide />} />
           <Route path="/best-non-alcoholic-drinks" element={<BestNonAlcoholicDrinks />} />

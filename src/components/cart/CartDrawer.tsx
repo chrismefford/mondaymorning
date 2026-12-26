@@ -3,7 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { Button } from "@/components/ui/button";
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { BATCHED, PICKUPS, isPickupOpen, pickupOfVariant } from "@/data/batchedVibations";
+import { BATCHED, PICKUPS, batchedNow, isPickupOpen, pickupOfVariant } from "@/data/batchedVibations";
 
 const CartDrawer = () => {
   const { 
@@ -24,7 +24,8 @@ const CartDrawer = () => {
   // Shopify would take payment for both shops as one pickup, or for a shop that has closed.
   const batchedClosed = batchedPickups.find((p) => !isPickupOpen(p));
   const batchedProblem = batchedClosed
-    ? `Online orders for ${batchedClosed.shop} have closed. Please remove those bottles to check out. You can still stop by for them on ${batchedClosed.dayShort}, ${batchedClosed.hours}.`
+    ? `Online orders for ${batchedClosed.shop} have closed. Please remove those bottles to check out.${
+        batchedNow() < new Date(batchedClosed.end).getTime() ? ` You can still stop by for them on ${batchedClosed.dayShort}, ${batchedClosed.hours}.` : ""}`
     : batchedPickups.length > 1
       ? "Your cart has bottles for both shops. Please keep one shop per order, and place a second order for the other."
       : null;
