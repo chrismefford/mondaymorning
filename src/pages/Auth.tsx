@@ -5,7 +5,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import logoWhite from '@/assets/logo-mm-white.png';
+import logoWhite from '@/assets/logo-mm-white.webp';
 
 const authSchema = z.object({
   email: z.string().email('Please enter a valid email'),

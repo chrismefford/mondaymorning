@@ -180,7 +180,7 @@ const RecipesPage = () => {
 
   const featuredRecipes = recipes.filter((r) => r.featured);
 
-  const pageTitle = "NA Mocktail Recipes | Monday Morning Bottle Shop";
+  const pageTitle = "Non-Alcoholic Cocktail & Mocktail Recipes | Monday Morning";
   const pageDescription = "Discover delicious non-alcoholic cocktail recipes. Easy mocktails for breakfast, dinner, beach days & celebrations. Made with premium NA spirits, wine & beer.";
   const canonicalUrl = getCanonicalUrl("/recipes");
 

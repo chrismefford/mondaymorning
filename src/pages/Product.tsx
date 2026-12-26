@@ -17,7 +17,8 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, ShoppingBag, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import textureCream from "@/assets/texture-cream.webp";
 import stampGold from "@/assets/stamp-gold.svg";
-import logoSecondaryGold from "@/assets/logo-mm-stacked-gold.png";
+import StaticShell from "@/components/StaticShell";
+import logoSecondaryGold from "@/assets/logo-mm-stacked-gold.webp";
 import { 
   SITE_NAME, 
   SITE_URL, 
@@ -105,9 +106,13 @@ const ProductPage = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-cream flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-gold" />
-      </div>
+      <StaticShell
+        fallback={
+          <div className="min-h-screen bg-cream flex items-center justify-center">
+            <Loader2 className="h-8 w-8 animate-spin text-gold" />
+          </div>
+        }
+      />
     );
   }
 
@@ -227,7 +232,7 @@ const ProductPage = () => {
           {/* Product Section */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 mb-16 lg:mb-24 items-start">
             {/* Product Image */}
-            <div className="relative max-w-lg mx-auto lg:mx-0">
+            <div className="relative w-full max-w-lg mx-auto lg:mx-0">
               <div className="aspect-square bg-white border-2 border-forest overflow-hidden shadow-card relative">
                 <img
                   src={product.image}

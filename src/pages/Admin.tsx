@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
-import logoWhite from '@/assets/logo-mm-white.png';
+import logoWhite from '@/assets/logo-mm-white.webp';
 import { Check, X, Trash2, LogOut, MessageSquare, ChefHat, Building2, DollarSign, ClipboardList } from 'lucide-react';
 import { RecipeGenerator } from '@/components/admin/RecipeGenerator';
 import WholesaleCustomerManager from '@/components/admin/WholesaleCustomerManager';

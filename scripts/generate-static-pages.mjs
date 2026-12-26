@@ -680,9 +680,9 @@ function faqSchema(post) {
 // React will replace this content when JS loads (hydration).
 
 function generateNavHTML() {
-  return `<nav aria-label="Main navigation">
-    <a href="/">Home</a>
-    <a href="/shop">Shop by Vibe</a>
+  return `<a href="/"><img src="/logo-mm.webp" alt="Monday Morning" width="240" height="115" /></a>
+  <nav aria-label="Main navigation">
+    <a href="/shop">Shop</a>
     <a href="/collections/all">All Products</a>
     <a href="/collections/best-sellers">Best Sellers</a>
     <a href="/collections/na-beer">NA Beer</a>
@@ -805,8 +805,8 @@ function generateShopBody() {
   return `<header>${generateNavHTML()}</header>
   <main>
     <section>
-      <h1>Shop by Vibe, Non-Alcoholic Drinks for Every Moment</h1>
-      <p>Explore 500+ non-alcoholic drinks organized by vibe. Beach Day, Date Night, Golden Hour, and more. Find the perfect NA beer, wine, or spirit for any moment at Monday Morning Bottle Shop.</p>
+      <h1>Shop Non-Alcoholic Drinks</h1>
+      <p>500+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room.</p>
     </section>
     <section>
       <h2>Beach Day</h2>
@@ -1628,7 +1628,7 @@ function generateProductBody(product, allProducts) {
     </nav>
     <article>
       <h1>${escapeHTML(product.title)}</h1>
-      ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(PS.productDisplayName(product))}" width="600" height="600" loading="lazy" />` : ""}
+      ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(PS.productDisplayName(product))}" width="600" height="600" fetchpriority="high" />` : ""}
       ${vendor ? `<p><strong>Brand:</strong> <a href="${escapeHTML(CP.brandPath(vendor))}">${escapeHTML(vendor)}</a></p>` : ""}
       <p><strong>Price:</strong> $${priceOf(product).toFixed(2)}${inStock(product) ? "" : " (sold out right now)"}</p>
       <p>${escapeHTML(product.description || "")}</p>
@@ -1793,13 +1793,13 @@ const staticRoutes = [
     path: "/",
     // Must match src/pages/Index.tsx (what the rendered page shows).
     title: "Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits | Monday Morning",
-    description: "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Fast local delivery in San Diego, try before you commit at our PB and OB tasting bars.",
+    description: "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Taste before you buy at our Pacific Beach and Ocean Beach bars, or ship nationwide.",
     schema: [organizationSchema, websiteSchema, localBusinessSchema],
   },
   {
     path: "/shop",
-    title: "Shop by Vibe | Monday Morning Bottle Shop",
-    description: "Explore 500+ non-alcoholic drinks organized by vibe. Beach Day, Date Night, Golden Hour & more. Find the perfect NA beer, wine, or spirit for any moment.",
+    title: "Shop Non-Alcoholic Drinks Online & in San Diego | Monday Morning",
+    description: "San Diego's biggest curated NA selection: beer, wine, spirits and functional drinks. Try before you buy in Pacific Beach or Ocean Beach, or ship nationwide.",
     schema: [organizationSchema, websiteSchema],
   },
   {
@@ -1810,19 +1810,19 @@ const staticRoutes = [
   },
   {
     path: "/about",
-    title: "About Us | Monday Morning Bottle Shop",
+    title: "Our Story: San Diego's Non-Alcoholic Bottle Shop | Monday Morning",
     description: "Meet Zane, the founder of Monday Morning. Discover why we created San Diego's premier non-alcoholic bottle shop with 500+ flavors to help you drink differently.",
     schema: [organizationSchema],
   },
   {
     path: "/recipes",
-    title: "NA Mocktail Recipes | Monday Morning Bottle Shop",
+    title: "Non-Alcoholic Cocktail & Mocktail Recipes | Monday Morning",
     description: "Discover delicious non-alcoholic cocktail recipes. Easy mocktails for breakfast, dinner, beach days & celebrations. Made with premium NA spirits, wine & beer.",
     schema: [organizationSchema, websiteSchema],
   },
   {
     path: "/locations",
-    title: "Visit Monday Morning: NA Bottle Shops in San Diego | Locations",
+    title: "Visit Our NA Bottle Shops in San Diego: PB & OB | Monday Morning",
     description: "Find Monday Morning across San Diego: our Pacific Beach and Ocean Beach non-alcoholic bottle shops, each with a tasting bar and 500+ alcohol-free drinks.",
     schema: [organizationSchema, localBusinessSchema],
   },
@@ -1870,7 +1870,7 @@ const staticRoutes = [
   },
   {
     path: "/blog",
-    title: "Blog | Monday Morning Bottle Shop",
+    title: "Non-Alcoholic Drinks Blog: Reviews & Guides | Monday Morning",
     description: "Stories, recipes, and insights from the alcohol-free lifestyle movement. Discover the joy of mindful drinking with Monday Morning.",
     schema: [organizationSchema, websiteSchema],
   },
@@ -2535,6 +2535,9 @@ function generateHTML(route, templateHTML, allProducts, allBlogPosts) {
   html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>\s*/g, "");
   html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, "");
 
+  // The beach photo is only on the homepage; other pages shouldn't fetch it first.
+  if (route.path !== "/") html = html.replace(/<link rel="preload" as="image" href="\/hero\/beach[^>]*>\s*/g, "");
+
   // Insert new meta tags after <meta charset="UTF-8" />
   html = html.replace(
     /(<meta\s+charset="UTF-8"\s*\/?>)/,
@@ -2547,7 +2550,7 @@ function generateHTML(route, templateHTML, allProducts, allBlogPosts) {
   const bodyContent = getBodyContent(route, allProducts, allBlogPosts);
   html = html.replace(
     '<div id="root"></div>',
-    () => `<div id="root">${bodyContent}</div>`
+    () => `<div id="root"><div class="static-shell" data-path="${escapeHTML(route.path)}">${bodyContent}</div></div>`
   );
 
   // Brand rule: NO em/en dashes anywhere in the output. Runs on the final HTML

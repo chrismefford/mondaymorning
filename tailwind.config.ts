@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        script: ['"Mainsail"', 'cursive'],
+        serif: ['"DM Serif Display"', '"DM Serif Fallback"', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', '"DM Sans Fallback"', 'system-ui', 'sans-serif'],
+        script: ['"Mainsail"', '"Mainsail Fallback"', 'cursive'],
       },
       colors: {
         border: "hsl(var(--border))",

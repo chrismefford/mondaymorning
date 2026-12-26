@@ -169,7 +169,7 @@ const Events = () => {
   return (
     <>
       <SEO
-        title="Events"
+        title="Alcohol-Free Events in San Diego"
         description="Tastings, pop-ups, live music, releases, and gatherings across Monday Morning in Pacific Beach and Ocean Beach."
         path="/events"
       />

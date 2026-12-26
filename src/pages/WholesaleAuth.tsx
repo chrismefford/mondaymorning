@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, Building2, Lock, Mail, Eye, EyeOff } from "lucide-react";
-import logoSecondaryGold from "@/assets/logo-mm-stacked-gold.png";
+import logoSecondaryGold from "@/assets/logo-mm-stacked-gold.webp";
 import { SITE_NAME, getCanonicalUrl } from "@/lib/seo";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";

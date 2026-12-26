@@ -1,4 +1,4 @@
-import logoPrimaryGold from "@/assets/logo-mm-gold.png";
+import logoPrimaryGold from "@/assets/logo-mm-gold.webp";
 
 const LoadingScreen = () => {
   return (
@@ -11,6 +11,8 @@ const LoadingScreen = () => {
         <img
           src={logoPrimaryGold}
           alt="Monday Morning"
+          width={640}
+          height={306}
           className="w-48 h-auto md:w-64"
         />
         

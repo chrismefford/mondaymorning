@@ -115,8 +115,8 @@ const ShopPage = () => {
     return out;
   }, [allProducts]);
 
-  const pageTitle = "Shop Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits | Monday Morning";
-  const pageDescription = "Shop the largest curated NA drinks selection in San Diego. 500+ non-alcoholic beers, wines, spirits, mocktails and functional drinks. Try before you commit, fast local delivery, nationwide shipping.";
+  const pageTitle = "Shop Non-Alcoholic Drinks Online & in San Diego | Monday Morning";
+  const pageDescription = "San Diego's biggest curated NA selection: beer, wine, spirits and functional drinks. Try before you buy in Pacific Beach or Ocean Beach, or ship nationwide.";
   const canonicalUrl = getCanonicalUrl("/shop");
 
   return (
@@ -156,7 +156,7 @@ const ShopPage = () => {
                 Shop · Find Your Version of AF
               </span>
               <h1 className="font-serif text-5xl lg:text-7xl xl:text-8xl font-normal mb-6 text-forest">
-                Shop Non-Alcoholic <span className="font-script text-gold text-[1.15em] leading-none">Drinks</span>
+                Shop <span className="whitespace-nowrap">Non-Alcoholic</span> <span className="font-script text-gold text-[1.15em] leading-none block sm:inline">Drinks</span>
               </h1>
               <p className="font-sans text-lg lg:text-xl text-forest/70 max-w-2xl mx-auto">
                 500+ non-alcoholic beers, wines, spirits, and functional drinks, hand-picked by our San Diego tasting room. Try before you commit, {isLocalDeliveryOn() ? "get fast local delivery" : "pick up free in store"}, or ship nationwide.
@@ -202,7 +202,7 @@ const ShopPage = () => {
 
         {/* Loading state */}
         {isLoading && (
-          <section className="py-32 bg-cream">
+          <section className="py-32 bg-cream min-h-screen">
             <div className="flex flex-col items-center justify-center">
               <Loader2 className="h-12 w-12 animate-spin text-gold mb-4" />
               <span className="font-sans text-forest/60">Stocking the shelves...</span>

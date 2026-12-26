@@ -1,6 +1,6 @@
 import { useState } from "react";
 import stampGold from "@/assets/stamp-gold.svg";
-import worldMap from "@/assets/brand/world-map-forest.png";
+import worldMap from "@/assets/brand/world-map-forest.webp";
 import StorySubmissionForm from "./StorySubmissionForm";
 
 interface Reason {

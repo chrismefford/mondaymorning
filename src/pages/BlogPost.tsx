@@ -1,3 +1,4 @@
+import StaticShell from "@/components/StaticShell";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { RETIRED_BLOG_POSTS, isRetiredBlogPost } from "@/data/retiredBlogPosts";
 import { useQuery } from "@tanstack/react-query";
@@ -136,6 +137,8 @@ const BlogPost = () => {
 
   if (isLoading) {
     return (
+      <StaticShell
+        fallback={
       <div className="min-h-screen bg-background brand-type">
         <Header />
         <main className="pt-24">
@@ -156,6 +159,8 @@ const BlogPost = () => {
         </main>
         <Footer />
       </div>
+        }
+      />
     );
   }
 

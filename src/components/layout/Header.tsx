@@ -3,8 +3,8 @@ import { TWELVE_DAYS, isTwelveDaysLive, dayFor, siteToday } from "@/data/twelveD
 import { Menu, X, ShoppingBag, ArrowUpRight, Sparkles, Beer, Wine, Martini, Star, Leaf, Package, ChevronDown, Search, BookOpen, Newspaper, Truck, GraduationCap, Store, MapPin, Gift } from "lucide-react";
 import { BATCHED, isBatchedOpen } from "@/data/batchedVibations";
 import { useCart } from "@/hooks/useCart";
-import logoGold from "@/assets/logo-mm-gold.png";
-import logoWhite from "@/assets/logo-mm-white.png";
+import logoGold from "@/assets/logo-mm-gold.webp";
+import logoWhite from "@/assets/logo-mm-white.webp";
 import menuBg from "@/assets/brand/ig-shop.jpg";
 import SearchOverlay from "@/components/search/SearchOverlay";
 

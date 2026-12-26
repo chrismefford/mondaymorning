@@ -24,8 +24,8 @@ import {
 } from "@/lib/seo";
 
 const Index = () => {
-  const pageTitle = "Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits | Monday Morning";
-  const pageDescription = "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Fast local delivery in San Diego, try before you commit at our PB and OB tasting bars.";
+  const pageTitle = "Non-Alcoholic Drinks: 500+ NA Beer, Wine & Spirits";
+  const pageDescription = "Shop 500+ non-alcoholic beers, wines, spirits and mocktails. Taste before you buy at our Pacific Beach and Ocean Beach bars, or ship nationwide.";
   const canonicalUrl = SITE_URL;
 
   return (

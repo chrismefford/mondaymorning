@@ -16,7 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import stampGold from "@/assets/stamp-gold.svg";
-import logoSecondaryGold from "@/assets/logo-mm-stacked-gold.png";
+import logoSecondaryGold from "@/assets/logo-mm-stacked-gold.webp";
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const services = [

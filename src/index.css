@@ -29,6 +29,33 @@
   font-display: swap;
 }
 
+/* Stand-ins sized to match each web font, so text doesn't jump when the real
+   font arrives (layout shift is a Google ranking signal). */
+@font-face { font-family: 'Oswald Fallback'; src: local('Arial'), local('Roboto'); size-adjust: 78.0%; ascent-override: 152.9%; descent-override: 37.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Lora Fallback'; src: local('Arial'), local('Roboto'); size-adjust: 106.0%; ascent-override: 94.9%; descent-override: 25.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Mainsail Fallback'; src: local('Arial'), local('Roboto'); size-adjust: 90.0%; ascent-override: 91.6%; descent-override: 35.6%; line-gap-override: 0%; }
+@font-face { font-family: 'DM Sans Fallback'; src: local('Arial'), local('Roboto'); size-adjust: 105.9%; ascent-override: 93.6%; descent-override: 29.3%; line-gap-override: 0%; }
+@font-face { font-family: 'DM Serif Fallback'; src: local('Arial'), local('Roboto'); size-adjust: 101.3%; ascent-override: 102.3%; descent-override: 33.1%; line-gap-override: 0%; }
+
+/* The ready-to-read version of each page (components/StaticShell.tsx), shown
+   until the app takes over. Low specificity, so page classes still win. */
+.static-shell { min-height: 100vh; background: hsl(46 70% 92%); color: hsl(var(--forest)); font-family: 'Lora', 'Lora Fallback', serif; font-size: 1.05rem; line-height: 1.7; }
+.static-shell > header { padding: 14px 16px 10px; border-bottom: 2px solid hsl(var(--forest)); }
+.static-shell > header img { height: 48px; width: auto; }
+.static-shell > header nav { display: flex; gap: 20px; overflow-x: auto; white-space: nowrap; padding-top: 10px; font: 600 0.8rem 'Oswald', 'Oswald Fallback', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+.static-shell > main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+.static-shell > main h1, .static-shell > main h2, .static-shell > main h3 { font-family: 'Oswald', 'Oswald Fallback', sans-serif; font-weight: 600; line-height: 1.15; }
+.static-shell > main h1 { font-size: 2.2rem; text-transform: uppercase; margin: 12px 0 16px; }
+.static-shell > main h2 { font-size: 1.5rem; margin: 32px 0 10px; }
+.static-shell > main h3 { font-size: 1.15rem; margin: 20px 0 6px; }
+.static-shell > main p, .static-shell > main ul, .static-shell > main ol { margin: 0 0 14px; }
+.static-shell > main ul { list-style: disc; padding-left: 20px; }
+.static-shell > main ol { list-style: decimal; padding-left: 20px; }
+.static-shell > main a { text-decoration: underline; text-underline-offset: 3px; }
+.static-shell > main img { max-width: min(100%, 360px); height: auto; }
+.static-shell > footer { padding: 24px 20px; font-size: 0.85rem; background: hsl(var(--gold)); }
+.static-shell > footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0; }
+
 /* === Brand type system (scoped to homepage via .brand-type) ===
    Oswald headlines + Lora body + warmer butter-cream background.
    Unlayered so these win over Tailwind's font utilities. */
@@ -48,7 +75,7 @@
 .brand-type h2,
 .brand-type h3,
 .brand-type h4 {
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Oswald', 'Oswald Fallback', sans-serif;
   font-weight: 600;
 }
 .brand-type h1,
@@ -58,7 +85,7 @@
 }
 /* All display serif (stat numbers, accent words) -> Oswald */
 .brand-type .font-serif {
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Oswald', 'Oswald Fallback', sans-serif;
 }
 /* Body copy -> Lora, even when authored as font-sans */
 .brand-type p,
@@ -66,11 +93,11 @@
 .brand-type p.font-sans,
 .brand-type li.font-sans,
 .brand-type a[href^="tel:"].font-sans {
-  font-family: 'Lora', serif;
+  font-family: 'Lora', 'Lora Fallback', serif;
 }
 /* Plain sans (non-uppercase utility text) stays DM Sans */
 .brand-type .font-sans {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
 }
 /* Eyebrows, kickers, buttons, sublabels (uppercase tracked) -> Oswald,
    matching the original brand. Higher specificity so it beats the body rule. */
@@ -78,16 +105,16 @@
 .brand-type p.uppercase,
 .brand-type button.uppercase,
 .brand-type a.uppercase {
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Oswald', 'Oswald Fallback', sans-serif;
 }
 /* Serif italic pull-quotes (font-serif + italic on a paragraph) -> Lora,
    while display font-serif (headings, stat numbers) stays Oswald above. */
 .brand-type p.font-serif.italic {
-  font-family: 'Lora', serif;
+  font-family: 'Lora', 'Lora Fallback', serif;
 }
 /* Keep script accents as hand-painted Mainsail, normal case */
 .brand-type .font-script {
-  font-family: 'Mainsail', cursive;
+  font-family: 'Mainsail', 'Mainsail Fallback', cursive;
   text-transform: none;
   font-weight: 400;
 }
@@ -190,7 +217,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -210,7 +237,7 @@
   }
 
   .font-sans {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
   }
 
   .text-balance {
@@ -525,7 +552,7 @@
   background: hsl(var(--forest));
   color: hsl(var(--cream));
   padding: 0.75rem 1.25rem;
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Oswald', 'Oswald Fallback', sans-serif;
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;

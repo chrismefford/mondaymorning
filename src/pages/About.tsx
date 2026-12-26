@@ -82,7 +82,7 @@ const About = () => {
   const initials = (name: string) =>
     name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
-  const pageTitle = "Our Story | Monday Morning Bottle Shop";
+  const pageTitle = "Our Story: San Diego's Non-Alcoholic Bottle Shop | Monday Morning";
   const pageDescription = "The story behind Monday Morning, San Diego's first non-alcoholic bottle shop. Why we built it, what we believe, and where to find us in Pacific Beach and Ocean Beach.";
   const canonicalUrl = getCanonicalUrl("/about");
 

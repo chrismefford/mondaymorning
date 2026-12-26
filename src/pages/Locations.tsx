@@ -41,7 +41,7 @@ const partners = [
 ];
 
 const Locations = () => {
-  const pageTitle = "Visit Monday Morning: NA Bottle Shops in San Diego | Locations";
+  const pageTitle = "Visit Our NA Bottle Shops in San Diego: PB & OB | Monday Morning";
   const pageDescription = "Find Monday Morning across San Diego: our Pacific Beach and Ocean Beach non-alcoholic bottle shops, each with a tasting bar and 500+ alcohol-free drinks.";
   const canonicalUrl = getCanonicalUrl("/locations");
 

@@ -8,7 +8,7 @@ import { useNewsletterSubscribe } from "@/hooks/useNewsletterSubscribe";
 import { useLocationHours } from "@/hooks/useLocationHours";
 import { getLocation, compactHours } from "@/data/locations";
 import ContactFormDialog from "@/components/ContactFormDialog";
-import logoSecondaryGreen from "@/assets/logo-mm-stacked-green.png";
+import logoSecondaryGreen from "@/assets/logo-mm-stacked-green.webp";
 import appIcon from "@/assets/brand/drink-differently-app-icon.png";
 import stampWhite from "@/assets/stamp-white.svg";
 import textureGreen from "@/assets/texture-green.webp";

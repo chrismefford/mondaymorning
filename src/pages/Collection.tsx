@@ -270,17 +270,17 @@ const CollectionPage = () => {
                 {pageSeo.intro}
               </p>
               
-              {!isLoading && displayProducts.length > 0 && (
-                <p className="font-sans text-sm text-forest/50 mt-4">
-                  {displayProducts.length} product{displayProducts.length !== 1 ? 's' : ''}
-                </p>
-              )}
+              {/* Always takes a line, so the grid below doesn't jump when products load */}
+              <p className="font-sans text-sm text-forest/50 mt-4 min-h-5">
+                {!isLoading && displayProducts.length > 0 &&
+                  `${displayProducts.length} product${displayProducts.length !== 1 ? "s" : ""}`}
+              </p>
             </div>
           </div>
         </section>
 
         {/* Products Grid */}
-        <section className="py-12 lg:py-20 relative">
+        <section className={`py-12 lg:py-20 relative ${isLoading ? "min-h-screen" : ""}`}>
           {/* Background texture */}
           <div 
             className="absolute inset-0 opacity-30 pointer-events-none"

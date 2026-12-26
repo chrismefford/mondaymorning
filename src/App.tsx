@@ -10,6 +10,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { CartProvider } from "@/hooks/useCart";
 import CartDrawer from "@/components/cart/CartDrawer";
 import LoadingScreen from "@/components/LoadingScreen";
+import StaticShell from "@/components/StaticShell";
 import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 
@@ -97,7 +98,7 @@ const AppContent = () => {
         <NAExpertChat />
       </Suspense>
 
-      <Suspense fallback={<LoadingScreen />}>
+      <Suspense fallback={<StaticShell fallback={<LoadingScreen />} />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/shop" element={<ShopPage />} />
