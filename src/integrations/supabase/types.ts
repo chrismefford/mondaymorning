@@ -274,6 +274,7 @@ export type Database = {
           fetched_at: string
           maps_uri: string | null
           slug: string
+          special_days: NonNullable<Json>
           weekday_text: NonNullable<Json>
         }
         ComputedFields: never
@@ -281,12 +282,14 @@ export type Database = {
           fetched_at?: string
           maps_uri?: string | null
           slug: string
+          special_days?: NonNullable<Json>
           weekday_text?: NonNullable<Json>
         }
         Update: {
           fetched_at?: string
           maps_uri?: string | null
           slug?: string
+          special_days?: NonNullable<Json>
           weekday_text?: NonNullable<Json>
         }
         Relationships: []
