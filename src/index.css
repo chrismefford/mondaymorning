@@ -53,6 +53,8 @@
 .static-shell > main ol { list-style: decimal; padding-left: 20px; }
 .static-shell > main a { text-decoration: underline; text-underline-offset: 3px; }
 .static-shell > main img { max-width: min(100%, 360px); height: auto; }
+/* Decorative photos wait for the real page, so they don't slow it down. */
+.static-shell > main > section img { display: none; }
 .static-shell > footer { padding: 24px 20px; font-size: 0.85rem; background: hsl(var(--gold)); }
 .static-shell > footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0; }
 

@@ -40,6 +40,8 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin-400-normal.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/oswald.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/lora.woff2" crossorigin />
+    <!-- Script accent font: big file, so it loads early but never ahead of the app itself -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/mainsail.woff2" crossorigin fetchpriority="low" />
     <style>
       @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2'); }
       @font-face { font-family: 'DM Serif Display'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/dm-serif-display-latin-400-italic.woff2') format('woff2'); }
