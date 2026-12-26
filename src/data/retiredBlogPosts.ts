@@ -16,6 +16,10 @@ export const RETIRED_BLOG_POSTS: Record<string, string> = {
   "blog-post-title-one-cn935-fg3l2": "/about",
   "blog-post-title-one-cn935-s3eap": "/dry-january-san-diego",
   "blog-post-title-one-cn935-zbrdw": "/shop",
+  // 2026-12-26: three older kava posts folded into the refreshed kava guide (Zane approved).
+  "complete-guide-to-finding-kava-near-you-in-2025": "/blog/where-to-get-kava-in-san-diego",
+  "kava-haven-nbspthe-exclusive-san-diego-kava-you-can-only-get-at-monday-morning-bottle-shop": "/blog/where-to-get-kava-in-san-diego",
+  "kava-haven-the-non-alcoholic-relaxation-drink-now-exclusive-to-monday-morning-bottle-shop-in-san-diego": "/blog/where-to-get-kava-in-san-diego",
 };
 
 export const isRetiredBlogPost = (slug?: string | null) =>
