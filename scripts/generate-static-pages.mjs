@@ -31,6 +31,11 @@ const RETIRED_BLOG_POSTS = Object.fromEntries(
   [...readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/data/retiredBlogPosts.ts"), "utf-8")
     .matchAll(/^\s*"([a-z0-9-]+)":\s*"(\/[^"]*)",?\s*$/gm)].map((m) => [m[1], m[2]])
 );
+// Rewritten posts and their "updated" day (src/data/blogUpdatedDates.ts), read the same way.
+const BLOG_UPDATED_DATES = Object.fromEntries(
+  [...readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/data/blogUpdatedDates.ts"), "utf-8")
+    .matchAll(/^\s*"([a-z0-9-]+)":\s*"(\d{4}-\d{2}-\d{2})",?\s*$/gm)].map((m) => [m[1], `${m[2]}T12:00:00-08:00`])
+);
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-monday-morning.png`;
 
 // ── Location data ───────────────────────────────────────────────────
@@ -609,7 +614,7 @@ function blogPostSchema(post) {
     description: truncate(post.excerpt || "", 160),
     url: `${SITE_URL}/blog/${post.slug}`,
     datePublished: post.published_at || post.created_at,
-    dateModified: post.updated_at || post.published_at || post.created_at,
+    dateModified: BLOG_UPDATED_DATES[post.slug] || post.updated_at || post.published_at || post.created_at,
     image: post.featured_image || DEFAULT_OG_IMAGE,
     author: { "@type": "Organization", name: SITE_NAME },
     publisher: {
@@ -1740,7 +1745,7 @@ function generateBlogPostBody(post) {
     <article>
       <h1>${escapeHTML(cleanBlogTitle(post.title))}</h1>
       ${post.featured_image ? `<img src="${escapeHTML(post.featured_image)}" alt="${escapeHTML(post.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />` : ""}
-      ${post.published_at ? `<time datetime="${post.published_at}">Published: ${new Date(post.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>` : ""}
+      ${BLOG_UPDATED_DATES[post.slug] ? `<time datetime="${BLOG_UPDATED_DATES[post.slug]}">Updated ${new Date(BLOG_UPDATED_DATES[post.slug]).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>` : post.published_at ? `<time datetime="${post.published_at}">Published: ${new Date(post.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>` : ""}
       ${post.content && MD ? renderMarkdown(blogMarkdown(post.content)) : excerpt ? `<p>${excerpt}</p>` : ""}
     </article>
     <section>

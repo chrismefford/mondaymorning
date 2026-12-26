@@ -1,6 +1,7 @@
 import StaticShell from "@/components/StaticShell";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { RETIRED_BLOG_POSTS, isRetiredBlogPost } from "@/data/retiredBlogPosts";
+import { blogUpdatedDate } from "@/data/blogUpdatedDates";
 import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "@/lib/helmet-compat";
 import Header from "@/components/layout/Header";
@@ -25,6 +26,7 @@ interface BlogPost {
   featured_image: string | null;
   published_at: string | null;
   created_at: string;
+  updated_at?: string | null;
 }
 
 // Strip markdown so FAQ answers read as clean plain text in structured data.
@@ -130,6 +132,7 @@ const BlogPost = () => {
   const ogImage = post?.featured_image || "/og-monday-morning.png";
   const canonicalUrl = `https://mondaymorning-af.com/blog/${slug}`;
   const publishedDate = post?.published_at || post?.created_at;
+  const updatedDate = blogUpdatedDate(slug);
 
   if (isRetiredBlogPost(slug)) {
     return <Navigate to={RETIRED_BLOG_POSTS[slug as string]} replace />;
@@ -225,7 +228,7 @@ const BlogPost = () => {
             "description": pageDescription,
             "image": ogImage,
             "datePublished": publishedDate,
-            "dateModified": post.created_at,
+            "dateModified": updatedDate || post.updated_at || publishedDate,
             "author": {
               "@type": "Organization",
               "name": "Monday Morning Bottle Shop",
@@ -288,8 +291,9 @@ const BlogPost = () => {
                 <div className="flex items-center gap-3 text-white/70 text-sm">
                   <Calendar className="w-4 h-4" />
                   <time>
+                    {updatedDate && "Updated "}
                     {format(
-                      new Date(post.published_at || post.created_at),
+                      new Date(updatedDate || post.published_at || post.created_at),
                       "MMMM d, yyyy"
                     )}
                   </time>
