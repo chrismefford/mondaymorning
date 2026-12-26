@@ -589,14 +589,14 @@ const CutwaterAlcoholContent = () => {
                     title: "Non-Alcoholic Canned Cocktails",
                     desc: "Pre-mixed, ready-to-drink cocktails at 0.0% ABV. These are the most direct replacement for Cutwater, offering the same grab-and-go convenience with flavors like margarita, paloma, gin and tonic, and mojito. Brands have invested heavily in making these taste authentic.",
                     cta: "Shop Ready-to-Drink",
-                    link: "/collections/ready-to-drink",
+                    link: "/collections/canned",
                     image: poolsideFriends
                   },
                   {
                     title: "Zero-Proof Spirits for DIY Cocktails",
                     desc: "If you prefer to mix your own, zero-proof spirits let you build any cocktail from scratch without alcohol. Keep a bottle of NA tequila, NA gin, or NA whiskey at home, and you can recreate any Cutwater flavor with fresh ingredients and full control over the recipe.",
                     cta: "Shop Non-Alcoholic Spirits",
-                    link: "/collections/spirits",
+                    link: "/collections/spirit-alternatives",
                     image: naSpiritCocktail
                   },
                   {

@@ -43,6 +43,107 @@ let LOC = null; // { OWNED_LOCATIONS, locationSchema, locationFaqs, locationFaqS
 let TD = null; // src/data/twelveDays.ts (12 Days of Sober)
 let LD = null; // src/data/localDelivery.ts (delivery pause)
 let BV = null; // src/data/batchedVibations.ts (Christmas batched Vibations)
+let CP = null; // src/data/collectionPages.ts (collection + brand copy and filters)
+let PS = null; // src/lib/productSeo.ts (product titles, descriptions, related products)
+let SL = null; // src/lib/seo.ts (shared schema builders)
+let BT = null; // src/lib/blogText.ts (blog cleanup)
+let RC = null; // src/data/recipes.ts
+let FL = null; // src/data/footerLinks.ts
+// Other React pages rendered to plain HTML: path -> { seo, body }. See loadReactPages.
+let RP = new Map();
+
+// Pages whose copy lives inside a React component. We render the real component (with the
+// header, footer and head tags stubbed out) and keep its text, headings and links, so the
+// static HTML is the visible page instead of a hand-kept copy that goes stale.
+const REACT_PAGES = {
+  "/blog/curious-af-dictionary": "CuriousAFDictionary",
+  "/blog/ultimate-non-alcoholic-beer-guide-2026": "UltimateNABeerGuide2026",
+  "/non-alcoholic-drinks-san-diego": "NonAlcoholicDrinksSanDiego",
+  "/non-alcoholic-beer-guide": "NonAlcoholicBeerGuide",
+  "/best-non-alcoholic-drinks": "BestNonAlcoholicDrinks",
+  "/new-to-non-alcoholic-drinks": "NewToNonAlcoholic",
+  "/alcohol-free-lifestyle-benefits": "AlcoholFreeLifestyle",
+  "/zero-proof-meaning": "ZeroProofMeaning",
+  "/cutwater-alcohol-content": "CutwaterAlcoholContent",
+  "/press": "Press",
+  "/gift-cards": "GiftCards",
+  "/returns": "Returns",
+  "/shipping": "Shipping",
+  "/terms": "Terms",
+  "/privacy": "Privacy",
+  "/ccpa": "CCPA",
+  "/accessibility": "Accessibility",
+  "/stockists": "Stockists",
+  "/services": "Wholesale",
+  "/events": "Events",
+  "/about": "About",
+};
+const STUBS = {
+  "@/components/layout/Header": "export default () => null;",
+  "@/components/layout/Footer": "export default () => null;",
+  "@/components/SEO": "export default (props) => { globalThis.__pageSeo = props; return null; };",
+  "@/hooks/useCart": "export const useCart = () => ({}); export const CartProvider = ({ children }) => children;",
+  "@/lib/helmet-compat": "export const Helmet = () => null; export const HelmetProvider = ({ children }) => children;",
+  // Closed accordions render nothing; crawlers should still get the answers.
+  "@/components/ui/accordion": `
+    import { createElement as h } from "react";
+    const box = (tag) => ({ children }) => h(tag, null, children);
+    export const Accordion = box("div"), AccordionItem = box("div"), AccordionTrigger = box("h3"), AccordionContent = box("p");`,
+};
+const stubPlugin = {
+  name: "static-page-stubs",
+  enforce: "pre",
+  // The "@" alias is applied before plugins run, so match the resolved path as well.
+  resolveId: (id) => {
+    const name = id.replace(/^.*\/src\//, "@/").replace(/\.tsx?$/, "");
+    return name in STUBS ? `\0stub:${name}` : null;
+  },
+  load: (id) => (id.startsWith("\0stub:") ? STUBS[id.slice(6)] : null),
+};
+
+// Keep headings, text, lists, tables and links; drop everything decorative.
+function plainMain(html) {
+  let main = /<main\b[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1];
+  // A few pages put the headline above <main>.
+  if (!main || !/<h1\b/.test(main)) main = html.replace(/<\/?main\b[^>]*>/g, "");
+  return main
+    .replace(/<(svg|script|style|form|noscript|iframe|video)\b[\s\S]*?<\/\1>/g, "")
+    .replace(/<(img|input|source|link|meta)\b[^>]*>/g, "")
+    .replace(/<\/?(button|span)\b[^>]*>/g, " ")
+    .replace(/<([a-z0-9]+)\b([^>]*)>/g, (_, tag, attrs) => {
+      const href = tag === "a" ? /\shref="([^"]*)"/.exec(attrs)?.[0] || "" : "";
+      return `<${tag}${href}>`;
+    })
+    .replace(/<div>\s*<\/div>/g, "")
+    .replace(/[ \t]{2,}/g, " ");
+}
+
+async function loadReactPages(server) {
+  const out = new Map();
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { StaticRouter } = await import("react-router-dom/server.js");
+  const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+  const origError = console.error;
+  console.error = (...a) => (String(a[0]).includes("useLayoutEffect") ? undefined : origError(...a));
+  for (const [path, file] of Object.entries(REACT_PAGES)) {
+    try {
+      const mod = await server.ssrLoadModule(`/src/pages/${file}.tsx`);
+      globalThis.__pageSeo = null;
+      const html = renderToStaticMarkup(
+        createElement(QueryClientProvider, { client: new QueryClient() }, createElement(StaticRouter, { location: path }, createElement(mod.default)))
+      );
+      const body = plainMain(html);
+      const words = body.replace(/<[^>]+>/g, " ").split(/\s+/).length;
+      if (!/<h1>/.test(body) || words < 60) throw new Error(`only ${words} words rendered`);
+      out.set(path, { body, seo: globalThis.__pageSeo });
+    } catch (e) {
+      console.warn(`   ⚠️  ${path} keeps its basic static copy:`, String(e.message).split("\n")[0]);
+    }
+  }
+  console.error = origError;
+  return out;
+}
 // Long-form guide pages built on AuthorityPage (src/pages/seo/*.tsx). Each page
 // component just returns <AuthorityPage {...props} />, so we read the props and
 // render the same sections, FAQ and links to static HTML. Without this, crawlers
@@ -85,7 +186,7 @@ async function loadAuthorityPages(server) {
 }
 
 function authorityTitle(title) {
-  return `${title.replace(/\s*\|\s*Monday Morning\s*$/, "")} | ${SITE_NAME}`;
+  return SL.withBrand(title);
 }
 
 function authoritySchema(props) {
@@ -168,6 +269,8 @@ async function loadLocationModule() {
       server: { middlewareMode: true, hmr: false },
       optimizeDeps: { noDiscovery: true, include: [] },
       resolve: { alias: { "@": join(process.cwd(), "src") } },
+      esbuild: { jsx: "automatic" },
+      plugins: [stubPlugin],
     });
     try {
       try {
@@ -177,7 +280,14 @@ async function loadLocationModule() {
       } catch (e) {
         console.warn("   ⚠️  Could not load src/data/twelveDays.ts; /12-days gets no static page:", e.message);
       }
+      CP = await server.ssrLoadModule("/src/data/collectionPages.ts");
+      PS = await server.ssrLoadModule("/src/lib/productSeo.ts");
+      SL = await server.ssrLoadModule("/src/lib/seo.ts");
+      BT = await server.ssrLoadModule("/src/lib/blogText.ts");
+      RC = await server.ssrLoadModule("/src/data/recipes.ts");
+      FL = await server.ssrLoadModule("/src/data/footerLinks.ts");
       AP = await loadAuthorityPages(server);
+      RP = await loadReactPages(server);
       return await server.ssrLoadModule("/src/data/locations.ts");
     } finally {
       await server.close();
@@ -249,6 +359,36 @@ const { supabaseUrl, supabaseKey } = loadEnv();
 
 // ── API Fetchers ────────────────────────────────────────────────────
 
+const inStock = (p) => !!p.variants?.edges?.some((e) => e.node.availableForSale);
+const priceOf = (p) => parseFloat(p.priceRange?.minVariantPrice?.amount || "0");
+
+// Products in each Shopify collection the site uses: shopifyHandle -> products.
+const SHOPIFY_COLLECTIONS = new Map();
+async function fetchCollections() {
+  const handles = [...new Set(Object.values(CP.collectionMapping).map((c) => c.shopifyHandle))].filter((h) => h !== "frontpage");
+  await Promise.all(handles.map(async (handle) => {
+    try {
+      const res = await fetch(`${supabaseUrl}/functions/v1/shopify-storefront?action=collection-products&collection=${handle}&first=250`, {
+        headers: { Authorization: `Bearer ${supabaseKey}` },
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      SHOPIFY_COLLECTIONS.set(handle, (await res.json()).products || []);
+    } catch (e) {
+      console.warn(`   ⚠️  Collection ${handle} did not load:`, e.message);
+    }
+  }));
+}
+
+// The same products, in the same order, that Collection.tsx shows for this page.
+function collectionProducts(slug, allProducts) {
+  const local = (list) => list.map((p) => ({ ...p, name: p.title, category: p.productType || "Beverages", price: priceOf(p) }));
+  let list;
+  if (slug === "best-sellers") list = allProducts.slice(0, 20);
+  else if (CP.vibeCollections[slug]) list = CP.selectVibeProducts(local(allProducts), slug);
+  else list = SHOPIFY_COLLECTIONS.get(CP.collectionMapping[slug]?.shopifyHandle) || [];
+  return local(list).filter((p) => CP.isDrinkListing(p.name));
+}
+
 async function fetchAllProducts() {
   if (!supabaseUrl || !supabaseKey) {
     console.warn("⚠️  Supabase env vars not found, skipping dynamic product pages.");
@@ -293,20 +433,13 @@ async function fetchAllProducts() {
       }
     }
 
-    const activeProducts = allProducts.filter((p) =>
-      p.variants?.edges?.some((e) => e.node.availableForSale)
-    );
-    console.log(`  📦 Total: ${allProducts.length} products fetched, ${activeProducts.length} active (in stock)`);
-    return activeProducts;
+    // Sold-out products keep their page (marked out of stock): the site still shows them,
+    // and without a static page their URL served the home page's HTML to crawlers.
+    console.log(`  📦 Total: ${allProducts.length} products, ${allProducts.filter(inStock).length} in stock`);
+    return allProducts;
   } catch (err) {
     console.warn(`⚠️  Failed to fetch products: ${err.message}`);
-    if (allProducts.length > 0) {
-      const activeProducts = allProducts.filter((p) =>
-        p.variants?.edges?.some((e) => e.node.availableForSale)
-      );
-      console.log(`  ⚠️  Returning ${activeProducts.length} products collected before error`);
-      return activeProducts;
-    }
+    if (allProducts.length > 0) return allProducts;
     return [];
   }
 }
@@ -446,36 +579,25 @@ function collectionPageSchema(name, description, slug) {
   };
 }
 
+// Same builder the live product page uses, so brand, price and stock always agree.
 function productSchema(product) {
-  const price = product.priceRange?.minVariantPrice?.amount || "0";
-  const image = product.featuredImage?.url || DEFAULT_OG_IMAGE;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
+  return SL.generateProductSchema({
     name: product.title,
-    description: truncate(product.description, 200),
-    image,
-    url: `${SITE_URL}/product/${product.handle}`,
-    brand: {
-      "@type": "Brand",
-      name: product.vendor || SITE_NAME,
-    },
-    offers: {
-      "@type": "Offer",
-      url: `${SITE_URL}/product/${product.handle}`,
-      priceCurrency: "USD",
-      price,
-      availability: "https://schema.org/InStock",
-      seller: { "@type": "Organization", name: SITE_NAME },
-    },
-  };
+    description: product.description || "",
+    image: product.featuredImage?.url || DEFAULT_OG_IMAGE,
+    price: priceOf(product),
+    category: product.productType || "Beverages",
+    handle: product.handle,
+    vendor: (product.vendor || "").trim(),
+    available: inStock(product),
+  });
 }
 
 function blogPostSchema(post) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
+    headline: cleanBlogTitle(post.title),
     description: truncate(post.excerpt || "", 160),
     url: `${SITE_URL}/blog/${post.slug}`,
     datePublished: post.published_at || post.created_at,
@@ -578,7 +700,12 @@ function generateNavHTML() {
 function generateFooterHTML() {
   return `<footer>
     <p>&copy; ${new Date().getFullYear()} ${SITE_NAME}. All rights reserved.</p>
+    <nav aria-label="Shop and guides">
+      ${(FL?.FOOTER_GUIDES || []).map((l) => `<a href="${l.path}">${escapeHTML(l.label)}</a>`).join("\n      ")}
+    </nav>
     <nav aria-label="Footer navigation">
+      <a href="/locations/pacific-beach">Pacific Beach</a>
+      <a href="/locations/ocean-beach">Ocean Beach</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
       <a href="/shipping">Shipping Policy</a>
@@ -756,26 +883,25 @@ function generateAboutBody() {
   ${generateFooterHTML()}`;
 }
 
+// Every recipe on the page, in full: these are what people (and AI answers) look up.
 function generateRecipesBody() {
+  const list = (tag, items) => (items?.length ? `<${tag}>${items.map((x) => `<li>${escapeHTML(x)}</li>`).join("")}</${tag}>` : "");
+  const recipes = (RC?.recipes || []).map((r) => {
+    const bottle = PRODUCTS_BY_HANDLE.get(r.featuredProductHandle);
+    return `<article>
+        <h2>${escapeHTML(r.title)}</h2>
+        <p>${escapeHTML(r.description)}</p>
+        <p>${escapeHTML(r.prepTime)}, serves ${r.servings}, ${escapeHTML(r.difficulty.toLowerCase())}</p>
+        <h3>Ingredients</h3>${list("ul", r.ingredients)}
+        ${r.steps?.length ? `<h3>Steps</h3>${list("ol", r.steps)}` : ""}
+        ${bottle ? `<p>Made with <a href="/product/${bottle.handle}">${escapeHTML(PS.productDisplayName(bottle))}</a></p>` : ""}
+      </article>`;
+  });
   return `<header>${generateNavHTML()}</header>
   <main>
-    <section>
-      <h1>NA Mocktail Recipes, Non-Alcoholic Cocktail Ideas</h1>
-      <p>Discover delicious non-alcoholic cocktail recipes. Easy mocktails for breakfast, dinner, beach days, and celebrations. Made with premium NA spirits, wine, and beer from Monday Morning Bottle Shop.</p>
-      ${img("tropical-mocktail", "Tropical non-alcoholic mocktail recipe with fresh fruit garnish", 'width="600" height="400" ')}
-    </section>
-    <section>
-      <h2>Browse Recipes by Occasion</h2>
-      <p>Whether you're hosting brunch, planning a dinner party, or relaxing at home, we have the perfect NA cocktail recipe for you. All recipes use ingredients available at Monday Morning.</p>
-      ${img("na-old-fashioned-cocktail", "Non-alcoholic Old Fashioned cocktail recipe", 'width="400" height="300" ')}
-      ${img("rose-spritzer", "Non-alcoholic rosé spritzer recipe for brunch", 'width="400" height="300" ')}
-      ${img("na-ipa-beer", "Non-alcoholic IPA craft beer for beer cocktail recipes", 'width="400" height="300" ')}
-      ${img("botanical-mocktail", "Botanical non-alcoholic mocktail with herbs and citrus", 'width="400" height="300" ')}
-      <a href="/recipes?occasion=breakfast">Breakfast &amp; Brunch</a>
-      <a href="/recipes?occasion=cocktails">Classic Cocktails</a>
-      <a href="/recipes?occasion=dinner">Dinner Party</a>
-      <a href="/recipes?occasion=celebration">Celebrations</a>
-    </section>
+    <h1>Zero-Proof Recipes</h1>
+    <p>Non-alcoholic cocktail recipes from the makers we carry, each built on a bottle you can buy here.</p>
+    ${recipes.join("\n      ")}
   </main>
   ${generateFooterHTML()}`;
 }
@@ -1425,9 +1551,22 @@ function generateAlcoholFreeLifestyleBody() {
   ${generateFooterHTML()}`;
 }
 
-function generateCollectionBody(route) {
-  // Extract collection name from title (before the |)
-  const collectionName = route.title.split("|")[0].trim();
+const productLink = (p) =>
+  `<li><a href="/product/${escapeHTML(p.handle)}">${escapeHTML(PS.productDisplayName(p))}</a>, $${priceOf(p).toFixed(2)}${inStock(p) ? "" : " (sold out)"}</li>`;
+
+function generateBrandBody(route) {
+  const { brand, products, seo } = route.brandPage;
+  return `<header>${generateNavHTML()}</header>
+  <main>
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/shop">Shop</a> &gt; <span>${escapeHTML(brand)}</span></nav>
+    <h1>${escapeHTML(seo.h1)}</h1>
+    <p>${escapeHTML(seo.intro)}</p>
+    <ul>${products.map(productLink).join("")}</ul>
+  </main>
+  ${generateFooterHTML()}`;
+}
+
+function generateCollectionBody(route, allProducts) {
   // Map collection slugs to lifestyle images
   const collectionImages = {
     "best-sellers": ["aperitif-golden-hour", "Best-selling non-alcoholic drinks at Monday Morning Bottle Shop"],
@@ -1450,49 +1589,55 @@ function generateCollectionBody(route) {
   const imgData = collectionImages[slug];
   const collectionImg = imgData ? img(imgData[0], imgData[1], 'width="600" height="400" ') : "";
 
+  const seo = CP.collectionSeo[slug];
+  const products = collectionProducts(slug, allProducts);
+  const faqs = CP.collectionFaqs(slug, products);
+
   return `<header>${generateNavHTML()}</header>
   <main>
+    <nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/shop">Shop</a> &gt; <span>${escapeHTML(seo.h1)}</span></nav>
     <section>
-      <h1>${escapeHTML(collectionName)}, ${SITE_NAME}</h1>
-      <p>${escapeHTML(route.description)}</p>
+      <h1>${escapeHTML(seo.h1)}</h1>
+      <p>${escapeHTML(seo.intro)}</p>
       ${collectionImg}
     </section>
     <section>
-      <h2>Browse ${escapeHTML(collectionName)}</h2>
-      <p>Explore our curated selection of ${escapeHTML(collectionName.toLowerCase())} at Monday Morning. All products are available for nationwide shipping or in-store pickup at our Pacific Beach and Ocean Beach locations.</p>
+      <h2>${products.length} products</h2>
+      <ul>${products.map(productLink).join("")}</ul>
       <a href="/collections/all">View All Products</a>
       <a href="/shop">Shop by Vibe</a>
+    </section>
+    <section>
+      <h2>Common questions</h2>
+      ${faqs.map((f) => `<h3>${escapeHTML(f.q)}</h3><p>${escapeHTML(f.a)}</p>`).join("\n      ")}
     </section>
   </main>
   ${generateFooterHTML()}`;
 }
 
-function generateProductBody(product) {
-  const price = product.priceRange?.minVariantPrice?.amount || "0";
+function generateProductBody(product, allProducts) {
   const image = product.featuredImage?.url || "";
-  const vendor = product.vendor || "";
-  const category = product.productType || "Beverages";
-  const desc = truncate(product.description || "", 500);
+  const vendor = (product.vendor || "").trim();
+  const category = PS.productCollection(product.productType);
+  const related = PS.relatedProducts(product, allProducts, 12);
 
   return `<header>${generateNavHTML()}</header>
   <main>
     <nav aria-label="Breadcrumb">
-      <a href="/">Home</a> &gt; <a href="/shop">Shop</a> &gt; <span>${escapeHTML(product.title)}</span>
+      <a href="/">Home</a> &gt; <a href="/collections/${category.slug}">${escapeHTML(category.name)}</a> &gt; <span>${escapeHTML(product.title)}</span>
     </nav>
     <article>
       <h1>${escapeHTML(product.title)}</h1>
-      ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.title)}, non-alcoholic ${escapeHTML(category.toLowerCase())} at ${SITE_NAME}" width="600" height="600" loading="lazy" />` : ""}
-      <p><strong>Category:</strong> ${escapeHTML(category)}</p>
-      ${vendor ? `<p><strong>Brand:</strong> ${escapeHTML(vendor)}</p>` : ""}
-      <p><strong>Price:</strong> $${parseFloat(price).toFixed(2)}</p>
-      <p>${escapeHTML(desc)}</p>
-      <p>Shop ${escapeHTML(product.title)}, premium non-alcoholic ${escapeHTML(category.toLowerCase())} at ${SITE_NAME}. ${vendor ? `By ${escapeHTML(vendor)}. ` : ""}Ships nationwide, or pick up free at our Pacific Beach and Ocean Beach shops in San Diego.</p>
+      ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(PS.productDisplayName(product))}" width="600" height="600" loading="lazy" />` : ""}
+      ${vendor ? `<p><strong>Brand:</strong> <a href="${escapeHTML(CP.brandPath(vendor))}">${escapeHTML(vendor)}</a></p>` : ""}
+      <p><strong>Price:</strong> $${priceOf(product).toFixed(2)}${inStock(product) ? "" : " (sold out right now)"}</p>
+      <p>${escapeHTML(product.description || "")}</p>
+      <p>Ships in the US, or pick up free at our Pacific Beach and Ocean Beach shops in San Diego.</p>
     </article>
     <section>
-      <h2>More Non-Alcoholic Drinks to Explore</h2>
-      <p>Discover more premium non-alcoholic beverages at Monday Morning. Browse our full collection of 500+ NA beers, wines, spirits, and functional drinks.</p>
-      <a href="/collections/all">View All Products</a>
-      <a href="/shop">Shop by Vibe</a>
+      <h2>More to Discover</h2>
+      <ul>${related.map(productLink).join("")}</ul>
+      <a href="/collections/${category.slug}">See more ${escapeHTML(category.name)}</a>
     </section>
   </main>
   ${generateFooterHTML()}`;
@@ -1540,6 +1685,19 @@ function generateLocationDetailBody(loc) {
   ${generateFooterHTML()}`;
 }
 
+// Same cleanup as the live post, with product cards as plain links and charts dropped.
+function blogMarkdown(content) {
+  return BT.postBody(content)
+    // A link to a drink we no longer carry becomes plain text.
+    .replace(/\[([^\]]+)\]\((?:https:\/\/(?:www\.)?mondaymorning-af\.com)?\/product\/([a-z0-9-]+)[^)]*\)/g, (m, text, h) => (PRODUCTS_BY_HANDLE.has(h) ? m : text))
+    .replace(/\{\{PRODUCT:([^}]+)\}\}/g, (_, h) => {
+      const p = PRODUCTS_BY_HANDLE.get(h.trim());
+      return p ? `\n\n[${PS.productDisplayName(p)}](/product/${p.handle})\n\n` : "";
+    })
+    .replace(/\{\{[A-Z_]+\}\}/g, "");
+}
+const PRODUCTS_BY_HANDLE = new Map();
+
 function generateBlogPostBody(post) {
   const excerpt = post.excerpt ? escapeHTML(truncate(post.excerpt, 300)) : "";
   return `<header>${generateNavHTML()}</header>
@@ -1548,10 +1706,10 @@ function generateBlogPostBody(post) {
       <a href="/">Home</a> &gt; <a href="/blog">Blog</a> &gt; <span>${escapeHTML(post.title)}</span>
     </nav>
     <article>
-      <h1>${escapeHTML(post.title)}</h1>
+      <h1>${escapeHTML(cleanBlogTitle(post.title))}</h1>
       ${post.featured_image ? `<img src="${escapeHTML(post.featured_image)}" alt="${escapeHTML(post.title)}" width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />` : ""}
       ${post.published_at ? `<time datetime="${post.published_at}">Published: ${new Date(post.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</time>` : ""}
-      ${post.content && MD ? renderMarkdown(post.content) : excerpt ? `<p>${excerpt}</p>` : ""}
+      ${post.content && MD ? renderMarkdown(blogMarkdown(post.content)) : excerpt ? `<p>${excerpt}</p>` : ""}
     </article>
     <section>
       <h2>More from the Monday Morning Blog</h2>
@@ -1576,9 +1734,11 @@ function getBodyContent(route, allProducts, allBlogPosts) {
   const path = route.path;
 
   if (path === "/") return generateHomepageBody();
+  if (route.brandPage) return generateBrandBody(route);
+  if (RP.has(path)) return `<header>${generateNavHTML()}</header>\n  <main>${RP.get(path).body}</main>\n  ${generateFooterHTML()}`;
   if (path === "/shop") return generateShopBody();
   if (path === "/about") return generateAboutBody();
-  if (path === "/recipes") return generateRecipesBody();
+  if (path === "/recipes") return generateRecipesBody(allProducts);
   if (path === "/locations") return generateLocationsBody();
   if (path === "/blog") return generateBlogIndexBody(allBlogPosts);
   if (path === "/services") return generateServicesBody();
@@ -1596,7 +1756,7 @@ function getBodyContent(route, allProducts, allBlogPosts) {
   if (path === "/new-to-non-alcoholic-drinks") return generateNewToNABody();
   if (path === "/alcohol-free-lifestyle-benefits") return generateAlcoholFreeLifestyleBody();
 
-  if (path.startsWith("/collections/")) return generateCollectionBody(route);
+  if (path.startsWith("/collections/")) return generateCollectionBody(route, allProducts);
 
   if (path.startsWith("/locations/") && LOC) {
     const loc = LOC.OWNED_LOCATIONS.find((l) => `/locations/${l.slug}` === path);
@@ -1606,7 +1766,7 @@ function getBodyContent(route, allProducts, allBlogPosts) {
   if (path.startsWith("/product/")) {
     const handle = path.replace("/product/", "");
     const product = allProducts.find((p) => p.handle === handle);
-    if (product) return generateProductBody(product);
+    if (product) return generateProductBody(product, allProducts);
   }
 
   if (path.startsWith("/blog/")) {
@@ -2138,6 +2298,12 @@ const staticRoutes = [
     schema: [organizationSchema, collectionPageSchema("Functional Drinks", "Beverages with benefits. Adaptogens, nootropics, and feel-good ingredients.", "functional")],
   },
   {
+    path: "/collections/canned",
+    title: "Canned Non-Alcoholic Cocktails & Seltzers",
+    description: "",
+    schema: [],
+  },
+  {
     path: "/collections/beach-bonfire",
     title: "Beach Bonfire Vibes | Ready to Drink NA | Monday Morning Bottle Shop",
     description: "Sip under the stars. Shop easy-drinking non-alcoholic options for outdoor moments. RTD cocktails, NA seltzers & more at Monday Morning.",
@@ -2201,27 +2367,70 @@ const staticRoutes = [
 
 // ── Dynamic Route Builders ──────────────────────────────────────────
 
+const breadcrumbs = (...items) =>
+  SL.generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, ...items.map(([name, path]) => ({ name, url: `${SITE_URL}${path}` }))]);
+
 function buildProductRoutes(products) {
   return products.map((p) => {
-    const category = p.productType || "Beverages";
-    const vendor = p.vendor || "";
-    const title = `${truncate(p.title, 50)} | ${SITE_NAME}`;
-    const description = `Shop ${p.title} - premium non-alcoholic ${category.toLowerCase()} at ${SITE_NAME}. ${vendor ? `By ${vendor}. ` : ""}Ships nationwide, or free pickup in San Diego.`;
-    const ogImage = p.featuredImage?.url || DEFAULT_OG_IMAGE;
-
+    const category = PS.productCollection(p.productType);
+    const path = `/product/${p.handle}`;
     return {
-      path: `/product/${p.handle}`,
-      title,
-      description: truncate(description, 160),
-      ogImage,
-      schema: [organizationSchema, productSchema(p)],
+      path,
+      title: PS.productTitle(p),
+      description: PS.productDescription(p),
+      ogImage: p.featuredImage?.url || DEFAULT_OG_IMAGE,
+      schema: [productSchema(p), breadcrumbs([category.name, `/collections/${category.slug}`], [p.title, path])],
     };
   });
 }
 
+// One page per brand with at least three drinks. (Smaller ones would mostly repeat the
+// product pages.) Plain-letter names only: accents don't map cleanly to a folder.
+function buildBrandRoutes(products) {
+  const byVendor = new Map();
+  for (const p of products) {
+    const v = (p.vendor || "").trim();
+    if (v && v !== "Monday Morning") byVendor.set(v, [...(byVendor.get(v) || []), p]);
+  }
+  return [...byVendor]
+    .filter(([v, list]) => list.length > 2 && /^[A-Za-z0-9 .'&-]+$/.test(v) && CP.brandPath(v) === `/collections/brand/${CP.brandSlug(v)}`)
+    .map(([brand, list]) => {
+      const seo = CP.brandSeo(brand, list.length);
+      const path = CP.brandPath(brand);
+      return {
+        path,
+        title: SL.withBrand(seo.title),
+        description: seo.metaDescription,
+        ogImage: list[0].featuredImage?.url || DEFAULT_OG_IMAGE,
+        brandPage: { brand, products: list, seo },
+        schema: [breadcrumbs(["Brands", "/shop"], [brand, path])],
+      };
+    });
+}
+
+function applyCollectionSeo(route, products) {
+  const slug = route.path.replace("/collections/", "");
+  const seo = CP.collectionSeo[slug];
+  if (!seo) return;
+  const list = collectionProducts(slug, products);
+  route.title = SL.withBrand(seo.title);
+  route.description = seo.metaDescription;
+  const faqs = CP.collectionFaqs(slug, list);
+  route.schema = [
+    SL.generateCollectionSchema({
+      name: seo.h1,
+      description: seo.metaDescription,
+      url: `${SITE_URL}${route.path}`,
+      products: list.slice(0, 10).map((p) => ({ name: p.title, url: `${SITE_URL}/product/${p.handle}`, image: p.featuredImage?.url })),
+    }),
+    breadcrumbs(["Shop", "/shop"], [seo.h1, route.path]),
+    SL.generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+  ];
+}
+
 function buildBlogRoutes(posts) {
   return posts.map((post) => {
-    const title = `${truncate(post.title, 55)} | ${SITE_NAME}`;
+    const title = SL.withBrand(truncate(cleanBlogTitle(post.title), 65));
     const description = truncate(
       post.excerpt || `Read "${post.title}" on the Monday Morning blog. Stories and insights from the alcohol-free lifestyle movement.`,
       160
@@ -2329,14 +2538,16 @@ function generateHTML(route, templateHTML, allProducts, allBlogPosts) {
   // Insert new meta tags after <meta charset="UTF-8" />
   html = html.replace(
     /(<meta\s+charset="UTF-8"\s*\/?>)/,
-    `$1\n${metaTags}\n${jsonLd}`
+    // A function, not a string: "$20" in the text would otherwise be read as a pattern
+    // and paste stray HTML into the page's structured data.
+    (charset) => `${charset}\n${metaTags}\n${jsonLd}`
   );
 
   // ── Inject pre-rendered body content into <div id="root"> ──────
   const bodyContent = getBodyContent(route, allProducts, allBlogPosts);
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root">${bodyContent}</div>`
+    () => `<div id="root">${bodyContent}</div>`
   );
 
   // Brand rule: NO em/en dashes anywhere in the output. Runs on the final HTML
@@ -2353,7 +2564,6 @@ function generateHTML(route, templateHTML, allProducts, allBlogPosts) {
 // ── Sitemap Generation ──────────────────────────────────────────────
 
 function generateSitemap(allRoutes) {
-  const now = new Date().toISOString();
   const indexableRoutes = allRoutes.filter((r) => !r.noIndex);
 
   function getPriority(path) {
@@ -2379,8 +2589,9 @@ function generateSitemap(allRoutes) {
     const loc = `${SITE_URL}${route.path === "/" ? "" : route.path}`;
     xml += `  <url>\n`;
     xml += `    <loc>${loc}</loc>\n`;
-    // Blog posts carry their real last-edit date; build time for everything else.
-    xml += `    <lastmod>${route.lastmod ? new Date(route.lastmod).toISOString() : now}</lastmod>\n`;
+    // Only real edit dates (blog posts). A build-time date on every page teaches Google
+    // to ignore the field.
+    if (route.lastmod) xml += `    <lastmod>${new Date(route.lastmod).toISOString()}</lastmod>\n`;
     xml += `    <changefreq>${getChangefreq(route.path)}</changefreq>\n`;
     xml += `    <priority>${getPriority(route.path)}</priority>\n`;
     xml += `  </url>\n`;
@@ -2435,6 +2646,25 @@ async function main() {
     fetchAllBlogPosts(),
   ]);
 
+  for (const p of products) PRODUCTS_BY_HANDLE.set(p.handle, p);
+  await fetchCollections();
+  // A page we can render but nobody listed (Cutwater, our most-seen page, was one).
+  for (const [path, { seo }] of RP) {
+    if (seo && !staticRoutes.some((r) => r.path === path)) staticRoutes.push({ path, title: seo.title, description: seo.description, schema: [] });
+  }
+  for (const route of staticRoutes) {
+    if (route.path.startsWith("/collections/")) applyCollectionSeo(route, products);
+    else {
+      route.title = SL.withBrand(route.title);
+      const seo = RP.get(route.path)?.seo;
+      if (seo) {
+        route.title = SL.withBrand(seo.title);
+        route.description = SL.truncateForSEO(SL.cleanMetaDescription(seo.description), 155);
+        if (seo.schema) route.schema = [].concat(seo.schema);
+      }
+    }
+  }
+  staticRoutes.push(...buildBrandRoutes(products));
   const productRoutes = buildProductRoutes(products);
   const blogRoutes = buildBlogRoutes(blogPosts);
   const allRoutes = [...staticRoutes, ...productRoutes, ...blogRoutes];
@@ -2509,6 +2739,8 @@ async function main() {
   for (const post of blogPosts) writeRedirectStub(`/blogs/news/${post.slug}`, `/blog/${post.slug}`);
   for (const [slug, target] of Object.entries(RETIRED_BLOG_POSTS)) writeRedirectStub(`/blogs/news/${slug}`, target);
   for (const p of products) if (p && p.handle) writeRedirectStub(`/products/${p.handle}`, `/product/${p.handle}`);
+  // 4. Old collection addresses.
+  for (const [from, to] of Object.entries(CP.COLLECTION_ALIASES)) writeRedirectStub(`/collections/${from}`, `/collections/${to}`);
   console.log(`  ↪ ${stubCount} redirect stubs written`);
 
   // Generate 404.html

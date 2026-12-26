@@ -142,6 +142,7 @@ const SoberCuriousGuide = () => (
       { question: "Is sober-curious the same as California sober?", answer: "No. California sober usually means no alcohol but yes to cannabis or other substances. Sober-curious is specifically about questioning the role of alcohol. They overlap but they are different ideas. Both are defined in our dictionary." },
     ]}
     relatedLinks={[
+      { label: "What does zero-proof mean?", href: "/zero-proof-meaning", description: "The labels, explained: NA, 0.0 and alcohol-free." },
       { label: "Curious AF Dictionary", href: "/blog/curious-af-dictionary", description: "Every term in the sober-curious vocabulary." },
       { label: "Pillar: Non-alcoholic drinks", href: "/non-alcoholic-drinks", description: "What to drink instead." },
       { label: "Dry January guide", href: "/dry-january-guide", description: "The 30 day experiment, properly run." },

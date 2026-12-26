@@ -315,15 +315,20 @@ export function formatShopifyPrice(amount: string, currencyCode = "USD"): string
 }
 
 // Helper to convert Shopify product to local Product format
+// Makers' descriptions often carry em dashes; our site never shows them.
+const noDash = (s: string) =>
+  (s || "").replace(/(\d)\s*[\u2013\u2014\u2015]\s*(\d)/g, "$1-$2").replace(/\s*[\u2013\u2014\u2015]\s*/g, ", ");
+
 export function shopifyToLocalProduct(product: ShopifyProduct) {
+  const description = noDash(product.description);
   const price = parseFloat(product.priceRange.minVariantPrice.amount);
   const compareAtPrice = parseFloat(product.compareAtPriceRange.minVariantPrice.amount);
   const category = product.productType || "Beverages";
   const soldOut = isSoldOut(product);
   
   // Generate a tagline from description or use a fallback
-  const tagline = product.description
-    ? product.description.split('.')[0].slice(0, 50) + (product.description.length > 50 ? '...' : '')
+  const tagline = description
+    ? description.split('.')[0].slice(0, 50) + (description.length > 50 ? '...' : '')
     : "Crafted for moments that matter";
   
   // Determine badge - sold out takes priority
@@ -344,8 +349,9 @@ export function shopifyToLocalProduct(product: ShopifyProduct) {
     compareAtPrice: compareAtPrice > price ? compareAtPrice : undefined,
     image: product.featuredImage?.url || "/placeholder.svg",
     lifestyleImage: getCategoryLifestyleImage(product.id, product.title, category),
-    description: product.description,
+    description,
     category,
+    vendor: product.vendor,
     badge,
     handle: product.handle,
     variants: product.variants.edges.map(e => e.node),

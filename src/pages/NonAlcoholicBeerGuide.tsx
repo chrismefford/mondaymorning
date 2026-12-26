@@ -92,7 +92,7 @@ const NonAlcoholicBeerGuide = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Non-Alcoholic Beer Guide 2026: Best NA Beers, Styles & How to Choose | Monday Morning"
+        title="Non-Alcoholic Beer Guide: Best NA Beers & Styles | Monday Morning"
         description="The complete non-alcoholic beer guide. 80+ NA beers ranked by style, plus how to choose, what to skip, and where to buy. Curated by Monday Morning Bottle Shop."
         path="/non-alcoholic-beer-guide"
         schema={[faqSchema, websiteSchema]}
@@ -361,7 +361,7 @@ const NonAlcoholicBeerGuide = () => {
                   { to: "/dry-january-guide", label: "Dry January Guide", desc: "How to do the month without white-knuckling it." },
                   { to: "/white-claw-alcohol-content", label: "White Claw Alcohol Content", desc: "And the NA seltzers that scratch the same itch." },
                   { to: "/non-alcoholic-beer-pregnancy", label: "NA Beer & Pregnancy", desc: "What 0.5% actually means, and which 0.0% options we carry." },
-                  { to: "/best-na-bars-san-diego", label: "Best NA Bars in San Diego", desc: "Where to drink less in our home city." },
+                  { to: "/best-non-alcoholic-bars-san-diego", label: "Best NA Bars in San Diego", desc: "Where to drink less in our home city." },
                   { to: "/blog/curious-af-dictionary", label: "The Curious AF Dictionary", desc: "The vocabulary of drinking less, defined." },
                 ].map((link) => (
                   <Link

@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seo";
 
 const NonAlcoholicDrinks = () => (
   <AuthorityPage
-    title="Non-Alcoholic Drinks: The Complete 2026 Guide to NA Beer, Wine & Spirits | Monday Morning"
+    title="Non-Alcoholic Drinks: A Guide to NA Beer, Wine & Spirits | Monday Morning"
     description="Everything to know about non-alcoholic drinks in 2026. Best NA beer, wine, spirits and functional drinks, plus where to buy. Curated by Monday Morning Bottle Shop."
     path="/non-alcoholic-drinks"
     ogImage={`${SITE_URL}/og-non-alcoholic-drinks.jpg`}
@@ -159,6 +159,7 @@ const NonAlcoholicDrinks = () => (
       { label: "Non-alcoholic wine hub", href: "/non-alcoholic-wine", description: "Dealcoholized red, white, rosé, and sparkling." },
       { label: "Sober-curious guide", href: "/sober-curious-guide", description: "How to drink less without missing out." },
       { label: "Best non-alcoholic drinks 2026", href: "/best-non-alcoholic-drinks", description: "Editorial picks across every category." },
+      { label: "What does zero-proof mean?", href: "/zero-proof-meaning", description: "The labels, explained: NA, 0.0 and alcohol-free." },
       { label: "Curious AF Dictionary", href: "/blog/curious-af-dictionary", description: "The vocabulary of drinking less." },
     ]}
   />

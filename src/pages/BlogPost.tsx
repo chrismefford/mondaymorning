@@ -12,7 +12,8 @@ import remarkGfm from "remark-gfm";
 import BlogProductCard from "@/components/blog/BlogProductCard";
 import AdaptogenChart from "@/components/blog/AdaptogenChart";
 import NABeerCalorieChart from "@/components/blog/NABeerCalorieChart";
-import { cleanTitle, cleanExcerpt, cleanBody } from "@/lib/blogText";
+import { withBrand } from "@/lib/seo";
+import { cleanTitle, cleanExcerpt, postBody } from "@/lib/blogText";
 
 interface BlogPost {
   id: string;
@@ -122,8 +123,7 @@ const BlogPost = () => {
   };
 
   const baseTitle = post ? cleanTitle(post.title) : "Blog Post";
-  const seoTitle = truncateTitle(baseTitle, 50);
-  const pageTitle = post ? `${seoTitle} | Monday Morning` : "Blog Post | Monday Morning";
+  const pageTitle = withBrand(truncateTitle(baseTitle, 65));
   const pageDescription = metaDescription(post?.excerpt);
   const heroExcerpt = cleanExcerpt(post?.excerpt);
   const ogImage = post?.featured_image || "/og-monday-morning.png";
@@ -193,7 +193,7 @@ const BlogPost = () => {
         <link rel="canonical" href={canonicalUrl} />
         
         {/* Open Graph */}
-        <meta property="og:title" content={seoTitle} />
+        <meta property="og:title" content={baseTitle} />
         <meta property="og:description" content={pageDescription} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={canonicalUrl} />
@@ -206,7 +206,7 @@ const BlogPost = () => {
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={seoTitle} />
+        <meta name="twitter:title" content={baseTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={ogImage} />
         
@@ -216,7 +216,7 @@ const BlogPost = () => {
             "@context": "https://schema.org",
             "@type": "BlogPosting",
             "headline": baseTitle,
-            "alternativeHeadline": seoTitle,
+            "alternativeHeadline": baseTitle,
             "description": pageDescription,
             "image": ogImage,
             "datePublished": publishedDate,
@@ -298,11 +298,7 @@ const BlogPost = () => {
             <div className="container mx-auto px-4 py-12 md:py-20">
               <div className="max-w-3xl mx-auto">
                 {(() => {
-                  // Brand-clean the body (em dashes -> commas), then strip the
-                  // first H1 since it's in the hero.
-                  const contentWithoutH1 = cleanBody(post.content).replace(/^#\s+[^\n]+\n+/, '');
-                  // Also strip the bold subtitle line right after
-                  const cleanContent = contentWithoutH1.replace(/^\*\*[^*]+\*\*\n+/, '');
+                  const cleanContent = postBody(post.content);
                   // Split on both PRODUCT and special chart placeholders
                   const parts = cleanContent.split(/(\{\{PRODUCT:[^}]+\}\}|\{\{ADAPTO_CHART\}\}|\{\{CALORIE_CHART\}\})/);
                   return parts.map((part, i) => {

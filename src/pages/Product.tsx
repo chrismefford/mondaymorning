@@ -2,7 +2,9 @@ import { useState, useMemo, useEffect } from "react";
 import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
 import { Helmet } from "@/lib/helmet-compat";
 import { useShopifyProduct } from "@/hooks/useShopifyProduct";
-import { useShopifyProducts, shopifyToLocalProduct } from "@/hooks/useShopifyProducts";
+import { useShopifyCollectionProducts, shopifyToLocalProduct } from "@/hooks/useShopifyProducts";
+import { collectionMapping, brandPath } from "@/data/collectionPages";
+import { productTitle, productDescription, productCollection, relatedProducts } from "@/lib/productSeo";
 import { useWholesaleProductPrice } from "@/hooks/useWholesaleProductPrice";
 import { useCart } from "@/hooks/useCart";
 import Header from "@/components/layout/Header";
@@ -19,8 +21,6 @@ import logoSecondaryGold from "@/assets/logo-mm-stacked-gold.png";
 import { 
   SITE_NAME, 
   SITE_URL, 
-  truncateForSEO,
-  cleanMetaDescription,
   getCanonicalUrl,
   generateProductSchema,
   generateBreadcrumbSchema
@@ -67,21 +67,19 @@ const ProductPage = () => {
     ? { average: jmReviews.avg, count: jmReviews.count }
     : null;
 
-  // Fetch more products for "More to Explore" section
-  const { data: allProducts } = useShopifyProducts(PRODUCTS_PER_PAGE * TOTAL_PAGES);
+  // "More to Discover": the same brand first, then the same kind of drink.
+  const category = productCollection(product?.category);
+  const relatedHandle = product ? collectionMapping[category.slug]?.shopifyHandle || "non-alcoholic-ready-to-drinks" : "";
+  const { data: relatedData } = useShopifyCollectionProducts(relatedHandle, 100);
 
-  // Filter out current product and convert to local format
   const moreProducts = useMemo(() => {
-    if (!allProducts) return [];
-    return allProducts
-      .map(shopifyToLocalProduct)
-      .filter((p) => p.handle !== handle)
-      .filter((p) => 
-        !p.category?.toLowerCase().includes('membership') &&
-        !p.name?.toLowerCase().includes('gift card') &&
-        !p.name?.toLowerCase().includes('subscription')
-      );
-  }, [allProducts, handle]);
+    if (!relatedData?.products) return [];
+    return relatedProducts(
+      { handle: handle || "", vendor: product?.raw?.vendor, productType: product?.category },
+      relatedData.products,
+      PRODUCTS_PER_PAGE * TOTAL_PAGES
+    ).map(shopifyToLocalProduct);
+  }, [relatedData, handle, product]);
 
   // Get current page of products
   const currentProducts = useMemo(() => {
@@ -118,10 +116,19 @@ const ProductPage = () => {
       <div className="min-h-screen bg-cream brand-type">
         <Header />
         <main className="container mx-auto px-4 py-20 text-center">
-          <h1 className="font-serif text-3xl text-forest mb-4">Product not found</h1>
-          <Link to="/" className="text-gold hover:underline">
-            ← Back to shop
-          </Link>
+          <Helmet>
+            <title>We don't carry this one anymore | Monday Morning</title>
+            <meta name="robots" content="noindex" />
+          </Helmet>
+          <h1 className="font-serif text-3xl text-forest mb-4">We don't carry this one anymore</h1>
+          <p className="font-sans text-forest/70 mb-6">Drinks come and go. Here's what's on the shelf now.</p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 font-sans text-forest underline underline-offset-4">
+            <Link to="/collections/na-beer" className="hover:text-gold">NA Beer</Link>
+            <Link to="/collections/wine-alternatives" className="hover:text-gold">NA Wine</Link>
+            <Link to="/collections/spirit-alternatives" className="hover:text-gold">NA Spirits</Link>
+            <Link to="/collections/functional" className="hover:text-gold">Functional</Link>
+            <Link to="/collections/all" className="hover:text-gold">Everything</Link>
+          </div>
         </main>
         <Footer />
       </div>
@@ -129,9 +136,9 @@ const ProductPage = () => {
   }
 
   // SEO data
-  const pageTitle = `${truncateForSEO(product.name, 50)} | ${SITE_NAME}`;
-  const pageDescription = truncateForSEO(cleanMetaDescription(product.description), 155) || 
-    `Shop ${product.name} - premium non-alcoholic ${product.category || 'beverage'} at ${SITE_NAME}. In-store pickup and nationwide shipping available.`;
+  const seoInput = { title: product.name, vendor: brand, productType: product.category, description: product.description };
+  const pageTitle = productTitle(seoInput);
+  const pageDescription = productDescription(seoInput);
   const canonicalUrl = getCanonicalUrl(`/product/${handle}`);
   const ogImage = product.image || `${SITE_URL}/og-monday-morning.png`;
 
@@ -143,7 +150,8 @@ const ProductPage = () => {
       price: product.price,
       category: product.category,
       handle: handle || "",
-      available: true
+      vendor: brand,
+      available: !isSoldOut
     }),
     // Real review data from Judge.me → Google star snippet. Omitted until
     // there is at least one review so we never emit an empty rating.
@@ -160,7 +168,7 @@ const ProductPage = () => {
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: SITE_URL },
-    { name: "Shop", url: `${SITE_URL}/shop` },
+    { name: category.name, url: `${SITE_URL}/collections/${category.slug}` },
     { name: product.name, url: canonicalUrl }
   ]);
 
@@ -268,8 +276,8 @@ const ProductPage = () => {
               
               {brand && (
                 <Link
-                  to={`/collections/brand/${encodeURIComponent(brand.replace(/\s+/g, "-"))}`}
-                  className="group mb-6 inline-flex w-fit items-center gap-1.5 font-sans text-sm text-forest/70 transition-colors hover:text-gold"
+                  to={brandPath(brand)}
+                  className="group mb-2 inline-flex w-fit items-center gap-1.5 font-sans text-sm text-forest/70 transition-colors hover:text-gold"
                 >
                   Shop all{" "}
                   <span className="font-semibold text-forest transition-colors group-hover:text-gold">
@@ -278,6 +286,16 @@ const ProductPage = () => {
                   <ChevronRight className="h-4 w-4 opacity-50 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
                 </Link>
               )}
+              <Link
+                to={`/collections/${category.slug}`}
+                className="group mb-6 inline-flex w-fit items-center gap-1.5 font-sans text-sm text-forest/70 transition-colors hover:text-gold"
+              >
+                See more{" "}
+                <span className="font-semibold text-forest transition-colors group-hover:text-gold">
+                  {category.name}
+                </span>
+                <ChevronRight className="h-4 w-4 opacity-50 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+              </Link>
 
               <p className="font-sans text-base text-muted-foreground leading-relaxed mb-8 max-w-xl">
                 {product.description}

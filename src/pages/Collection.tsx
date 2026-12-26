@@ -1,8 +1,19 @@
 import React, { useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "@/lib/helmet-compat";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { isLocalDeliveryOn } from "@/data/localDelivery";
+import {
+  COLLECTION_ALIASES,
+  collectionMapping,
+  vibeCollections,
+  collectionSeo,
+  collectionFaqs,
+  brandSeo,
+  brandSlug,
+  selectBrandProducts,
+  selectVibeProducts,
+  isDrinkListing,
+} from "@/data/collectionPages";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ProductCard from "@/components/home/ProductCard";
@@ -16,113 +27,11 @@ import {
   SITE_URL, 
   DEFAULT_OG_IMAGE,
   truncateForSEO,
+  withBrand,
   getCanonicalUrl,
   generateCollectionSchema,
   generateBreadcrumbSchema
 } from "@/lib/seo";
-
-// Map our collection slugs to Shopify collection handles
-const collectionMapping: Record<string, { shopifyHandle: string; title: string; description: string }> = {
-  "na-beer": {
-    shopifyHandle: "non-alcoholic-beer",
-    title: "NA Beer",
-    description: "Craft taste, zero-proof. The best non-alcoholic beers from around the world."
-  },
-  "wine-alternatives": {
-    shopifyHandle: "non-alcoholic-wine",
-    title: "Wine Alternatives",
-    description: "All the ritual, reimagined. Dealcoholized wines that don't compromise on flavor."
-  },
-  "spirit-alternatives": {
-    shopifyHandle: "non-alcoholic-spirits",
-    title: "Spirit Alternatives",
-    description: "Complex and bold. Alcohol-free spirits for craft cocktails."
-  },
-  "functional": {
-    shopifyHandle: "non-alcoholic-functional-spirits",
-    title: "Functional Drinks",
-    description: "Beverages with benefits. Adaptogens, nootropics, and feel-good ingredients."
-  },
-  "canned": {
-    shopifyHandle: "non-alcoholic-ready-to-drinks",
-    title: "Canned Drinks",
-    description: "Crack, pour, enjoy. Ready-to-drink NA cocktails, functional cans, and sparkling sips."
-  },
-  "beach-bonfire": {
-    shopifyHandle: "non-alcoholic-ready-to-drinks",
-    title: "Beach Bonfire Vibes",
-    description: "Sip under the stars. Easy-drinking options for outdoor moments."
-  },
-  "weddings": {
-    shopifyHandle: "non-alcoholic-wine",
-    title: "Weddings & Events",
-    description: "Toast-worthy moments. Elegant options for celebrations."
-  },
-  "best-sellers": {
-    shopifyHandle: "frontpage",
-    title: "Best Sellers",
-    description: "Our community favorites. The drinks that keep people coming back."
-  },
-  "aperitifs": {
-    shopifyHandle: "non-alcoholic-aperitifs-digestifs-liqueurs",
-    title: "Aperitifs & Digestifs",
-    description: "Golden hour essentials. Light, bitter, and perfect for pre-dinner sipping."
-  }
-};
-
-// Vibe-based collections that filter by keywords and categories
-const vibeCollections: Record<string, { 
-  title: string; 
-  description: string; 
-  categories: string[]; 
-  keywords: string[];
-  excludeKeywords?: string[];
-  showAll?: boolean;
-}> = {
-  "all": {
-    title: "All Products",
-    description: "Browse our complete collection of 500+ non-alcoholic drinks.",
-    categories: [],
-    keywords: [],
-    showAll: true,
-  },
-  "beach-day": {
-    title: "Beach Day",
-    description: "Sun, sand, and good sips. Refreshing drinks perfect for a day by the water.",
-    categories: ["Ready to Drink", "RTD", "Beverages", "NA Beer", "Beer", "Sparkling"],
-    keywords: ["tropical", "coconut", "citrus", "lime", "mango", "pineapple", "watermelon", "beach", "summer", "refreshing", "light", "crisp", "lager", "pilsner", "radler", "shandy", "seltzer", "agua fresca"],
-  },
-  "date-night": {
-    title: "Date Night",
-    description: "Intimate moments, elevated. Sophisticated sips for romantic evenings.",
-    categories: ["Wine Alternative", "Wine", "Sparkling", "Spirit Alternative", "Aperitif", "Gummies"],
-    keywords: ["red", "pinot", "cabernet", "rose", "champagne", "elegant", "romantic", "noir", "merlot", "shiraz", "chardonnay", "prosecco", "brut", "negroni", "manhattan", "old fashioned", "gummy", "gummies", "edible"],
-  },
-  "golden-hour": {
-    title: "Golden Hour",
-    description: "When the light hits just right. Aperitifs and spritzes for sunset sipping.",
-    categories: ["Aperitif", "Aperitivo", "Spirit Alternative", "Sparkling", "Bitters"],
-    keywords: ["aperitif", "aperitivo", "spritz", "bitter", "orange", "botanical", "herb", "vermouth", "amaro", "campari", "aperol", "blood orange", "citrus", "tonic", "g&t"],
-  },
-  "cozy-evening": {
-    title: "Cozy Evening",
-    description: "Unwind in your own way. Warming sips for nights in.",
-    categories: ["Functional Elixir", "Functional", "Spirit Alternative", "Botanical"],
-    keywords: ["calm", "relax", "lavender", "chamomile", "warm", "spice", "vanilla", "whiskey", "bourbon", "scotch", "rum", "brandy", "cognac", "cinnamon", "honey", "ginger", "cozy", "fireside"],
-  },
-  "party-mode": {
-    title: "Party Mode",
-    description: "Toast without the hangover. Celebratory drinks that keep the energy going.",
-    categories: ["Sparkling", "Champagne Alternative", "Ready to Drink", "Wine Alternative"],
-    keywords: ["celebration", "toast", "bubbly", "sparkling", "party", "prosecco", "champagne", "brut", "cava", "fizz", "bubbles", "festive", "cheers"],
-  },
-  "morning-ritual": {
-    title: "Morning Ritual",
-    description: "Start with intention. Energizing drinks and wellness elixirs for a mindful morning.",
-    categories: ["Functional Elixir", "Functional", "Adaptogens", "Wellness", "Coffee"],
-    keywords: ["morning", "energy", "focus", "clarity", "wellness", "ginger", "turmeric", "lemon", "coffee", "espresso", "matcha", "green tea", "immunity", "boost", "adaptogen", "nootropic", "mushroom", "lion's mane", "reishi"],
-  },
-};
 
 const CollectionPage = () => {
   const { slug, brand } = useParams<{ slug?: string; brand?: string }>();
@@ -130,7 +39,7 @@ const CollectionPage = () => {
   // Determine the effective slug - use slug or decode brand
   const effectiveSlug = slug || "";
   const isBrandFilter = !!brand;
-  const brandName = brand ? decodeURIComponent(brand).replace(/-/g, ' ') : "";
+  const brandParam = brand ? decodeURIComponent(brand).replace(/-/g, ' ') : "";
 
   const isBestSellers = effectiveSlug === "best-sellers";
   const isVibeCollection = effectiveSlug ? vibeCollections[effectiveSlug] !== undefined : false;
@@ -179,51 +88,10 @@ const CollectionPage = () => {
     let products = (data as any)?.products?.map(shopifyToLocalProduct) || [];
     
     // Filter out non-beverage items
-    products = products.filter((p: any) => 
-      !p.name.toLowerCase().includes("gift card") &&
-      !p.name.toLowerCase().includes("membership") &&
-      !p.name.toLowerCase().includes("subscription")
-    );
-    
-    // If this is a brand filter, filter by brand/vendor name
-    if (isBrandFilter && brandName) {
-      const brandLC = brandName.toLowerCase();
-      products = products.filter((product: any) => {
-        const nameLC = product.name.toLowerCase();
-        const vendorLC = (product.vendor || "").toLowerCase();
-        
-        // Check if product name or vendor contains brand name
-        return nameLC.includes(brandLC) || vendorLC.includes(brandLC);
-      });
-    }
-    
-    // If this is a vibe collection, filter by keywords and categories (unless showAll)
-    if (isVibeCollection && vibeInfo && !vibeInfo.showAll) {
-      products = products.filter((product: any) => {
-        const nameLC = product.name.toLowerCase();
-        const categoryLC = (product.category || "").toLowerCase();
-        const descLC = (product.description || "").toLowerCase();
-        
-        // Check category match
-        const categoryMatch = vibeInfo.categories.some(cat => 
-          categoryLC.includes(cat.toLowerCase()) ||
-          cat.toLowerCase().includes(categoryLC)
-        );
-        
-        // Check keyword match in name or description
-        const keywordMatch = vibeInfo.keywords.some(keyword =>
-          nameLC.includes(keyword.toLowerCase()) ||
-          descLC.includes(keyword.toLowerCase())
-        );
-        
-        // Check exclude keywords
-        const isExcluded = vibeInfo.excludeKeywords?.some(keyword =>
-          nameLC.includes(keyword.toLowerCase())
-        ) || false;
-        
-        return (categoryMatch || keywordMatch) && !isExcluded;
-      });
-    }
+    products = products.filter((p: any) => isDrinkListing(p.name));
+
+    if (isBrandFilter && brandParam) products = selectBrandProducts(products, brandParam);
+    if (isVibeCollection) products = selectVibeProducts(products, effectiveSlug);
     
     // Staff Picks: only from curated brand list
     const staffPickBrands = [
@@ -234,7 +102,8 @@ const CollectionPage = () => {
     const staffPickIndices = new Set<number>();
     const bestSellerIndices = new Set<number>();
     const numStaffPicks = Math.max(1, Math.floor(products.length * 0.15));
-    const numBestSellers = Math.max(1, Math.floor(products.length * 0.1));
+    // Real best sellers: the top 20 by sales.
+    const topIds = new Set(bestSellersProducts.map((p) => p.id));
     
     // Use product IDs to create deterministic "random" picks
     products.forEach((product: any, index: number) => {
@@ -248,7 +117,7 @@ const CollectionPage = () => {
         nameLC.includes(brand) || vendorLC.includes(brand)
       );
       
-      if (mod === 0 && bestSellerIndices.size < numBestSellers) {
+      if (topIds.has(product.id)) {
         bestSellerIndices.add(index);
       } else if (mod <= 2 && staffPickIndices.size < numStaffPicks && !bestSellerIndices.has(index) && isFromStaffPickBrand) {
         staffPickIndices.add(index);
@@ -263,24 +132,30 @@ const CollectionPage = () => {
           ? "Staff Pick" 
           : product.badge
     }));
-  }, [data, isVibeCollection, vibeInfo, isBrandFilter, brandName]);
+  }, [data, bestSellersProducts, isVibeCollection, effectiveSlug, isBrandFilter, brandParam]);
 
-  // SEO data
+  // Show the brand the way the brand writes it ("Dr. Lo"), not the way the URL does.
+  const vendorMatch = isBrandFilter
+    ? displayProducts.find((p: any) => brandSlug(p.vendor || "").toLowerCase() === decodeURIComponent(brand || "").toLowerCase())
+    : undefined;
+  const brandName = (vendorMatch as any)?.vendor || brandParam;
+
+  // SEO data: copy lives in src/data/collectionPages.ts, shared with the static pages.
   const collectionTitle = isBrandFilter 
     ? brandName 
     : vibeInfo?.title || collectionInfo?.title || collectionMeta?.name || "Collection";
-  const productCount = displayProducts.length;
-  const countPhrase = productCount > 0 ? `${productCount}+ bottles, ` : "";
-  const collectionDescription = isBrandFilter
-    ? `Shop every ${brandName} non-alcoholic drink at Monday Morning. ${countPhrase}try before you commit in San Diego, fast US shipping, expert picks from our tasting room staff.`
-    : vibeInfo?.description || collectionInfo?.description || collectionMeta?.description 
-      || `Shop ${collectionTitle.toLowerCase()} non-alcoholic drinks at Monday Morning. ${countPhrase}try before you commit in San Diego, fast local delivery, nationwide shipping.`;
-  
-  const pageTitle = isBrandFilter
-    ? `${brandName} Non-Alcoholic Drinks: Shop Every Bottle | Monday Morning`
-    : `${truncateForSEO(collectionTitle, 45)}: Top NA Picks & Reviews | ${SITE_NAME}`;
+  const pageSeo = isBrandFilter
+    ? brandSeo(brandName, displayProducts.length)
+    : collectionSeo[effectiveSlug] || {
+        h1: collectionTitle,
+        title: `${collectionTitle} Non-Alcoholic Drinks`,
+        metaDescription: collectionMeta?.description || `Shop ${collectionTitle.toLowerCase()} non-alcoholic drinks at Monday Morning in San Diego or online.`,
+        intro: collectionMeta?.description || "Explore our curated selection.",
+      };
+  const collectionDescription = pageSeo.metaDescription;
+  const pageTitle = withBrand(pageSeo.title);
   const pageDescription = truncateForSEO(collectionDescription, 155);
-  const canonicalUrl = getCanonicalUrl(isBrandFilter ? `/collections/brand/${brand}` : `/collections/${slug}`);
+  const canonicalUrl = getCanonicalUrl(isBrandFilter ? `/collections/brand/${encodeURIComponent(brandSlug(brandName))}` : `/collections/${slug}`);
   
   const collectionSchema = generateCollectionSchema({
     name: collectionTitle,
@@ -299,31 +174,7 @@ const CollectionPage = () => {
     { name: collectionTitle, url: canonicalUrl }
   ]);
 
-  const deliveryOn = isLocalDeliveryOn();
-  // Keyword-rich intro paragraph for SEO + engagement
-  const introParagraph = isBrandFilter
-    ? `Browse every ${brandName} non-alcoholic drink we stock at Monday Morning, America's #1 NA bottle shop. Each bottle is hand-picked by our tasting room team in San Diego, so you can try before you commit at our Pacific Beach and Ocean Beach shops, ${deliveryOn ? "get fast local delivery" : "pick up free in store"}, or ship nationwide.`
-    : `Discover the best ${collectionTitle.toLowerCase()} non-alcoholic drinks at Monday Morning, ranked America's #1 NA bottle shop. We've curated ${productCount > 0 ? `${productCount} bottles` : "a tasting-room favorite lineup"} you can sip before you buy at our Pacific Beach and Ocean Beach tasting rooms, with ${deliveryOn ? "fast local delivery" : "free store pickup"} and nationwide shipping.`;
-
-  // FAQ schema for "People Also Ask" block
-  const faqItems = [
-    {
-      q: `What is the best ${collectionTitle.toLowerCase()} non-alcoholic drink?`,
-      a: `Our top-rated picks in ${collectionTitle.toLowerCase()} are curated by the Monday Morning tasting team based on flavor, ingredient quality, and what our San Diego customers reorder most. Look for the Staff Pick and Best Seller badges above.`,
-    },
-    {
-      q: `Do these non-alcoholic drinks taste like the real thing?`,
-      a: `Most of our top sellers are blind-tested against their alcoholic counterparts. We only stock bottles our team would pour for friends, so flavor, mouthfeel, and finish are taken seriously.`,
-    },
-    {
-      q: `Can I try ${collectionTitle.toLowerCase()} before I buy?`,
-      a: `The best way to find out is to try. Our team pours tastes of NA spirits and functional drinks at our Pacific Beach and Ocean Beach tasting bars, beer comes in singles, and NA wine gets its own flight nights.`,
-    },
-    {
-      q: `Do you ship non-alcoholic drinks nationwide?`,
-      a: `Yes, we ship across the United States. San Diego customers can also ${deliveryOn ? "choose fast local delivery at checkout" : "pick up free at either shop"}.`,
-    },
-  ];
+  const faqItems = isBrandFilter ? [] : collectionFaqs(effectiveSlug, displayProducts as any);
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -333,6 +184,8 @@ const CollectionPage = () => {
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
+
+  if (slug && COLLECTION_ALIASES[slug]) return <Navigate to={`/collections/${COLLECTION_ALIASES[slug]}`} replace />;
 
   return (
     <div className="min-h-screen bg-cream brand-type">
@@ -362,9 +215,11 @@ const CollectionPage = () => {
         <script type="application/ld+json">
           {JSON.stringify(breadcrumbSchema)}
         </script>
-        <script type="application/ld+json">
-          {JSON.stringify(faqSchema)}
-        </script>
+        {faqItems.length > 0 && (
+          <script type="application/ld+json">
+            {JSON.stringify(faqSchema)}
+          </script>
+        )}
       </Helmet>
 
       <Header />
@@ -409,15 +264,10 @@ const CollectionPage = () => {
                 {isBrandFilter ? "Brand" : isVibeCollection ? "The Vibe" : "Collection"}
               </span>
               <h1 className="font-serif text-4xl lg:text-6xl xl:text-7xl font-normal mb-6 capitalize text-forest">
-                {isBrandFilter ? `${brandName} Non-Alcoholic Drinks` : `${vibeInfo?.title || collectionInfo?.title || collectionMeta?.name || "Collection"}`}
+                {pageSeo.h1}
               </h1>
               <p className="font-sans text-lg lg:text-xl text-forest/70 max-w-2xl mb-4">
-                {isBrandFilter 
-                  ? `Explore all products from ${brandName}.`
-                  : vibeInfo?.description || collectionInfo?.description || collectionMeta?.description || "Explore our curated selection."}
-              </p>
-              <p className="font-sans text-sm lg:text-base text-forest/60 max-w-2xl leading-relaxed">
-                {introParagraph}
+                {pageSeo.intro}
               </p>
               
               {!isLoading && displayProducts.length > 0 && (
@@ -483,13 +333,14 @@ const CollectionPage = () => {
         </section>
 
         {/* People Also Ask / FAQ */}
+        {faqItems.length > 0 && (
         <section className="py-12 lg:py-16 bg-cream border-t border-forest/10">
           <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
             <span className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-gold block mb-3">
               People Also Ask
             </span>
             <h2 className="font-serif text-3xl lg:text-4xl text-forest mb-8">
-              Common questions about {collectionTitle.toLowerCase()}
+              Common questions
             </h2>
             <div className="space-y-6">
               {faqItems.map((item) => (
@@ -501,6 +352,7 @@ const CollectionPage = () => {
             </div>
           </div>
         </section>
+        )}
 
         {/* Related Collections */}
         <section className="py-12 lg:py-16 bg-sand/50">

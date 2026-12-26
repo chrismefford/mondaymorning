@@ -35,6 +35,15 @@ export function truncateForSEO(text: string, maxLength: number): string {
   return truncated + "...";
 }
 
+// Page titles end "| Monday Morning" when it fits on one search result line. Accepts
+// titles that already carry the brand, so it's never added twice.
+export function withBrand(title: string): string {
+  const bare = title.replace(/(\s*\|\s*Monday Morning( Bottle Shop)?)+\s*$/, "").trim();
+  if (/monday morning/i.test(bare)) return bare;
+  const full = `${bare} | Monday Morning`;
+  return full.length <= 65 ? full : bare;
+}
+
 // Clean text for meta descriptions (remove markdown artifacts, extra whitespace)
 export function cleanMetaDescription(text: string | null | undefined): string {
   if (!text) return "";
@@ -158,6 +167,7 @@ export function generateProductSchema(product: {
   price: number;
   category?: string;
   handle: string;
+  vendor?: string;
   available?: boolean;
 }) {
   return {
@@ -166,9 +176,11 @@ export function generateProductSchema(product: {
     "name": product.name,
     "description": truncateForSEO(cleanMetaDescription(product.description), 300),
     "image": product.image,
+    "url": getCanonicalUrl(`/product/${product.handle}`),
+    // The maker (Shopify vendor), not the store: this is how brand searches find the page.
     "brand": {
       "@type": "Brand",
-      "name": SITE_NAME
+      "name": product.vendor || SITE_NAME
     },
     "category": product.category || "Non-Alcoholic Beverage",
     "offers": {
@@ -179,6 +191,16 @@ export function generateProductSchema(product: {
       "availability": product.available !== false 
         ? "https://schema.org/InStock" 
         : "https://schema.org/OutOfStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      // Matches /returns: 30 days, unopened, customer pays return shipping.
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "US",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+      },
       "seller": {
         "@type": "Organization",
         "name": SITE_NAME

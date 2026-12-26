@@ -4,7 +4,7 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const NonAlcoholicBreweriesSanDiego = () => (
   <AuthorityPage
-    title="Non-Alcoholic Breweries in San Diego (2026): Where to Find Local NA Beer | Monday Morning"
+    title="San Diego Non-Alcoholic Breweries & Local NA Beer | Monday Morning"
     description="Which San Diego breweries make non-alcoholic beer, and where can you taste and buy it? The honest local landscape, plus 500+ alcohol-free beers at Monday Morning in Pacific Beach and Ocean Beach."
     path="/non-alcoholic-breweries-san-diego"
     ogImage={DEFAULT_OG_IMAGE}

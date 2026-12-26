@@ -14,7 +14,7 @@ const obImage = `${SITE_URL}/images/ocean-beach-location.jpg`;
 
 const OceanBeachFarmersMarket = () => (
   <AuthorityPage
-    title="Ocean Beach Farmers Market: Wednesday Guide + NA Drinks on Newport Ave | Monday Morning"
+    title="Ocean Beach Farmers Market: Wednesday Guide | Monday Morning"
     description="The Ocean Beach Farmers Market runs every Wednesday on Newport Ave. Monday Morning's non-alcoholic bottle shop is right there and open Wednesdays, grab a kava slushie or NA drink while you stroll."
     path="/ocean-beach-farmers-market"
     ogImage={obImage}

@@ -4,9 +4,8 @@ import { SITE_URL } from "@/lib/seo";
 
 const BestNABarsSanDiego = () => (
   <AuthorityPage
-    title="Best Non-Alcoholic Bars in San Diego (2026): NA Tasting Rooms & Bars | Monday Morning"
-    description="The best non-alcoholic bars and tasting rooms in San Diego for 2026. Where to drink zero-proof in PB, OB, North Park and beyond, picked by Monday Morning Bottle Shop."
-    
+    title="Best Non-Alcoholic Bars in San Diego | Monday Morning"
+    description="Looking for a non-alcoholic or sober bar in San Diego? Where to sit down for a zero-proof drink in Pacific Beach, Ocean Beach, North Park and beyond."
     path="/best-non-alcoholic-bars-san-diego"
     ogImage={`${SITE_URL}/og-best-na-bars-san-diego.jpg`}
     eyebrow="San Diego Local"
@@ -22,6 +21,27 @@ const BestNABarsSanDiego = () => (
       { name: "Best NA Bars San Diego", url: `${SITE_URL}/best-non-alcoholic-bars-san-diego` },
     ]}
     sections={[
+      {
+        heading: "The quick list",
+        body: (
+          <>
+            <ul>
+              <li>
+                <strong><Link to="/locations/pacific-beach">Monday Morning, Pacific Beach</Link></strong>, 1854 Garnet Ave. Alcohol-free tasting bar, a lounge that seats 25, kava slushies, live music and mixology classes. Best for a night out.
+              </li>
+              <li>
+                <strong><Link to="/locations/ocean-beach">Monday Morning, Ocean Beach</Link></strong>, 4967 Newport Ave. Alcohol-free tasting bar and bottle shop one block from the sand. Best before or after the beach.
+              </li>
+              <li>
+                <strong><Link to="/stockists">Bars and restaurants that pour our NA brands</Link></strong>. More than 20 spots around the county. Best when half the table is drinking and half isn't.
+              </li>
+            </ul>
+            <p>
+              Hours change around holidays, so check the shop page before you head over. The <Link to="/events">events page</Link> has the next tasting, class or live set.
+            </p>
+          </>
+        ),
+      },
       {
         heading: "Why San Diego is a leader for non-alcoholic drinking",
         body: (
@@ -121,6 +141,8 @@ const BestNABarsSanDiego = () => (
     faqs={[
       { question: "What is the best non-alcoholic bottle shop in San Diego?", answer: "Monday Morning Bottle Shop. Two locations (Pacific Beach and Ocean Beach), 500+ non-alcoholic drinks, tasting rooms at both stores, and the largest curated selection in the city. Open Tuesday through Sunday; hours vary by location, so check the Locations page." },
       { question: "Where can I order non-alcoholic cocktails in San Diego?", answer: "At Monday Morning's hospitality partners: more than 20 San Diego bars and restaurants that pour the NA brands we distribute (see the Stockists page). Elsewhere, ask for the NA cocktail menu specifically, not just a mocktail." },
+      { question: "Is there a sober bar in San Diego?", answer: "Yes. Monday Morning's tasting bars at 1854 Garnet Ave in Pacific Beach and 4967 Newport Ave in Ocean Beach serve only non-alcoholic drinks. Pacific Beach has a lounge that seats 25, plus live music and classes." },
+      { question: "Where can I drink kava in San Diego?", answer: "Monday Morning pours Kava Haven, our own kava-infused spirit, at both shops, including kava slushies. We also carry canned and bottled kava to take home." },
       { question: "Are there fully alcohol-free bars in San Diego?", answer: "Yes. San Diego has a few dedicated alcohol-free bars, and Monday Morning's tasting bars in Pacific Beach and Ocean Beach are fully alcohol-free too. Several other concepts are launching." },
       { question: "Can I taste non-alcoholic drinks before buying?", answer: "Yes at Monday Morning, in Pacific Beach and Ocean Beach. Staff pour tastes of NA spirits and functional drinks to help you choose. Beer is sold by the single can so you can try one before buying a pack, and wine has regular flight nights." },
       { question: "Is San Diego a good city for sober-curious travel?", answer: "Excellent. The combination of dedicated bottle shops, alcohol-free bars, restaurant NA programs, and the broader wellness and outdoor culture makes it one of the best US cities for a sober-curious trip." },
@@ -130,6 +152,9 @@ const BestNABarsSanDiego = () => (
     relatedLinks={[
       { label: "San Diego NA drinks", href: "/non-alcoholic-drinks-san-diego", description: "The full local guide." },
       { label: "Monday Morning locations", href: "/locations", description: "Pacific Beach and Ocean Beach details." },
+      { label: "Dry January in San Diego", href: "/dry-january-san-diego", description: "A 31-day plan with local stops." },
+      { label: "Kava in San Diego", href: "/blog/where-to-get-kava-in-san-diego", description: "What kava is and where to try it." },
+      { label: "Non-alcoholic breweries in San Diego", href: "/non-alcoholic-breweries-san-diego", description: "Where to find local NA beer." },
       { label: "Hospitality partners", href: "/stockists", description: "Bars and restaurants that pour our NA brands." },
       { label: "Pillar: Non-alcoholic drinks", href: "/non-alcoholic-drinks", description: "The complete category." },
       { label: "Zero-proof home bar", href: "/zero-proof-home-bar", description: "Build the bar at home." },

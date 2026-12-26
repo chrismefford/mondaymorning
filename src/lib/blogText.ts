@@ -28,6 +28,44 @@ export const cleanBody = (s: string | null | undefined): string =>
     .replace(/ ,/g, ",")
     .replace(/,[ \t]*,/g, ", ");
 
+// What a post's body should look like on the page and in the static HTML: the imported
+// posts start with a copy of the title, a date, category links, a byline and stray
+// "Play / 00:00 / Unmute" lines from the old site. The page already shows its own title
+// and date, so drop those, and demote any other H1 so each page has exactly one.
+const IMPORT_JUNK = [
+  /^Tagged:?$/i,
+  /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}$/,
+  /^Written by\b.{0,60}$/i,
+  /^(Play|00:00|Unmute\w*)$/,
+];
+// Links the old site had and this one doesn't.
+const OLD_LINKS: Record<string, string> = {
+  "/collections/non-alcoholic-beer": "/collections/na-beer",
+  "/collections/non-alcoholic-wine": "/collections/wine-alternatives",
+  "/collections/non-alcoholic-spirits": "/collections/spirit-alternatives",
+  "/collections/non-alcoholic-tequila-mezcal": "/collections/spirit-alternatives",
+  "/collections/all-monday-morning-beverages": "/collections/all",
+  "/collections/monday-morning-memberships": "/events",
+  "/community-events": "/events",
+};
+const fixLinks = (s: string): string =>
+  s
+    // Tag and category pages never existed here: remove the label lists that linked to them.
+    .replace(/\[[^\]]*\]\(\/blog\/(?:tag|category)\/[^)]*\)[ \t]*/g, "")
+    .replace(/\]\((\/[a-z-]+(?:\/[a-z-]+)?)(?=[)#?])/g, (m, path) => (OLD_LINKS[path] ? `](${OLD_LINKS[path]}` : m));
+
+export const postBody = (s: string | null | undefined): string =>
+  fixLinks(cleanBody(s))
+    .replace(/^\s*#\s+[^\n]+\n+/, "")
+    .split("\n")
+    .filter((line) => !IMPORT_JUNK.some((re) => re.test(line.trim())))
+    // A lone "!" before text is what's left of an image that didn't import.
+    .map((line) => line.replace(/^!(?!\[)\s*/, "").replace(/^#\s+/, "## "))
+    .join("\n")
+    .replace(/^\s*\n/, "")
+    // The bold subtitle line that used to sit under the title.
+    .replace(/^\*\*[^*]+\*\*\n+/, "");
+
 // Excerpt / meta description: strip any legacy import-link artifacts, collapse a
 // doubled excerpt down to one copy, then swap dashes for commas.
 export const cleanExcerpt = (raw: string | null | undefined): string => {

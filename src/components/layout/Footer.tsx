@@ -1,3 +1,4 @@
+import { FOOTER_GUIDES } from "@/data/footerLinks";
 import { useState } from "react";
 import { Facebook, Instagram, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -167,7 +168,9 @@ const Footer = () => {
 
           {/* Pacific Beach Location */}
           <div className="lg:col-span-2">
-            <h4 className="font-script text-2xl text-forest-deep mb-1">Pacific Beach</h4>
+            <h4 className="font-script text-2xl text-forest-deep mb-1">
+              <Link to="/locations/pacific-beach" onClick={() => window.scrollTo(0, 0)} className="hover:underline">Pacific Beach</Link>
+            </h4>
             <div className="mt-3 space-y-1.5">
               <p className="font-sans text-sm text-forest/90 uppercase tracking-wide">
                 1854 Garnet Ave.<br />
@@ -179,7 +182,9 @@ const Footer = () => {
 
           {/* Ocean Beach Location */}
           <div className="lg:col-span-2">
-            <h4 className="font-script text-2xl text-forest-deep mb-1">Ocean Beach</h4>
+            <h4 className="font-script text-2xl text-forest-deep mb-1">
+              <Link to="/locations/ocean-beach" onClick={() => window.scrollTo(0, 0)} className="hover:underline">Ocean Beach</Link>
+            </h4>
             <div className="mt-3 space-y-1.5">
               <p className="font-sans text-sm text-forest/90 uppercase tracking-wide">
                 4967 Newport Ave<br />
@@ -220,6 +225,18 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-6 pt-5 border-t border-forest/30 flex flex-col items-center gap-3">
+          <nav aria-label="Shop and guides" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            {FOOTER_GUIDES.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => window.scrollTo(0, 0)}
+                className="font-sans text-xs font-semibold text-forest hover:text-forest-deep transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             {[
               { label: "Privacy", path: "/privacy" },

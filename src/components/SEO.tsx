@@ -1,5 +1,5 @@
 import { Helmet } from "@/lib/helmet-compat";
-import { SITE_NAME, SITE_URL, truncateForSEO, cleanMetaDescription } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, withBrand, truncateForSEO, cleanMetaDescription } from "@/lib/seo";
 
 interface SEOProps {
   title: string;
@@ -32,7 +32,7 @@ const SEO = ({
   schema,
   noIndex = false
 }: SEOProps) => {
-  const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+  const fullTitle = withBrand(title);
   const cleanDescription = truncateForSEO(cleanMetaDescription(description), 155);
   const canonicalUrl = `${SITE_URL}${path}`;
   const imageUrl = image.startsWith("http") ? image : `${SITE_URL}${image}`;

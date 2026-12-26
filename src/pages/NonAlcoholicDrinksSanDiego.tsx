@@ -28,7 +28,12 @@ const faqs = [
   {
     question: "What are the best non-alcoholic beers in San Diego?",
     answer:
-      "We carry top-rated craft brands like Beaglepuss, Below Brew Co., FLVR!, Mash Gang, Capacity, and UNLTD. Popular styles include West Coast pilsners, helles lagers, Mexican lagers, IPAs, stouts, and wheat beers. Grab a single can at either shop to try one before you commit to a pack. Our staff stays current on every new release.",
+      "We carry top-rated craft brands like Beaglepuss, Below Brew Co., Mash Gang, Capacity, Go Brewing and UNLTD. Popular styles include West Coast pilsners, helles lagers, Mexican lagers, IPAs, stouts, and wheat beers. Grab a single can at either shop to try one before you commit to a pack. Our staff stays current on every new release.",
+  },
+  {
+    question: "Where can I find non-alcoholic beer near me in San Diego?",
+    answer:
+      "Monday Morning sells NA beer by the single can and by the pack at 1854 Garnet Ave in Pacific Beach and 4967 Newport Ave in Ocean Beach. More than 20 San Diego bars and restaurants also pour the NA brands we distribute, and they're listed on our Stockists page.",
   },
   {
     question: "Do you offer tastings?",
@@ -48,8 +53,8 @@ const NonAlcoholicDrinksSanDiego = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Non-Alcoholic Drinks San Diego: 500+ NA Beer, Wine, Spirits | Monday Morning"
-        description="San Diego's biggest non-alcoholic bottle shop. 500+ NA beers, wines, spirits and mocktails. Try before you commit in Pacific Beach or Ocean Beach, fast local delivery."
+        title="Non-Alcoholic Drinks in San Diego: Beer, Wine & Spirits"
+        description="Where to buy non-alcoholic beer, wine and spirits near you in San Diego. Two shops, in Pacific Beach and Ocean Beach, where you can try before you commit."
         path="/non-alcoholic-drinks-san-diego"
         schema={[localBusinessSchema, faqSchema]}
       />
@@ -154,7 +159,7 @@ const NonAlcoholicDrinksSanDiego = () => {
                       desc: "Gin, whiskey, tequila, and rum alternatives built for cocktails. Mix them exactly like the originals.",
                     },
                     {
-                      title: "Ready-to-Drink Mocktails",
+                      title: "Canned Non-Alcoholic Cocktails",
                       desc: "Grab-and-go options for picnics, parties, and weeknight dinners. Open and enjoy.",
                     },
                     {
@@ -248,13 +253,13 @@ const NonAlcoholicDrinksSanDiego = () => {
 
             <div className="max-w-3xl mx-auto space-y-5 font-sans text-base text-cream/80 leading-relaxed">
               <p>
-                Both locations feature a full tasting bar. Walk in for a taste of NA spirits and functional drinks, grab a single can of any beer, or catch a wine flight night. Our staff knows every product on the shelf and will match you with something you love.
+                Both locations feature a full tasting bar. The <Link to="/locations/pacific-beach" className="underline underline-offset-2 hover:text-gold">Pacific Beach shop</Link> has a lounge and live events, and the <Link to="/locations/ocean-beach" className="underline underline-offset-2 hover:text-gold">Ocean Beach shop</Link> is a block from the sand. Walk in for a taste of NA spirits and functional drinks, grab a single can of any beer, or catch a wine flight night. Our staff knows every product on the shelf and will match you with something you love.
               </p>
               <p>
-                We built these shops for anyone who wants better options. Athletes looking for post-workout drinks. Parents who want something special after bedtime. Professionals who refuse to sacrifice their mornings. And anyone who is simply curious about what non-alcoholic drinks can taste like in 2026.
+                We built these shops for anyone who wants better options. Athletes looking for post-workout drinks. Parents who want something special after bedtime. Professionals who refuse to sacrifice their mornings. And anyone who is simply curious about what non-alcoholic drinks can taste like now.
               </p>
               <p>
-                No judgment. No pressure. Just great drinks and people who care about what they are drinking.
+                Want to make a night of it? See the <Link to="/best-non-alcoholic-bars-san-diego" className="underline underline-offset-2 hover:text-gold">best non-alcoholic bars in San Diego</Link>. No judgment. No pressure. Just great drinks and people who care about what they are drinking.
               </p>
             </div>
 

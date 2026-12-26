@@ -466,7 +466,7 @@ const ZeroProofMeaning = () => {
                     title: "Zero-Proof Spirits",
                     desc: "Designed to replace gin, whiskey, rum, tequila, and other spirits in cocktails. Made through botanical distillation, extraction, or blending. These are the backbone of zero-proof mixology, allowing bartenders and home enthusiasts to make familiar cocktails without alcohol.",
                     cta: "Shop NA Spirits",
-                    link: "/collections/spirits",
+                    link: "/collections/spirit-alternatives",
                     image: naSpiritCocktail
                   },
                   {
@@ -755,7 +755,7 @@ const ZeroProofMeaning = () => {
                   {
                     title: "Try a Zero-Proof Cocktail",
                     desc: "Pick your favorite cocktail and make it zero-proof. A Ritual Zero-Proof Whiskey in an old fashioned. A Lyre's Dry London in a G&T. The experience translates beautifully.",
-                    link: "/collections/spirits",
+                    link: "/collections/spirit-alternatives",
                     image: naSpiritCocktail
                   },
                   {
@@ -773,7 +773,7 @@ const ZeroProofMeaning = () => {
                   {
                     title: "Ready-to-Drink Options",
                     desc: "Pre-mixed NA cocktails and canned mocktails are perfect for convenience. Grab a few cans, chill them, and you have an instant zero-proof bar.",
-                    link: "/collections/ready-to-drink",
+                    link: "/collections/canned",
                     image: beachSunsetCocktails
                   },
                   {
