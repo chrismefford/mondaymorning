@@ -1,12 +1,14 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { googleSpecialDays, type GoogleCurrentHours, type SpecialDay } from "../_shared/specialHours.ts";
 
 // Serves each store's opening hours, pulled live from Google (Places API New)
 // and cached for a week in public.location_hours. Google is the source of
 // truth, so staff only ever update hours in Google Business Profile; this
 // re-checks at most once every 7 days. Never hard-fails: if Google or the DB
 // is unavailable, it returns whatever is cached (and the site falls back to its
-// built-in hours). Times are de-dashed to honor the site's no-dash rule.
+// built-in hours). Holiday hours come from Google's "current" hours, which cover
+// the next 7 days, and are saved apart from the regular week. Times are de-dashed to honor the site's no-dash rule.
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -42,27 +44,31 @@ function jsonResponse(body: unknown, status = 200, cacheSeconds = 3600) {
 // Figure / en / em / horizontal-bar / minus dashes -> plain hyphen. Built from
 // escapes so no wide dash ever appears in this source file.
 const DASH_RE = new RegExp("[\\u2012-\\u2015\\u2212]", "g");
-function normalize(descriptions: unknown, mapsUri: unknown) {
+function normalize(descriptions: unknown, mapsUri: unknown, current?: GoogleCurrentHours) {
   const weekdayText = (Array.isArray(descriptions) ? descriptions : [])
     .map((s) => String(s).replace(DASH_RE, "-").replace(/\s+/g, " ").trim())
     .filter(Boolean);
-  return { weekdayText, mapsUri: typeof mapsUri === "string" ? mapsUri : "" };
+  return {
+    weekdayText,
+    specialDays: googleSpecialDays(current),
+    mapsUri: typeof mapsUri === "string" ? mapsUri : "",
+  };
 }
 
 async function fetchGoogleHours(
   loc: { slug: string; placeId?: string; textQuery?: string },
   key: string,
-): Promise<{ weekdayText: string[]; mapsUri: string }> {
+): Promise<{ weekdayText: string[]; specialDays: SpecialDay[]; mapsUri: string }> {
   if (loc.placeId) {
     const res = await fetch(`https://places.googleapis.com/v1/places/${loc.placeId}`, {
       headers: {
         "X-Goog-Api-Key": key,
-        "X-Goog-FieldMask": "regularOpeningHours.weekdayDescriptions,googleMapsUri",
+        "X-Goog-FieldMask": "regularOpeningHours.weekdayDescriptions,currentOpeningHours.specialDays,currentOpeningHours.periods,googleMapsUri",
       },
     });
     if (!res.ok) throw new Error(`Place Details ${res.status}: ${await res.text()}`);
     const d = await res.json();
-    return normalize(d?.regularOpeningHours?.weekdayDescriptions, d?.googleMapsUri);
+    return normalize(d?.regularOpeningHours?.weekdayDescriptions, d?.googleMapsUri, d?.currentOpeningHours);
   }
 
   const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
@@ -70,14 +76,14 @@ async function fetchGoogleHours(
     headers: {
       "Content-Type": "application/json",
       "X-Goog-Api-Key": key,
-      "X-Goog-FieldMask": "places.regularOpeningHours.weekdayDescriptions,places.googleMapsUri",
+      "X-Goog-FieldMask": "places.regularOpeningHours.weekdayDescriptions,places.currentOpeningHours.specialDays,places.currentOpeningHours.periods,places.googleMapsUri",
     },
     body: JSON.stringify({ textQuery: loc.textQuery ?? "" }),
   });
   if (!res.ok) throw new Error(`Text Search ${res.status}: ${await res.text()}`);
   const d = await res.json();
   const place = d?.places?.[0];
-  return normalize(place?.regularOpeningHours?.weekdayDescriptions, place?.googleMapsUri);
+  return normalize(place?.regularOpeningHours?.weekdayDescriptions, place?.googleMapsUri, place?.currentOpeningHours);
 }
 
 serve(async (req) => {
@@ -91,14 +97,15 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, serviceRoleKey);
     const googleKey = Deno.env.get("GOOGLE_PLACES_API_KEY");
 
-    // Load whatever we have cached (tolerate the table not existing yet).
-    const cached: Record<string, { weekday_text: string[]; maps_uri: string | null; fetched_at: string }> = {};
-    try {
-      const { data } = await supabase.from("location_hours").select("slug, weekday_text, maps_uri, fetched_at");
-      for (const row of data ?? []) cached[row.slug] = row as any;
-    } catch (e) {
-      console.error("location_hours read failed (table may not exist yet):", e);
+    // COST GUARD: if the saved rows can't be read, never call Google (every page
+    // view would look "stale" and be billed). The site shows its built-in hours.
+    const cached: Record<string, { weekday_text: string[]; special_days?: SpecialDay[]; maps_uri: string | null; fetched_at: string }> = {};
+    const { data, error: readError } = await supabase.from("location_hours").select("*");
+    if (readError) {
+      console.error("location_hours read failed, not calling Google:", readError);
+      return jsonResponse({ locations: {} }, 200, 60);
     }
+    for (const row of data ?? []) cached[row.slug] = row as any;
 
     const now = Date.now();
     const isStaleRow = (slug: string) => {
@@ -106,11 +113,11 @@ serve(async (req) => {
       return !row || now - new Date(row.fetched_at).getTime() > WEEK_MS;
     };
 
-    const out: Record<string, { weekdayText: string[]; mapsUri: string; fetchedAt: string }> = {};
+    const out: Record<string, { weekdayText: string[]; specialDays: SpecialDay[]; mapsUri: string; fetchedAt: string }> = {};
     const fromCache = (slug: string) => {
       const row = cached[slug];
       if (row && (row.weekday_text ?? []).length) {
-        out[slug] = { weekdayText: row.weekday_text, mapsUri: row.maps_uri ?? "", fetchedAt: row.fetched_at };
+        out[slug] = { weekdayText: row.weekday_text, specialDays: row.special_days ?? [], mapsUri: row.maps_uri ?? "", fetchedAt: row.fetched_at };
       }
     };
 
@@ -126,28 +133,34 @@ serve(async (req) => {
         fromCache(loc.slug);
         continue;
       }
-      refreshed = true;
       const nowIso = new Date().toISOString();
       const prev = cached[loc.slug];
       let row = {
         slug: loc.slug,
         weekday_text: prev?.weekday_text ?? [],
+        special_days: prev?.special_days ?? [],
         maps_uri: prev?.maps_uri ?? null,
         fetched_at: nowIso,
       };
+      // Save the attempt BEFORE calling Google. If it can't be saved, don't call:
+      // an unsaved attempt would repeat, and bill, on every page view.
+      const { error: claimError } = await supabase.from("location_hours").upsert(row);
+      if (claimError) {
+        console.error("location_hours save failed, not calling Google:", loc.slug, claimError);
+        fromCache(loc.slug);
+        continue;
+      }
+      refreshed = true;
       try {
         const hours = await fetchGoogleHours(loc, googleKey);
         if (hours.weekdayText.length) {
-          row = { ...row, weekday_text: hours.weekdayText, maps_uri: hours.mapsUri || row.maps_uri };
+          row = { ...row, weekday_text: hours.weekdayText, special_days: hours.specialDays, maps_uri: hours.mapsUri || row.maps_uri };
         }
       } catch (e) {
         console.error("Google hours fetch failed (will retry in a week):", loc.slug, e);
       }
-      try {
-        await supabase.from("location_hours").upsert(row);
-      } catch (e) {
-        console.error("location_hours upsert failed:", loc.slug, e);
-      }
+      const { error: saveError } = await supabase.from("location_hours").upsert(row);
+      if (saveError) console.error("location_hours upsert failed:", loc.slug, saveError);
       cached[loc.slug] = row as any;
       fromCache(loc.slug);
     }

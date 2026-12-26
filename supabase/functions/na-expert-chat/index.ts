@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { hoursNoteForChat } from "../_shared/specialHours.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -96,6 +97,7 @@ If a customer asks for something we don't carry, politely let them know and sugg
 Store Info (for in-store pickup questions only):
 - Pacific Beach: 1854 Garnet Ave, San Diego, CA 92109 (Tue-Sat 11AM-8PM, Sun 11AM-6PM, closed Mon)
 - Ocean Beach: 4967 Newport Ave, San Diego, CA 92107 (Wed 3PM-8PM, Thu-Sun 12PM-6PM, closed Mon and Tue)
+${hoursNoteForChat()}
 
 Always be positive about the NA lifestyle and never be preachy about alcohol. Focus on the delicious options available in our store!`;
 };

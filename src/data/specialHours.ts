@@ -1,40 +1,11 @@
+import { SPECIAL_HOURS, type SpecialDay } from "../../supabase/functions/_shared/specialHours";
 import { sanDiegoToday } from "./twelveDays";
 
-// Dated holiday hours. They sit on top of the regular weekly hours (which come
-// from Google) and never change them. Each day drops off once it has passed, so
-// nothing needs taking down. Dates Google reports that aren't listed here are
-// added automatically (see upcomingSpecialHours).
-
-export interface SpecialDay {
-  date: string; // YYYY-MM-DD, San Diego
-  time: string; // "11 AM - 6 PM" or "Closed"
-  note?: string;
-}
-
-export const SPECIAL_HOURS: Record<string, SpecialDay[]> = {
-  "pacific-beach": [
-    { date: "2026-12-26", time: "11 AM - 6 PM", note: "closing early" },
-    { date: "2026-12-27", time: "11 AM - 6 PM" },
-    { date: "2026-12-28", time: "11 AM - 8 PM" },
-    { date: "2026-12-29", time: "11 AM - 8 PM" },
-    { date: "2026-12-30", time: "11 AM - 8 PM" },
-    { date: "2026-12-31", time: "9 AM - 2 PM" },
-    { date: "2027-01-01", time: "Closed" },
-    { date: "2027-01-02", time: "11 AM - 8 PM" },
-    { date: "2027-01-03", time: "11 AM - 6 PM" },
-  ],
-  "ocean-beach": [
-    { date: "2026-12-26", time: "12 PM - 6 PM" },
-    { date: "2026-12-27", time: "12 PM - 6 PM" },
-    { date: "2026-12-28", time: "12 PM - 6 PM" },
-    { date: "2026-12-29", time: "12 PM - 6 PM" },
-    { date: "2026-12-30", time: "3 PM - 8 PM" },
-    { date: "2026-12-31", time: "9 AM - 2 PM" },
-    { date: "2027-01-01", time: "Closed" },
-    { date: "2027-01-02", time: "12 PM - 6 PM", note: "1-year party 12 to 3 PM" },
-    { date: "2027-01-03", time: "12 PM - 6 PM" },
-  ],
-};
+// Dated holiday hours for the website. The list itself lives in
+// supabase/functions/_shared/specialHours.ts so the chat helpers read the same one.
+// Dates Google reports that aren't listed there are added automatically.
+export type { SpecialDay };
+export { SPECIAL_HOURS };
 
 /** Special days from today on. Our own list wins; Google fills in any other date. */
 export function upcomingSpecialHours(
