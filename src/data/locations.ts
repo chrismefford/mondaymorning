@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
+import { specialHoursSchema, specialHoursText, upcomingSpecialHours } from "./specialHours";
 
 // The three Monday Morning locations you can visit. One source of truth for the
 // Find Us hub, the per-location pages (/locations/:slug), and each location's
@@ -209,9 +210,10 @@ export function locationFaqs(loc: OwnedLocation): { q: string; a: string }[] {
   if (loc.temporarilyClosed) {
     faqs.push({ q: `Is ${place} open?`, a: loc.closureNotice || "It is temporarily closed." });
   } else if (loc.hours) {
+    const holiday = upcomingSpecialHours(loc.slug);
     faqs.push({
       q: `What are the hours at ${place}?`,
-      a: `${loc.hours.map((h) => `${h.days}: ${h.time}`).join(". ")}. Holiday hours can differ.`,
+      a: `${loc.hours.map((h) => `${h.days}: ${h.time}`).join(". ")}. ${holiday.length ? `Holiday hours: ${specialHoursText(holiday)}.` : "Holiday hours can differ."}`,
     });
   }
   faqs.push({
@@ -258,12 +260,15 @@ export function locationSchema(loc: OwnedLocation) {
     parentOrganization: { "@type": "Organization", name: "Monday Morning Bottle Shop", url: SITE_URL },
   };
   if (loc.schemaHours) {
-    schema.openingHoursSpecification = loc.schemaHours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.days,
-      opens: h.opens,
-      closes: h.closes,
-    }));
+    schema.openingHoursSpecification = [
+      ...loc.schemaHours.map((h) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: h.days,
+        opens: h.opens,
+        closes: h.closes,
+      })),
+      ...specialHoursSchema(upcomingSpecialHours(loc.slug)),
+    ];
   }
   return schema;
 }

@@ -1,3 +1,4 @@
+import HolidayHours from "@/components/HolidayHours";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
@@ -223,6 +224,7 @@ const NonAlcoholicDrinksSanDiego = () => {
                   <div className="flex items-start gap-3">
                     <Clock className="h-4 w-4 text-gold mt-0.5 flex-shrink-0" />
                     <div>
+                      <HolidayHours slug="pacific-beach" className="pb-1" titleClass="font-semibold text-cream" />
                       <p>Tue - Sat: 11 AM - 8 PM</p>
                       <p>Sun: 11 AM - 6 PM</p>
                       <p>Mon: Closed</p>
@@ -242,6 +244,7 @@ const NonAlcoholicDrinksSanDiego = () => {
                   <div className="flex items-start gap-3">
                     <Clock className="h-4 w-4 text-gold mt-0.5 flex-shrink-0" />
                     <div>
+                      <HolidayHours slug="ocean-beach" className="pb-1" titleClass="font-semibold text-cream" />
                       <p>Wed: 3 PM - 8 PM</p>
                       <p>Thu - Sun: 12 PM - 6 PM</p>
                       <p>Mon - Tue: Closed</p>

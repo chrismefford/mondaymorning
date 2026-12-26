@@ -5,6 +5,7 @@ import { MapPin, Clock, Phone, ExternalLink, Check, ArrowRight, ArrowLeft, Star,
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
+import HolidayHours from "@/components/HolidayHours";
 import ProductCard from "@/components/home/ProductCard";
 import { useLocationProducts, shopifyToLocalProduct } from "@/hooks/useShopifyProducts";
 import { useLocationHours } from "@/hooks/useLocationHours";
@@ -246,6 +247,14 @@ const LocationDetail = () => {
                   <div className="flex items-start gap-3 mb-5">
                     <Clock className="h-5 w-5 text-gold mt-0.5 shrink-0" />
                     <div className="font-sans text-sm space-y-1">
+                      {!loc.temporarilyClosed && (
+                        <HolidayHours
+                          slug={loc.slug}
+                          className="space-y-1 pb-1"
+                          titleClass="font-semibold text-forest"
+                          lineClass="text-forest/75"
+                        />
+                      )}
                       {loc.temporarilyClosed ? (
                         <p className="text-forest font-semibold">Temporarily closed until further notice</p>
                       ) : hasLiveHours ? (
@@ -253,7 +262,7 @@ const LocationDetail = () => {
                           {live!.weekdayText.map((line, i) => (
                             <p key={i} className="text-forest/75">{line}</p>
                           ))}
-                          <p className="text-forest/40 text-xs pt-1">Hours from Google, checked weekly</p>
+                          <p className="text-forest/40 text-xs pt-1">Regular hours from Google</p>
                         </>
                       ) : loc.hours ? (
                         loc.hours.map((h, i) => (

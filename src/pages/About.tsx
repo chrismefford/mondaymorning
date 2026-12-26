@@ -4,6 +4,8 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { siteToday } from "@/data/twelveDays";
+import { shortDate, upcomingSpecialHours } from "@/data/specialHours";
 import { useLocationHours } from "@/hooks/useLocationHours";
 import { compactHours, getLocation } from "@/data/locations";
 import stampGold from "@/assets/stamp-gold.svg";
@@ -30,6 +32,14 @@ const About = () => {
     const open = compactHours(live.weekdayText).filter((h) => !h.closed);
     if (!open.length) return null;
     return open.map((h) => `${h.days} ${h.time}`).join(", ");
+  };
+
+  const holidayLine = (slug: string): string | null => {
+    const today = siteToday();
+    const days = upcomingSpecialHours(slug, today, liveHours?.[slug]?.specialDays);
+    if (!days.length) return null;
+    const now = typeof window !== "undefined" && days[0].date === today ? `Today: ${days[0].time}. ` : "";
+    return `${now}Holiday hours through ${shortDate(days[days.length - 1].date)}.`;
   };
 
   // What we believe (brand manifesto)
@@ -287,6 +297,7 @@ const About = () => {
                             ? "Temporarily closed"
                             : liveHoursLine(place.slug) || place.hours}
                         </p>
+                        {holidayLine(place.slug) && <p className="text-forest font-semibold">{holidayLine(place.slug)}</p>}
                       </div>
                     </div>
                   </div>

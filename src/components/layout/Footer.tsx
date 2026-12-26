@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { useNewsletterSubscribe } from "@/hooks/useNewsletterSubscribe";
 import { useLocationHours } from "@/hooks/useLocationHours";
 import { getLocation, compactHours } from "@/data/locations";
+import HolidayHours from "@/components/HolidayHours";
 import ContactFormDialog from "@/components/ContactFormDialog";
 import logoSecondaryGreen from "@/assets/logo-mm-stacked-green.webp";
 import appIcon from "@/assets/brand/drink-differently-app-icon.png";
@@ -176,6 +177,12 @@ const Footer = () => {
                 1854 Garnet Ave.<br />
                 San Diego, CA 92109
               </p>
+              <HolidayHours
+                slug="pacific-beach"
+                className="space-y-1 pb-1"
+                titleClass="font-sans text-xs font-semibold uppercase tracking-wider text-forest-deep"
+                lineClass="font-sans text-sm uppercase tracking-wide text-forest"
+              />
               <FooterHours slug="pacific-beach" />
             </div>
           </div>
@@ -190,6 +197,12 @@ const Footer = () => {
                 4967 Newport Ave<br />
                 San Diego, CA 92107
               </p>
+              <HolidayHours
+                slug="ocean-beach"
+                className="space-y-1 pb-1"
+                titleClass="font-sans text-xs font-semibold uppercase tracking-wider text-forest-deep"
+                lineClass="font-sans text-sm uppercase tracking-wide text-forest"
+              />
               <FooterHours slug="ocean-beach" />
             </div>
           </div>

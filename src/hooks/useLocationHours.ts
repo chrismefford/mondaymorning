@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export interface LocationHoursLive {
   weekdayText: string[]; // e.g. ["Monday: Closed", "Tuesday: 11:00 AM - 8:00 PM", ...]
+  specialDays?: { date: string; time: string }[]; // dated holiday hours from Google
   mapsUri: string;
   fetchedAt: string;
 }

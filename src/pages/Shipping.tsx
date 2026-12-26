@@ -79,7 +79,7 @@ const Shipping = () => {
                 <div className="space-y-4">
                   <h2 className="font-serif text-2xl text-forest">In-Store Pickup</h2>
                   <p>
-                    Prefer to pick up your order? Select "In-Store Pickup" at checkout and choose your preferred location. Orders are typically ready within 2 hours during business hours. You'll receive an email when your order is ready.
+                    Prefer to pick up your order? Select "In-Store Pickup" at checkout and choose your preferred location. Orders are usually ready within 24 hours. You'll receive an email when your order is ready.
                   </p>
                   <ul className="list-disc pl-6 space-y-2">
                     <li><strong className="text-forest">Pacific Beach:</strong> 1854 Garnet Ave, San Diego, CA 92109</li>

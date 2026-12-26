@@ -48,6 +48,7 @@ let PS = null; // src/lib/productSeo.ts (product titles, descriptions, related p
 let SL = null; // src/lib/seo.ts (shared schema builders)
 let BT = null; // src/lib/blogText.ts (blog cleanup)
 let RC = null; // src/data/recipes.ts
+let SH = null; // src/data/specialHours.ts
 let FL = null; // src/data/footerLinks.ts
 // Other React pages rendered to plain HTML: path -> { seo, body }. See loadReactPages.
 let RP = new Map();
@@ -286,6 +287,7 @@ async function loadLocationModule() {
       BT = await server.ssrLoadModule("/src/lib/blogText.ts");
       RC = await server.ssrLoadModule("/src/data/recipes.ts");
       FL = await server.ssrLoadModule("/src/data/footerLinks.ts");
+      SH = await server.ssrLoadModule("/src/data/specialHours.ts");
       AP = await loadAuthorityPages(server);
       RP = await loadReactPages(server);
       return await server.ssrLoadModule("/src/data/locations.ts");
@@ -918,12 +920,14 @@ function generateLocationsBody() {
       <h2>Pacific Beach Location</h2>
       ${img("ig-shop-interior", "Inside Monday Morning Pacific Beach, non-alcoholic bottle shop and tasting room", 'width="600" height="400" ')}
       <p><strong>Address:</strong> 1854 Garnet Ave, San Diego, CA 92109</p>
+      ${holidayHoursText("pacific-beach")}
       <p><strong>Hours:</strong> Tuesday to Saturday 11 AM to 8 PM, Sunday 11 AM to 6 PM. Closed Monday.</p>
       <a href="https://maps.google.com/?q=1854+Garnet+Ave+San+Diego+CA+92109">Get Directions</a>
     </section>
     <section>
       <h2>Ocean Beach Location</h2>
       <p><strong>Address:</strong> 4967 Newport Ave, San Diego, CA 92107</p>
+      ${holidayHoursText("ocean-beach")}
       <p><strong>Hours:</strong> Wednesday 3 PM to 8 PM, Thursday to Sunday 12 PM to 6 PM. Closed Monday and Tuesday.</p>
       <a href="https://maps.google.com/?q=4967+Newport+Ave+San+Diego+CA+92107">Get Directions</a>
     </section>
@@ -1156,9 +1160,11 @@ function generateNADrinksSanDiegoBody() {
       <h2>Visit Our San Diego Bottle Shop</h2>
       <h3>Pacific Beach</h3>
       <p><strong>Address:</strong> 1854 Garnet Ave, San Diego, CA 92109</p>
+      ${holidayHoursText("pacific-beach")}
       <p><strong>Hours:</strong> Tue to Sat: 11 AM to 8 PM, Sun: 11 AM to 6 PM. Closed Monday.</p>
       <h3>Ocean Beach</h3>
       <p><strong>Address:</strong> 4967 Newport Ave, San Diego, CA 92107</p>
+      ${holidayHoursText("ocean-beach")}
       <p><strong>Hours:</strong> Wed: 3 PM to 8 PM, Thu to Sun: 12 PM to 6 PM. Closed Monday and Tuesday.</p>
       <p>Both locations feature a full tasting bar. Walk in for a taste of NA spirits and functional drinks, grab a single can of any beer, or catch a wine flight night. Our staff knows every product on the shelf and will match you with something you love.</p>
       <p>We built these shops for anyone who wants better options. Athletes looking for post-workout drinks. Parents who want something special after bedtime. Professionals who refuse to sacrifice their mornings. And anyone who is simply curious about what non-alcoholic drinks can taste like in 2026.</p>
@@ -1655,6 +1661,19 @@ function renderMarkdown(md) {
   }
 }
 
+// Dated holiday hours, when there are any (one source: src/data/specialHours.ts).
+function holidayHoursHTML(slug) {
+  const days = SH ? SH.upcomingSpecialHours(slug) : [];
+  if (!days.length) return "";
+  const lines = SH.specialHoursLines(days).map((l) => `<li>${escapeHTML(l.label)}: ${escapeHTML(l.time)}${l.note ? ` (${escapeHTML(l.note)})` : ""}</li>`).join("");
+  return `<h3>Holiday hours through ${SH.shortDate(days[days.length - 1].date)}</h3><ul>${lines}</ul><h3>Regular hours</h3>`;
+}
+
+function holidayHoursText(slug) {
+  const days = SH ? SH.upcomingSpecialHours(slug) : [];
+  return days.length ? `<p><strong>Holiday hours:</strong> ${escapeHTML(SH.specialHoursText(days))}.</p>` : "";
+}
+
 function generateLocationDetailBody(loc) {
   const list = (items) => `<ul>${items.map((i) => `<li>${escapeHTML(i)}</li>`).join("")}</ul>`;
   const faqs = LOC.locationFaqs(loc);
@@ -1671,7 +1690,7 @@ function generateLocationDetailBody(loc) {
       <section>
         <h2>Visit us</h2>
         <address>${escapeHTML(loc.streetAddress)}, ${escapeHTML(loc.locality)}, ${escapeHTML(loc.region)} ${escapeHTML(loc.postalCode)}</address>
-        ${loc.hours ? list(loc.hours.map((h) => `${h.days}: ${h.time}`)) : ""}
+        ${holidayHoursHTML(loc.slug)}${loc.hours ? list(loc.hours.map((h) => `${h.days}: ${h.time}`)) : ""}
         ${loc.hoursNote ? `<p>${escapeHTML(loc.hoursNote)}</p>` : ""}
         <p>Phone: <a href="tel:${escapeHTML(loc.phone)}">${escapeHTML(loc.phone)}</a></p>
         <a href="${escapeHTML(loc.mapUrl)}">Get directions</a>
@@ -2518,6 +2537,17 @@ function generateHTML(route, templateHTML, allProducts, allBlogPosts) {
     <meta name="twitter:image" content="${ogImage}" ${RH} />`;
 
   let jsonLd = "";
+  // Shop pages: add the dated holiday hours to the hours Google reads.
+  const shopSlug = route.path.match(/^\/locations\/([^/]+)$/)?.[1];
+  const holiday = shopSlug && SH ? SH.specialHoursSchema(SH.upcomingSpecialHours(shopSlug)) : [];
+  if (holiday.length) {
+    route.schema = (route.schema || []).map((x) =>
+      Array.isArray(x.openingHoursSpecification)
+        ? { ...x, openingHoursSpecification: [...x.openingHoursSpecification.filter((h) => !h.validFrom), ...holiday] }
+        : x
+    );
+  }
+
   if (route.schema && route.schema.length > 0) {
     for (const s of route.schema) {
       jsonLd += `\n    <script type="application/ld+json" ${RH}>${JSON.stringify(s)}</script>`;
