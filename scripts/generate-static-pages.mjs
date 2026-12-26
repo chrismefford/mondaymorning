@@ -956,6 +956,12 @@ function generateBlogIndexBody(blogPosts) {
     </article>`;
   }
 
+  // The visible page lists every post, so older ones keep a link here too.
+  const older = blogPosts
+    .slice(20)
+    .map((p) => `<li><a href="/blog/${escapeHTML(p.slug)}">${escapeHTML(p.title)}</a></li>`)
+    .join("");
+
   return `<header>${generateNavHTML()}</header>
   <main>
     <section>
@@ -965,6 +971,7 @@ function generateBlogIndexBody(blogPosts) {
     <section>
       ${postsHTML || "<p>Check back soon for new blog posts about the alcohol-free lifestyle.</p>"}
     </section>
+    ${older ? `<section><h2>More from the blog</h2><ul>${older}</ul></section>` : ""}
   </main>
   ${generateFooterHTML()}`;
 }

@@ -108,7 +108,7 @@ const BeginnersGuideNA = () => (
       { question: "Do non-alcoholic drinks have any alcohol?", answer: "Most NA beer and wine in the US contain under 0.5% ABV, similar to ripe fruit or kombucha. A growing number are 0.0%. NA spirits and functional drinks are usually 0.0%. Check labeling if zero is important to you." },
       { question: "Will non-alcoholic beer trigger cravings if I'm in recovery?", answer: "This is personal. Some people in recovery find NA beer a helpful bridge. Others find the taste or ritual triggers cravings. Talk to your support network. If alcohol-flavored drinks are a risk, functional bottles like kava and adaptogen blends avoid that association entirely." },
       { question: "Where do I buy non-alcoholic drinks in San Diego?", answer: "Monday Morning is the city's biggest non-alcoholic bottle shop with two tasting bars (Pacific Beach and Ocean Beach), online ordering with local delivery, and nationwide shipping. We carry 450 plus drinks." },
-      { question: "Can I drink non-alcoholic beer while driving?", answer: "Yes. NA beer under 0.5% ABV is legal to drink in non-public spaces and generally considered safe for driving. Check your state's specific rules for open container laws." },
+      { question: "Can I drink non-alcoholic beer while driving?", answer: "It depends on the state, and in California the answer is no. California's driving law counts any drink with alcohol in it, even under 0.5% ABV, for drivers and passengers. Many other states start at 0.5%. Keep it closed until you park, and see our state-by-state guide for the details." },
       { question: "What's the easiest way to switch from cocktails?", answer: "Replace your usual spirit with the matching NA spirit and keep everything else the same. If you drink margaritas, swap to Almave. If you drink gin and tonics, swap to Abstinence. The first time you do this it feels uncanny." },
       { question: "Are there non-alcoholic options for events and parties?", answer: "Yes. Ready-to-pour bottles like Curious Elixirs and FLVR! work beautifully for events. For larger gatherings, our team can build a custom party menu, contact us at the shop." },
     ]}
@@ -116,6 +116,8 @@ const BeginnersGuideNA = () => (
       { label: "Non-Alcoholic Beer Guide", href: "/non-alcoholic-beer-guide", description: "The full beer category breakdown." },
       { label: "Non-Alcoholic Wine Hub", href: "/non-alcoholic-wine", description: "Reds, whites, sparkling, and rosé." },
       { label: "NA Drinks for Relaxation", href: "/na-drinks-for-relaxation", description: "Functional bottles that actually help you wind down." },
+      { label: "Kava in San Diego", href: "/blog/where-to-get-kava-in-san-diego", description: "Where to get it, what it costs, and which kind to drink." },
+      { label: "NA Beer and Driving, State by State", href: "/blog/can-you-drink-non-alcoholic-beer-while-driving-a-state-by-state-legal-guide-2025", description: "What the open container law says where you live." },
       { label: "Sober-Curious Guide", href: "/sober-curious-guide", description: "Why people are switching and how to start." },
     ]}
   />
