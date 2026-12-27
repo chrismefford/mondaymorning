@@ -10,6 +10,7 @@ import ProductCard from "@/components/home/ProductCard";
 import { useLocationProducts, shopifyToLocalProduct } from "@/hooks/useShopifyProducts";
 import { useLocationHours } from "@/hooks/useLocationHours";
 import { SITE_NAME, SITE_URL, getCanonicalUrl } from "@/lib/seo";
+import { OB_PARTY, isObPartyOn } from "@/data/obParty";
 import { getLocation, locationSchema, locationFaqs, locationFaqSchema, OWNED_LOCATIONS } from "@/data/locations";
 
 // Live "shop what's in stock at this store" grid. Reads per-location Shopify
@@ -174,6 +175,16 @@ const LocationDetail = () => {
               </div>
             </div>
           </section>
+        )}
+
+        {/* 1-year party (hides itself when it ends, Sat Jan 2 at 3 PM) */}
+        {loc.slug === "ocean-beach" && isObPartyOn() && (
+          <Link
+            to={OB_PARTY.path}
+            className="block bg-gold px-4 py-4 text-center font-sans text-base font-semibold text-forest text-balance hover:underline underline-offset-4"
+          >
+            {OB_PARTY.title}: come to our 1-year party on {OB_PARTY.when}, {OB_PARTY.time} &rarr;
+          </Link>
         )}
 
         {/* Intro + details */}

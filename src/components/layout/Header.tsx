@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { TWELVE_DAYS, isTwelveDaysLive, dayFor, siteToday } from "@/data/twelveDays";
+import { OB_PARTY, isObPartyOn } from "@/data/obParty";
 import { Menu, X, ShoppingBag, ArrowUpRight, Sparkles, Beer, Wine, Martini, Star, Leaf, Package, ChevronDown, Search, BookOpen, Newspaper, Truck, GraduationCap, Store, MapPin, Gift } from "lucide-react";
 import { BATCHED, isBatchedOpen } from "@/data/batchedVibations";
 import { useCart } from "@/hooks/useCart";
@@ -163,7 +164,8 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
      window.location.pathname === '/consulting' ||
      window.location.pathname === '/join' ||
      window.location.pathname.startsWith('/blog/') ||
-     window.location.pathname.startsWith('/kava-haven/'));
+     window.location.pathname.startsWith('/kava-haven/') ||
+     window.location.pathname.startsWith('/locations/'));
 
   // Wholesale catalog needs solid header background always
   const isWholesaleCatalog = typeof window !== 'undefined' && 
@@ -210,6 +212,14 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
               ) : (
                 "A new deal every day"
               )}
+              <span className="text-gold ml-2">&rarr;</span>
+            </a>
+          ) : isObPartyOn() ? (
+            <a
+              href={OB_PARTY.path}
+              className="font-sans text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.15em] text-center truncate hover:text-gold transition-colors"
+            >
+              {OB_PARTY.title}: party {OB_PARTY.when.replace(",", "")}, {OB_PARTY.time}
               <span className="text-gold ml-2">&rarr;</span>
             </a>
           ) : (

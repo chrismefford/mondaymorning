@@ -5,6 +5,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { TWELVE_DAYS, isTwelveDaysLive, siteToday } from "@/data/twelveDays";
+import { OB_PARTY, isObPartyOn, obPartySchema, sampleBrands } from "@/data/obParty";
+import { getLocation } from "@/data/locations";
 
 const EVENTS_API = "https://crm.mondaymorning.info/api/public/events";
 const EVENTS_ICS = "https://crm.mondaymorning.info/api/public/events.ics";
@@ -107,8 +109,28 @@ const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const toKey = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+// The party lives in src/data/obParty.ts, not the CRM calendar.
+const PARTY_EVENT: CrmEvent = {
+  id: "ob-one-year-party",
+  title: OB_PARTY.title,
+  event_type: null,
+  location: "OB",
+  event_date: OB_PARTY.date,
+  start_time: OB_PARTY.startTime,
+  end_time: OB_PARTY.endTime,
+  all_day: false,
+};
+
 const Events = () => {
-  const [events, setEvents] = useState<CrmEvent[]>([]);
+  const [crmEvents, setEvents] = useState<CrmEvent[]>([]);
+  const partyOn = isObPartyOn();
+  const events = useMemo(() => {
+    // If someone also adds it to the CRM calendar, show it once.
+    const others = crmEvents.filter(
+      (e) => !(e.event_date === OB_PARTY.date && /party|turns one|1[- ]year|anniversary/i.test(e.title)),
+    );
+    return partyOn ? [...others, PARTY_EVENT] : others;
+  }, [crmEvents, partyOn]);
   const [loading, setLoading] = useState(true);
   const today = useMemo(() => new Date(), []);
   const [cursor, setCursor] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
@@ -172,6 +194,7 @@ const Events = () => {
         title="Alcohol-Free Events in San Diego"
         description="Tastings, pop-ups, live music, releases, and gatherings across Monday Morning in Pacific Beach and Ocean Beach."
         path="/events"
+        schema={partyOn ? obPartySchema() : undefined}
       />
       <Header forceSolid />
 
@@ -201,6 +224,33 @@ const Events = () => {
             </div>
           </div>
         </section>
+
+        {/* Ocean Beach 1-year party (hides itself when it ends, Sat Jan 2 at 3 PM) */}
+        {partyOn && (
+          <section className="container mx-auto px-4 lg:px-8 pb-10">
+            <div className="rounded-2xl bg-gold text-forest p-5 md:p-7">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.18em]">
+                {OB_PARTY.when} ✦ {OB_PARTY.time} ✦ Ocean Beach
+              </p>
+              <h2 className="mt-2 font-serif text-3xl md:text-5xl leading-tight">{OB_PARTY.title}</h2>
+              <p className="mt-2 font-sans text-base md:text-lg max-w-xl text-pretty">
+                Come celebrate at the {OB_PARTY.fullName}, with free samples from {sampleBrands}.
+              </p>
+              <p className="mt-2 font-sans text-sm md:text-base max-w-xl text-pretty">
+                Free to come, no RSVP: just stop by. The shop is open 12 to 6 PM that day.
+              </p>
+              <p className="mt-4 font-sans text-sm font-semibold">{OB_PARTY.address}</p>
+              <a
+                href={getLocation("ocean-beach")?.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-forest px-6 font-sans text-xs font-bold uppercase tracking-wider text-cream transition-colors hover:bg-forest-deep"
+              >
+                Get directions
+              </a>
+            </div>
+          </section>
+        )}
 
         {/* 12 Days of Sober (hides itself after Dec 27) */}
         {isTwelveDaysLive(siteToday()) && (
