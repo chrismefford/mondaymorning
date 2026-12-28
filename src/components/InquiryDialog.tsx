@@ -20,6 +20,7 @@ export type Offering =
   | "b2b"
   | "consulting"
   | "popups"
+  | "brewing"
   | "events"
   | "tasting"
   | "samples"
@@ -65,6 +66,18 @@ const COPY: Record<
       "We plan the details together: location, dates, and what we bring.",
       "We send a simple agreement to lock it in.",
       "We show up and run the pop-up.",
+    ],
+  },
+  brewing: {
+    title: "Contract Brewing",
+    blurb: "Have an alcohol-free drink you want to make? Tell us about it.",
+    placeholder: "Your drink, how much, and by when.",
+    companyLabel: "Company / Brand",
+    next: [
+      "We review your request and reach out, usually within 1 to 2 business days.",
+      "We talk through the drink, the volume, and your timing.",
+      "We tell you what we can do, and when.",
+      "If it's a fit, we put it in a written agreement before any work starts.",
     ],
   },
   events: {

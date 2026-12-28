@@ -18,6 +18,7 @@ import {
   Store,
   Building2,
   PackageOpen,
+  FlaskConical,
 } from "lucide-react";
 import stampGold from "@/assets/stamp-gold.svg";
 import textureCream from "@/assets/texture-cream.webp";
@@ -78,6 +79,25 @@ const offerings = [
     ],
     cta: "contact",
     ctaLabel: "Plan a pop-up",
+  },
+  // Back on 2026-12-28 at Zane's request. The San Marcos brewery is closed, so this
+  // takes requests only: no facility, no brew dates, no claim that we are brewing now.
+  {
+    id: "brewing",
+    icon: FlaskConical,
+    eyebrow: "Contract Brewing",
+    title: "Brew it",
+    accent: "with us.",
+    who: "For new and established alcohol-free brands.",
+    body: "Have an alcohol-free drink you want to make? Tell us about it. We've brewed our own non-alcoholic beer, we sell this category every day in two shops, and we're planning what we brew next. We'll look at your idea, your volume, and your timing, then tell you what we can do.",
+    points: [
+      "Beer, tea, coffee, sparkling water, and ready-to-drink (RTD), all alcohol-free",
+      "White-label and private-label drinks",
+      "Feedback from people who sell alcohol-free drinks every day",
+      "A clear answer on fit and timing before you commit to anything",
+    ],
+    cta: "brewing",
+    ctaLabel: "Brew with us",
   },
   {
     id: "events",
@@ -190,7 +210,7 @@ const FormFromLink = () => {
 const Wholesale = () => {
   const pageTitle = "How We Can Help | Monday Morning Bottle Shop";
   const pageDescription =
-    "Work with Monday Morning: non-alcoholic wholesale and distribution, consulting, retail pop-ups, and Vibations event service. Operators, not just consultants.";
+    "Work with Monday Morning: non-alcoholic wholesale and distribution, consulting, retail pop-ups, contract brewing requests, and Vibations event service. Operators, not just consultants.";
   const canonicalUrl = getCanonicalUrl("/services");
 
   return (
@@ -234,7 +254,7 @@ const Wholesale = () => {
                 Let's build the alcohol-free shift <span className="font-script text-gold text-[1.15em] leading-none whitespace-nowrap">together.</span>
               </h1>
               <p className="font-sans text-lg lg:text-2xl text-muted-foreground leading-relaxed max-w-3xl">
-                We help bars, restaurants, retailers, and brands win the fastest-growing category in beverage. Five ways to partner with us, all run by people who do this for a living.
+                We help bars, restaurants, retailers, and brands win the fastest-growing category in beverage. Six ways to partner with us, all run by people who do this for a living.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <InquiryDialog
@@ -298,7 +318,7 @@ const Wholesale = () => {
         <section className="py-10 lg:py-12 bg-cream relative overflow-hidden border-b border-forest/10">
           <div className="container mx-auto px-4 lg:px-8 relative z-10">
             <p className="text-center font-sans text-[10px] lg:text-xs font-bold uppercase tracking-[0.3em] text-gold mb-6">
-              Five Ways We Help
+              Six Ways We Help
             </p>
             <div className="flex flex-wrap justify-center gap-3 lg:gap-4">
               {visibleOfferings.map((o) => (
@@ -343,7 +363,7 @@ const Wholesale = () => {
 
                 {/* Right: detail */}
                 <div className="lg:col-span-7">
-                  <p className="font-sans text-lg lg:text-xl text-muted-foreground leading-relaxed mb-6">
+                  <p className="font-sans text-lg lg:text-xl text-muted-foreground leading-relaxed mb-6 [text-wrap:pretty]">
                     {o.body}
                   </p>
                   <ul className="space-y-3">
@@ -455,7 +475,7 @@ const Wholesale = () => {
                 Tell us what you're <span className="font-script text-forest-deep text-[1.15em] leading-none">building.</span>
               </h2>
               <p className="font-sans text-lg text-forest/80 mb-8">
-                One conversation and we'll point you to the right fit, whether that's a wholesale account, a consult, a pop-up, an event, or a spot on our shelves. Or just come taste first.
+                One conversation and we'll point you to the right fit, whether that's a wholesale account, a consult, a pop-up, a brew, an event, or a spot on our shelves. Or just come taste first.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <InquiryDialog
