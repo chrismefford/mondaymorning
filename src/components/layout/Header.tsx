@@ -160,7 +160,6 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
      window.location.pathname === '/non-alc-drinks' ||
      window.location.pathname === '/zero-proof-alcohol-nearby' ||
      window.location.pathname === '/alcohol-alternatives' ||
-     window.location.pathname === '/social-club' ||
      window.location.pathname === '/consulting' ||
      window.location.pathname === '/join' ||
      window.location.pathname.startsWith('/blog/') ||

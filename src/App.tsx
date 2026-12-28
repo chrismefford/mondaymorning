@@ -52,8 +52,6 @@ const CutwaterAlcoholContent = lazy(() => import("./pages/CutwaterAlcoholContent
 const NonAlcDrinks = lazy(() => import("./pages/NonAlcDrinks"));
 const ZeroProofNearby = lazy(() => import("./pages/ZeroProofNearby"));
 const AlcoholAlternatives = lazy(() => import("./pages/AlcoholAlternatives"));
-const SocialClub = lazy(() => import("./pages/SocialClub"));
-const FoundersWelcome = lazy(() => import("./pages/FoundersWelcome"));
 const Press = lazy(() => import("./pages/Press"));
 const Consulting = lazy(() => import("./pages/Consulting"));
 const GiftCards = lazy(() => import("./pages/GiftCards"));
@@ -146,8 +144,9 @@ const AppContent = () => {
           <Route path="/non-alc-drinks" element={<NonAlcDrinks />} />
           <Route path="/zero-proof-alcohol-nearby" element={<ZeroProofNearby />} />
           <Route path="/alcohol-alternatives" element={<AlcoholAlternatives />} />
-          <Route path="/social-club" element={<SocialClub />} />
-          <Route path="/founders-welcome" element={<FoundersWelcome />} />
+          {/* Founders Club sign-ups closed 2026-12-27 (Zane). Page files kept in the repo in case the club launches later. */}
+          <Route path="/social-club" element={<Navigate to="/events" replace />} />
+          <Route path="/founders-welcome" element={<Navigate to="/events" replace />} />
           <Route path="/press" element={<Press />} />
           <Route path="/consulting" element={<Consulting />} />
           <Route path="/kava-haven/:neighborhood" element={<KavaHavenNeighborhood />} />
