@@ -192,7 +192,7 @@ export function generateProductSchema(product: {
         ? "https://schema.org/InStock" 
         : "https://schema.org/OutOfStock",
       "itemCondition": "https://schema.org/NewCondition",
-      // Matches /returns: all sales final (Zane, 2026-12-27). Damaged or wrong orders are handled by email.
+      // Matches /returns: all sales final (Zane, 2026-12-27). Damaged orders, or items we sent by mistake, are handled by email.
       "hasMerchantReturnPolicy": {
         "@type": "MerchantReturnPolicy",
         "applicableCountry": "US",

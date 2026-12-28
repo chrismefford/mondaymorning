@@ -1140,12 +1140,12 @@ function generateReturnsBody() {
   <main>
     <section>
       <h1>Returns &amp; Refunds, Monday Morning Bottle Shop</h1>
-      <p><strong>All sales are final.</strong> We sell food and drinks, so we can't take returns or exchanges. If your order arrives damaged or wrong, we'll make it right.</p>
+      <p><strong>All sales are final.</strong> We sell food and drinks, so we can't take returns or exchanges. If your order arrives damaged, or we sent you the wrong item, we'll make it right.</p>
       <h2>Return Policy</h2>
       <p>We don't accept returns or exchanges, and that includes unopened items, sale items and gift cards.</p>
-      <h2>Damaged or Wrong Items</h2>
-      <p>If something arrives damaged or leaking, or it isn't what you ordered, email info@mondaymorning-af.com within 48 hours of delivery. Include your order number and photos.</p>
-      <p>We'll replace it or refund it, and you don't need to send anything back. Please keep the box, the packaging and any broken bottles until we've sorted it out.</p>
+      <h2>Damaged or Sent by Mistake</h2>
+      <p>If your order arrives damaged or leaking, or we sent you the wrong item, email info@mondaymorning-af.com within 48 hours of delivery. Include your order number and photos.</p>
+      <p>We'll replace it, or refund you if we can't. You don't need to send anything back. Please keep the box, the packaging and any broken bottles until we've sorted it out.</p>
       <h2>Refunds</h2>
       <p>When we issue a refund, it goes back to your original payment method. Your bank may take a few days to show it.</p>
     </section>
@@ -1954,7 +1954,7 @@ const staticRoutes = [
   {
     path: "/returns",
     title: "Returns & Refunds | Monday Morning Bottle Shop",
-    description: "All sales are final at Monday Morning, because we sell food and drinks. If an order arrives damaged or wrong, email us within 48 hours.",
+    description: "All sales are final at Monday Morning, because we sell food and drinks. If an order arrives damaged, or we sent the wrong item, email us within 48 hours.",
     schema: [organizationSchema],
   },
   {

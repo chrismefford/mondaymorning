@@ -6,7 +6,7 @@ import textureCream from "@/assets/texture-cream.webp";
 const Returns = () => {
   return (
     <div className="min-h-screen bg-cream brand-type">
-      <SEO title="Returns and Refunds" description="All sales are final at Monday Morning, because we sell food and drinks. If an order arrives damaged or wrong, email us within 48 hours." path="/returns" />
+      <SEO title="Returns and Refunds" description="All sales are final at Monday Morning, because we sell food and drinks. If an order arrives damaged, or we sent the wrong item, email us within 48 hours." path="/returns" />
       <Header />
       
       <main>
@@ -28,7 +28,7 @@ const Returns = () => {
               <div className="prose prose-lg max-w-none font-sans text-muted-foreground space-y-8 [text-wrap:pretty]">
                 <div className="bg-sand border-2 border-forest p-6 mb-8">
                   <p className="text-forest font-medium text-lg m-0 [text-wrap:balance]">
-                    <strong>All sales are final.</strong> We sell food and drinks, so we can't take returns or exchanges. If your order arrives damaged or wrong, we'll make it right.
+                    <strong>All sales are final.</strong> We sell food and drinks, so we can't take returns or exchanges. If your order arrives damaged, or we sent you the wrong item, we'll make it right.
                   </p>
                 </div>
 
@@ -40,12 +40,12 @@ const Returns = () => {
                 </div>
 
                 <div className="space-y-4">
-                  <h2 className="font-serif text-2xl text-forest">Damaged or Wrong Items</h2>
+                  <h2 className="font-serif text-2xl text-forest">Damaged or Sent by Mistake</h2>
                   <p>
-                    If something arrives damaged or leaking, or it isn't what you ordered, email <a href="mailto:info@mondaymorning-af.com" className="text-forest underline underline-offset-2">info@mondaymorning-af.com</a> within 48 hours of delivery. Include your order number and photos.
+                    If your order arrives damaged or leaking, or we sent you the wrong item, email <a href="mailto:info@mondaymorning-af.com" className="text-forest underline underline-offset-2">info@mondaymorning-af.com</a> within 48 hours of delivery. Include your order number and photos.
                   </p>
                   <p>
-                    We'll replace it or refund it, and you don't need to send anything back. Please keep the box, the packaging and any broken bottles until we've sorted it out.
+                    We'll replace it, or refund you if we can't. You don't need to send anything back. Please keep the box, the packaging and any broken bottles until we've sorted it out.
                   </p>
                 </div>
 
