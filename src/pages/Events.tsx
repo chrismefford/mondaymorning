@@ -7,6 +7,8 @@ import SEO from "@/components/SEO";
 import { TWELVE_DAYS, isTwelveDaysLive, siteToday } from "@/data/twelveDays";
 import { OB_PARTY, isObPartyOn, obPartySchema, sampleBrands } from "@/data/obParty";
 import { getLocation } from "@/data/locations";
+import { nyePickups } from "@/data/nyeDrinks";
+import NyeDrinks from "@/components/NyeDrinks";
 
 const EVENTS_API = "https://crm.mondaymorning.info/api/public/events";
 const EVENTS_ICS = "https://crm.mondaymorning.info/api/public/events.ics";
@@ -124,13 +126,32 @@ const PARTY_EVENT: CrmEvent = {
 const Events = () => {
   const [crmEvents, setEvents] = useState<CrmEvent[]>([]);
   const partyOn = isObPartyOn();
+  // Re-check the clock each minute so an open page drops each pickup and the party on time.
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => tick((n) => n + 1), 60_000);
+    return () => clearInterval(t);
+  }, []);
+  const nyeCount = nyePickups().length;
   const events = useMemo(() => {
     // If someone also adds it to the CRM calendar, show it once.
     const others = crmEvents.filter(
       (e) => !(e.event_date === OB_PARTY.date && /party|turns one|1[- ]year|anniversary/i.test(e.title)),
     );
-    return partyOn ? [...others, PARTY_EVENT] : others;
-  }, [crmEvents, partyOn]);
+    const nye: CrmEvent[] = nyeCount
+      ? nyePickups().map((p) => ({
+          id: `nye-drinks-${p.slug}`,
+          title: "New Year's Eve batched drinks",
+          event_type: null,
+          location: p.short,
+          event_date: p.date,
+          start_time: p.startTime,
+          end_time: p.endTime,
+          all_day: false,
+        }))
+      : [];
+    return [...others, ...nye, ...(partyOn ? [PARTY_EVENT] : [])];
+  }, [crmEvents, partyOn, nyeCount]);
   const [loading, setLoading] = useState(true);
   const today = useMemo(() => new Date(), []);
   const [cursor, setCursor] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
@@ -224,6 +245,8 @@ const Events = () => {
             </div>
           </div>
         </section>
+
+        <NyeDrinks />
 
         {/* Ocean Beach 1-year party (hides itself when it ends, Sat Jan 2 at 3 PM) */}
         {partyOn && (

@@ -11,6 +11,7 @@ import { useLocationProducts, shopifyToLocalProduct } from "@/hooks/useShopifyPr
 import { useLocationHours } from "@/hooks/useLocationHours";
 import { SITE_NAME, SITE_URL, getCanonicalUrl } from "@/lib/seo";
 import { OB_PARTY, isObPartyOn } from "@/data/obParty";
+import { NYE, nyeShopLine } from "@/data/nyeDrinks";
 import { getLocation, locationSchema, locationFaqs, locationFaqSchema, OWNED_LOCATIONS } from "@/data/locations";
 
 // Live "shop what's in stock at this store" grid. Reads per-location Shopify
@@ -175,6 +176,16 @@ const LocationDetail = () => {
               </div>
             </div>
           </section>
+        )}
+
+        {/* New Year's Eve batched drinks (hides itself when this shop's pickup ends) */}
+        {nyeShopLine(loc.slug) && (
+          <Link
+            to={NYE.path}
+            className="block bg-forest-deep px-4 py-4 text-center font-sans text-base font-semibold text-cream text-balance hover:underline underline-offset-4"
+          >
+            {nyeShopLine(loc.slug)} &rarr;
+          </Link>
         )}
 
         {/* 1-year party (hides itself when it ends, Sat Jan 2 at 3 PM) */}

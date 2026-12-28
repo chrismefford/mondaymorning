@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { TWELVE_DAYS, isTwelveDaysLive, dayFor, siteToday } from "@/data/twelveDays";
 import { OB_PARTY, isObPartyOn } from "@/data/obParty";
+import { NYE, nyePickups } from "@/data/nyeDrinks";
 import { Menu, X, ShoppingBag, ArrowUpRight, Sparkles, Beer, Wine, Martini, Star, Leaf, Package, ChevronDown, Search, BookOpen, Newspaper, Truck, GraduationCap, Store, MapPin, Gift } from "lucide-react";
 import { BATCHED, isBatchedOpen } from "@/data/batchedVibations";
 import { useCart } from "@/hooks/useCart";
@@ -132,6 +133,7 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
   const sdToday = siteToday();
   const promoOpen = isTwelveDaysLive(sdToday);
   const promoDay = dayFor(sdToday);
+  const nye = nyePickups();
   const batchedOpen = isBatchedOpen();
   const navLinks: Array<{ name: string; href: string; number: string; hasDropdown?: boolean; dropdownType?: string; promo?: boolean }> = [
     ...(promoOpen && !batchedOpen ? [{ name: "12 Days", href: TWELVE_DAYS.path, number: "✦", promo: true }] : []),
@@ -211,6 +213,14 @@ const Header = ({ forceSolid = false }: HeaderProps) => {
               ) : (
                 "A new deal every day"
               )}
+              <span className="text-gold ml-2">&rarr;</span>
+            </a>
+          ) : nye.length > 0 ? (
+            <a
+              href={NYE.path}
+              className="font-sans text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.15em] text-center truncate hover:text-gold transition-colors"
+            >
+              New Year's Eve drinks: {nye.map((p) => `${p.short} ${p.dayShort.replace(/^\w+, /, "")}`).join(", ")}
               <span className="text-gold ml-2">&rarr;</span>
             </a>
           ) : isObPartyOn() ? (

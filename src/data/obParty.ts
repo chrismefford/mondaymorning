@@ -27,7 +27,7 @@ export const sampleBrands =
     : SAMPLE_BRANDS.join("");
 
 /** Now, or `?sdnow=2027-01-02T15:01` / `?sdtest=YYYY-MM-DD` to preview a moment (QA). */
-function siteNow(): number {
+export function siteNow(): number {
   if (typeof window !== "undefined") {
     const q = new URLSearchParams(window.location.search);
     const at = q.get("sdnow");
