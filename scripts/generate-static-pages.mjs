@@ -1125,8 +1125,9 @@ function generateShippingBody() {
       <h2>Local Delivery (San Diego)</h2>
       ${LD && !LD.isLocalDeliveryOn() ? `<p>${escapeHTML(LD.deliveryPauseNote)}</p>\n      <p>When it's back:</p>` : "<p>For eligible San Diego addresses, choose Local Delivery at checkout.</p>"}
       <ul>
-        <li>Free on orders over $100</li>
+        <li>Free on orders of $100 and up</li>
         <li>$12 flat on orders under $100</li>
+        <li>$20 minimum order for local delivery</li>
       </ul>
       <h2>In-Store Pickup</h2>
       <p>Free at both shops: Pacific Beach, 1854 Garnet Ave, San Diego, CA 92109, and Ocean Beach, 4967 Newport Ave, San Diego, CA 92107. You'll receive an email when your order is ready.</p>

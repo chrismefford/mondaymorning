@@ -61,11 +61,12 @@ const Shipping = () => {
                     </>
                   )}
                   <ul className="list-disc pl-6 space-y-2">
-                    <li><strong className="text-forest">Free</strong> on orders over $100</li>
+                    <li><strong className="text-forest">Free</strong> on orders of $100 and up</li>
                     <li><strong className="text-forest">$12 flat</strong> on orders under $100</li>
+                    <li><strong className="text-forest">$20 minimum</strong> order for local delivery</li>
                   </ul>
                   <p>
-                    Availability depends on your delivery address. If you qualify, the local delivery option appears at checkout. Local delivery is separate from nationwide shipping, so the free-over-$100 perk applies to delivery, not to UPS shipping.
+                    Availability depends on your delivery address. If you qualify, the local delivery option appears at checkout. Local delivery is separate from nationwide shipping, so free delivery at $100 and up does not apply to UPS shipping.
                   </p>
                 </div>
 
