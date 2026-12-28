@@ -1140,9 +1140,14 @@ function generateReturnsBody() {
   <main>
     <section>
       <h1>Returns &amp; Refunds, Monday Morning Bottle Shop</h1>
-      <p><strong>Our Promise:</strong> We want you to love what you drink. If you're not satisfied with your purchase, we'll make it right.</p>
+      <p><strong>All sales are final.</strong> We sell food and drinks, so we can't take returns or exchanges. If your order arrives damaged or wrong, we'll make it right.</p>
       <h2>Return Policy</h2>
-      <p>We accept returns within 30 days of purchase for unopened products in their original packaging. Due to the nature of consumable products, we cannot accept returns on opened items unless they are defective.</p>
+      <p>We don't accept returns or exchanges, and that includes unopened items, sale items and gift cards.</p>
+      <h2>Damaged or Wrong Items</h2>
+      <p>If something arrives damaged or leaking, or it isn't what you ordered, email info@mondaymorning-af.com within 48 hours of delivery. Include your order number and photos.</p>
+      <p>We'll replace it or refund it, and you don't need to send anything back. Please keep the box, the packaging and any broken bottles until we've sorted it out.</p>
+      <h2>Refunds</h2>
+      <p>When we issue a refund, it goes back to your original payment method. Your bank may take a few days to show it.</p>
     </section>
   </main>
   ${generateFooterHTML()}`;
@@ -1949,7 +1954,7 @@ const staticRoutes = [
   {
     path: "/returns",
     title: "Returns & Refunds | Monday Morning Bottle Shop",
-    description: "Monday Morning's return and refund policy for non-alcoholic beverages. Learn about our satisfaction guarantee.",
+    description: "All sales are final at Monday Morning, because we sell food and drinks. If an order arrives damaged or wrong, email us within 48 hours.",
     schema: [organizationSchema],
   },
   {

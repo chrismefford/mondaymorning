@@ -192,14 +192,11 @@ export function generateProductSchema(product: {
         ? "https://schema.org/InStock" 
         : "https://schema.org/OutOfStock",
       "itemCondition": "https://schema.org/NewCondition",
-      // Matches /returns: 30 days, unopened, customer pays return shipping.
+      // Matches /returns: all sales final (Zane, 2026-12-27). Damaged or wrong orders are handled by email.
       "hasMerchantReturnPolicy": {
         "@type": "MerchantReturnPolicy",
         "applicableCountry": "US",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 30,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
       },
       "seller": {
         "@type": "Organization",
