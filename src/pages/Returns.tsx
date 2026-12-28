@@ -35,7 +35,7 @@ const Returns = () => {
                 <div className="space-y-4">
                   <h2 className="font-serif text-2xl text-forest">Return Policy</h2>
                   <p>
-                    We don't accept returns or exchanges, and that includes unopened items, sale items and gift cards.
+                    We don't accept returns or exchanges, and that includes unopened items, clothing, sale items and gift cards.
                   </p>
                 </div>
 

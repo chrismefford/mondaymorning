@@ -1143,7 +1143,7 @@ function generateReturnsBody() {
       <h1>Returns &amp; Refunds, Monday Morning Bottle Shop</h1>
       <p><strong>All sales are final.</strong> We sell food and drinks, so we can't take returns or exchanges. If your order arrives damaged, or we sent you the wrong item, we'll make it right.</p>
       <h2>Return Policy</h2>
-      <p>We don't accept returns or exchanges, and that includes unopened items, sale items and gift cards.</p>
+      <p>We don't accept returns or exchanges, and that includes unopened items, clothing, sale items and gift cards.</p>
       <h2>Damaged or Sent by Mistake</h2>
       <p>If your order arrives damaged or leaking, or we sent you the wrong item, email info@mondaymorning-af.com within 48 hours of delivery. Include your order number and photos.</p>
       <p>We'll replace it, or refund you if we can't. You don't need to send anything back. Please keep the box, the packaging and any broken bottles until we've sorted it out.</p>
@@ -1667,6 +1667,7 @@ function generateProductBody(product, allProducts) {
       <p><strong>Price:</strong> $${priceOf(product).toFixed(2)}${inStock(product) ? "" : " (sold out right now)"}</p>
       <p>${escapeHTML(product.description || "")}</p>
       <p>Ships in the US, or pick up free at our Pacific Beach and Ocean Beach shops in San Diego.</p>
+      ${PS.isClothing(product.productType, product.title) ? `<p>${escapeHTML(PS.CLOTHING_FINAL_SALE)} <a href="/returns">See our returns policy</a></p>` : ""}
     </article>
     <section>
       <h2>More to Discover</h2>

@@ -4,7 +4,7 @@ import { Helmet } from "@/lib/helmet-compat";
 import { useShopifyProduct } from "@/hooks/useShopifyProduct";
 import { useShopifyCollectionProducts, shopifyToLocalProduct } from "@/hooks/useShopifyProducts";
 import { collectionMapping, brandPath } from "@/data/collectionPages";
-import { productTitle, productDescription, productCollection, relatedProducts } from "@/lib/productSeo";
+import { productTitle, productDescription, productCollection, relatedProducts, isClothing, CLOTHING_FINAL_SALE } from "@/lib/productSeo";
 import { useWholesaleProductPrice } from "@/hooks/useWholesaleProductPrice";
 import { useCart } from "@/hooks/useCart";
 import Header from "@/components/layout/Header";
@@ -360,6 +360,15 @@ const ProductPage = () => {
                   </>
                 )}
               </Button>
+
+              {isClothing(product.category, product.name) && (
+                <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
+                  {CLOTHING_FINAL_SALE}{" "}
+                  <Link to="/returns" className="text-forest underline underline-offset-2 hover:text-gold">
+                    See our returns policy
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
 

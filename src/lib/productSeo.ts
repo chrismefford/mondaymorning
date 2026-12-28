@@ -75,3 +75,10 @@ export function relatedProducts<T extends { handle: string; title: string; vendo
   const rest = ring.filter((p) => !sameBrand.includes(p) && !sameType.includes(p));
   return [...sameBrand, ...sameType, ...rest].slice(0, max);
 }
+
+// Clothing is final sale online and in the shops (Zane, 2026-12-27). Shown on the product page
+// and in its static copy; matches /returns. Coasters are filed under Clothing in Shopify, so skip them.
+export const CLOTHING_FINAL_SALE =
+  "Clothing is final sale: no returns or exchanges. If it arrives damaged, or we sent you the wrong item, we'll make it right.";
+export const isClothing = (type?: string, title?: string) =>
+  (type || "").trim().toLowerCase() === "clothing" && !/coaster/i.test(title || "");
