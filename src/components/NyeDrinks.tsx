@@ -1,5 +1,5 @@
 import { getLocation } from "@/data/locations";
-import { NYE, NYE_DRINKS, nyePickups } from "@/data/nyeDrinks";
+import { NYE, NYE_DRINKS, nyePickupNote, nyePickups } from "@/data/nyeDrinks";
 
 /** New Year's Eve batched drinks on /events. Stop-by only; hides itself (src/data/nyeDrinks.ts). */
 const NyeDrinks = () => {
@@ -17,6 +17,7 @@ const NyeDrinks = () => {
           <p className="mt-3 font-sans text-base md:text-lg text-cream/90 max-w-xl text-pretty">
             Five drinks, batched fresh and all <span className="whitespace-nowrap">non-alcoholic.</span> No order needed, just stop by.
           </p>
+          <p className="mt-3 font-sans text-base font-semibold text-gold max-w-xl text-pretty">{nyePickupNote()}</p>
 
           <div className={`mt-6 grid gap-3 ${pickups.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {pickups.map((p) => (
@@ -42,7 +43,7 @@ const NyeDrinks = () => {
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="font-serif text-xl md:text-2xl leading-tight">{d.name}</h3>
                   <p className="shrink-0 font-sans text-sm font-semibold text-gold">
-                    {d.size}, ${d.price}
+                    {d.size}, {d.price}
                   </p>
                 </div>
                 <p className="mt-1 font-sans text-sm md:text-base text-cream/90 text-pretty">{d.text}</p>
@@ -63,9 +64,9 @@ const NyeDrinks = () => {
 
         <img
           src={NYE.image}
-          alt="Batched Vibation menu for New Year's Eve with five non-alcoholic drinks and prices"
-          width={1080}
-          height={1350}
+          alt="New Year batched menu from Monday Morning with five non-alcoholic drinks and prices"
+          width={1700}
+          height={2200}
           loading="lazy"
           className="mt-6 lg:mt-0 lg:sticky lg:top-36 lg:self-start w-full h-auto rounded-xl"
         />
