@@ -27,6 +27,8 @@ const DryJanuaryGuide = () => (
           <p>
             We wrote a local version with a 31-day plan, the drinks to stock and where to sit down for a non-alcoholic drink in
             Pacific Beach and Ocean Beach: <Link to="/dry-january-san-diego">Dry January in San Diego</Link>.
+            Not sure where to start? Tell us{" "}
+            <Link to="/dry-january-san-diego#what-do-you-need">what you need NA for</Link> and get four picks.
           </p>
         ),
       },

@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import AuthorityPage from "@/components/seo/AuthorityPage";
+import DryJanuarySorter from "@/components/seo/DryJanuarySorter";
 import { SITE_URL } from "@/lib/seo";
 
 // Local Dry January money page (target: "dry january san diego"). The national
 // how-to lives at /dry-january-guide and links here. Every product below was in
-// stock on 2026-12-16; swap any that sell through. No January events or deals are
+// stock on 2026-12-29; swap any that sell through. No January events or deals are
 // promised here: those go on /events when they're set.
 // The 19% stat is from Dry Atlas's free article (published 2026-11-05), YouGov Oct 14-15 2026, n=1,149.
 const DryJanuarySanDiego = () => (
@@ -26,6 +27,11 @@ const DryJanuarySanDiego = () => (
       { name: "Dry January in San Diego", url: `${SITE_URL}/dry-january-san-diego` },
     ]}
     sections={[
+      {
+        heading: "What do you need NA for?",
+        id: "what-do-you-need",
+        body: <DryJanuarySorter />,
+      },
       {
         heading: "Why San Diego is the easiest place to do Dry January",
         body: (
