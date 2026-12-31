@@ -259,6 +259,7 @@ const Events = () => {
               <p className="mt-2 font-sans text-base md:text-lg max-w-xl text-pretty">
                 Come celebrate at the {OB_PARTY.fullName}, with free samples from {sampleBrands}.
               </p>
+              <p className="mt-2 font-sans text-base md:text-lg font-semibold">{OB_PARTY.music}</p>
               <p className="mt-2 font-sans text-sm md:text-base max-w-xl text-pretty">
                 Free to come, no RSVP: just stop by. The shop is open 12 to 6 PM that day.
               </p>

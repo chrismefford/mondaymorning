@@ -18,6 +18,8 @@ export const OB_PARTY = {
   time: "12 to 3 PM",
   address: "4967 Newport Ave, San Diego, CA 92107",
   path: "/events",
+  // Approved by Zane Dec 30. Always lowercase with the period, so never put it in an all-caps line (top bar).
+  music: "Music by d.gray",
 };
 
 /** "A, B and C" */
@@ -44,7 +46,7 @@ export const obPartySchema = () => ({
   "@context": "https://schema.org",
   "@type": "Event",
   name: `${OB_PARTY.title}: ${OB_PARTY.fullName}`,
-  description: `Free samples from ${sampleBrands}. Free to come, no RSVP: just stop by.`,
+  description: `${OB_PARTY.music}. Free samples from ${sampleBrands}. Free to come, no RSVP: just stop by.`,
   startDate: OB_PARTY.start,
   endDate: OB_PARTY.end,
   eventStatus: "https://schema.org/EventScheduled",

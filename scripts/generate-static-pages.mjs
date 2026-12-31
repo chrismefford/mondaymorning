@@ -1715,7 +1715,7 @@ function generateLocationDetailBody(loc) {
       <p>${escapeHTML(loc.tagline)}</p>
       ${loc.temporarilyClosed && loc.closureNotice ? `<p><strong>${escapeHTML(loc.closureNotice)}</strong></p>` : ""}
       ${ND?.nyeShopLine(loc.slug) ? `<p><a href="${ND.NYE.path}">${escapeHTML(ND.nyeShopLine(loc.slug))}</a></p>` : ""}
-      ${OP && loc.slug === "ocean-beach" && OP.isObPartyOn() ? `<p><a href="${OP.OB_PARTY.path}">${escapeHTML(`${OP.OB_PARTY.title}: come to our 1-year party on ${OP.OB_PARTY.when}, ${OP.OB_PARTY.time}`)}</a></p>` : ""}
+      ${OP && loc.slug === "ocean-beach" && OP.isObPartyOn() ? `<p><a href="${OP.OB_PARTY.path}">${escapeHTML(`${OP.OB_PARTY.title}: come to our 1-year party on ${OP.OB_PARTY.when}, ${OP.OB_PARTY.time}. ${OP.OB_PARTY.music}`)}</a></p>` : ""}
       ${loc.intro.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
       ${loc.spotlight ? `<section><h2>${escapeHTML(loc.spotlight.title)}</h2><p>${escapeHTML(loc.spotlight.body)}</p><a href="${escapeHTML(loc.spotlight.href)}">${escapeHTML(loc.spotlight.linkLabel)}</a></section>` : ""}
       <section><h2>What you'll find</h2>${list(loc.highlights)}</section>

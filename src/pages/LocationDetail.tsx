@@ -194,7 +194,7 @@ const LocationDetail = () => {
             to={OB_PARTY.path}
             className="block bg-gold px-4 py-4 text-center font-sans text-base font-semibold text-forest text-balance hover:underline underline-offset-4"
           >
-            {OB_PARTY.title}: come to our 1-year party on {OB_PARTY.when}, {OB_PARTY.time} &rarr;
+            {OB_PARTY.title}: come to our 1-year party on {OB_PARTY.when}, {OB_PARTY.time}. {OB_PARTY.music} &rarr;
           </Link>
         )}
 
