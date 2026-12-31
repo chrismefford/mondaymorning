@@ -6,3 +6,4 @@
 2026-12-26 rebuilt product pages for 33 larger product photos
 2026-12-26 updated driving guide (2027) and how-much-alcohol post
 2026-12-27 rebuilt collection and product pages after Shopify style tags were filled in
+2026-12-31 rebuilt events and shop pages after the New Year's Eve drinks pickup ended
