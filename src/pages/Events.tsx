@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
 import { TWELVE_DAYS, isTwelveDaysLive, siteToday } from "@/data/twelveDays";
 import { OB_PARTY, isObPartyOn, obPartySchema, sampleBrands } from "@/data/obParty";
+import { KAVA_NIGHT, isKavaNightOn, kavaNightSchema } from "@/data/kavaNight";
 import { getLocation } from "@/data/locations";
 import { nyePickups } from "@/data/nyeDrinks";
 import NyeDrinks from "@/components/NyeDrinks";
@@ -123,9 +124,22 @@ const PARTY_EVENT: CrmEvent = {
   all_day: false,
 };
 
+// Same for the kava tasting: src/data/kavaNight.ts.
+const KAVA_EVENT: CrmEvent = {
+  id: "kava-tasting-night",
+  title: KAVA_NIGHT.title,
+  event_type: "tasting",
+  location: "PB",
+  event_date: KAVA_NIGHT.date,
+  start_time: KAVA_NIGHT.startTime,
+  end_time: KAVA_NIGHT.endTime,
+  all_day: false,
+};
+
 const Events = () => {
   const [crmEvents, setEvents] = useState<CrmEvent[]>([]);
   const partyOn = isObPartyOn();
+  const kavaOn = isKavaNightOn();
   // Re-check the clock each minute so an open page drops each pickup and the party on time.
   const [, tick] = useState(0);
   useEffect(() => {
@@ -136,7 +150,8 @@ const Events = () => {
   const events = useMemo(() => {
     // If someone also adds it to the CRM calendar, show it once.
     const others = crmEvents.filter(
-      (e) => !(e.event_date === OB_PARTY.date && /party|turns one|1[- ]year|anniversary/i.test(e.title)),
+      (e) => !(e.event_date === OB_PARTY.date && /party|turns one|1[- ]year|anniversary/i.test(e.title)) &&
+        !(e.event_date === KAVA_NIGHT.date && /kava/i.test(e.title)),
     );
     const nye: CrmEvent[] = nyeCount
       ? nyePickups().map((p) => ({
@@ -150,8 +165,8 @@ const Events = () => {
           all_day: false,
         }))
       : [];
-    return [...others, ...nye, ...(partyOn ? [PARTY_EVENT] : [])];
-  }, [crmEvents, partyOn, nyeCount]);
+    return [...others, ...nye, ...(partyOn ? [PARTY_EVENT] : []), ...(kavaOn ? [KAVA_EVENT] : [])];
+  }, [crmEvents, partyOn, nyeCount, kavaOn]);
   const [loading, setLoading] = useState(true);
   const today = useMemo(() => new Date(), []);
   const [cursor, setCursor] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
@@ -215,7 +230,7 @@ const Events = () => {
         title="Alcohol-Free Events in San Diego"
         description="Tastings, pop-ups, live music, releases, and gatherings across Monday Morning in Pacific Beach and Ocean Beach."
         path="/events"
-        schema={partyOn ? obPartySchema() : undefined}
+        schema={partyOn || kavaOn ? [...(partyOn ? [obPartySchema()] : []), ...(kavaOn ? [kavaNightSchema()] : [])] : undefined}
       />
       <Header forceSolid />
 
@@ -269,6 +284,33 @@ const Events = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-forest px-6 font-sans text-xs font-bold uppercase tracking-wider text-cream transition-colors hover:bg-forest-deep"
+              >
+                Get directions
+              </a>
+            </div>
+          </section>
+        )}
+
+        {/* Kava Tasting Night (hides itself when it ends, Thu Jan 14 at 7 PM) */}
+        {kavaOn && (
+          <section className="container mx-auto px-4 lg:px-8 pb-10">
+            <div className="rounded-2xl bg-forest-deep text-cream p-5 md:p-7">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
+                {KAVA_NIGHT.when} ✦ {KAVA_NIGHT.time} ✦ Pacific Beach
+              </p>
+              <h2 className="mt-2 font-serif text-3xl md:text-5xl leading-tight">{KAVA_NIGHT.title}</h2>
+              <p className="mt-2 font-sans text-base md:text-lg max-w-xl text-pretty">
+                <a href={KAVA_NIGHT.guide} className="font-semibold text-gold underline underline-offset-4 hover:text-cream">
+                  {KAVA_NIGHT.lead}
+                </a>{" "}
+                {KAVA_NIGHT.text}
+              </p>
+              <p className="mt-4 font-sans text-sm font-semibold">{KAVA_NIGHT.address}</p>
+              <a
+                href={getLocation("pacific-beach")?.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-gold px-6 font-sans text-xs font-bold uppercase tracking-wider text-forest transition-colors hover:bg-cream"
               >
                 Get directions
               </a>

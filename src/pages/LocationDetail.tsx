@@ -11,6 +11,7 @@ import { useLocationProducts, shopifyToLocalProduct } from "@/hooks/useShopifyPr
 import { useLocationHours } from "@/hooks/useLocationHours";
 import { SITE_NAME, SITE_URL, getCanonicalUrl } from "@/lib/seo";
 import { OB_PARTY, isObPartyOn } from "@/data/obParty";
+import { KAVA_NIGHT, isKavaNightOn, kavaNightLine } from "@/data/kavaNight";
 import { NYE, nyeShopLine } from "@/data/nyeDrinks";
 import { getLocation, locationSchema, locationFaqs, locationFaqSchema, OWNED_LOCATIONS } from "@/data/locations";
 
@@ -195,6 +196,16 @@ const LocationDetail = () => {
             className="block bg-gold px-4 py-4 text-center font-sans text-base font-semibold text-forest text-balance hover:underline underline-offset-4"
           >
             {OB_PARTY.title}: come to our 1-year party on {OB_PARTY.when}, {OB_PARTY.time}. {OB_PARTY.music} &rarr;
+          </Link>
+        )}
+
+        {/* Kava Tasting Night (hides itself when it ends, Thu Jan 14 at 7 PM) */}
+        {loc.slug === "pacific-beach" && isKavaNightOn() && (
+          <Link
+            to={KAVA_NIGHT.path}
+            className="block bg-forest-deep px-4 py-4 text-center font-sans text-base font-semibold text-cream text-balance hover:underline underline-offset-4"
+          >
+            {kavaNightLine} &rarr;
           </Link>
         )}
 

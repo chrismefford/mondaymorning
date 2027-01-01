@@ -56,6 +56,7 @@ let RC = null; // src/data/recipes.ts
 let SH = null; // src/data/specialHours.ts
 let FL = null; // src/data/footerLinks.ts
 let ND = null; // src/data/nyeDrinks.ts (New Year's Eve batched drinks)
+let KN = null; // src/data/kavaNight.ts (Kava Tasting Night, PB)
 let OP = null; // src/data/obParty.ts (Ocean Beach 1-year party)
 // Other React pages rendered to plain HTML: path -> { seo, body }. See loadReactPages.
 let RP = new Map();
@@ -301,6 +302,7 @@ async function loadLocationModule() {
       SH = await server.ssrLoadModule("/src/data/specialHours.ts");
       OP = await server.ssrLoadModule("/src/data/obParty.ts");
       ND = await server.ssrLoadModule("/src/data/nyeDrinks.ts");
+      KN = await server.ssrLoadModule("/src/data/kavaNight.ts");
       AP = await loadAuthorityPages(server);
       RP = await loadReactPages(server);
       return await server.ssrLoadModule("/src/data/locations.ts");
@@ -1716,6 +1718,7 @@ function generateLocationDetailBody(loc) {
       ${loc.temporarilyClosed && loc.closureNotice ? `<p><strong>${escapeHTML(loc.closureNotice)}</strong></p>` : ""}
       ${ND?.nyeShopLine(loc.slug) ? `<p><a href="${ND.NYE.path}">${escapeHTML(ND.nyeShopLine(loc.slug))}</a></p>` : ""}
       ${OP && loc.slug === "ocean-beach" && OP.isObPartyOn() ? `<p><a href="${OP.OB_PARTY.path}">${escapeHTML(`${OP.OB_PARTY.title}: come to our 1-year party on ${OP.OB_PARTY.when}, ${OP.OB_PARTY.time}. ${OP.OB_PARTY.music}`)}</a></p>` : ""}
+      ${KN && loc.slug === "pacific-beach" && KN.isKavaNightOn() ? `<p><a href="${KN.KAVA_NIGHT.path}">${escapeHTML(KN.kavaNightLine)}</a></p>` : ""}
       ${loc.intro.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
       ${loc.spotlight ? `<section><h2>${escapeHTML(loc.spotlight.title)}</h2><p>${escapeHTML(loc.spotlight.body)}</p><a href="${escapeHTML(loc.spotlight.href)}">${escapeHTML(loc.spotlight.linkLabel)}</a></section>` : ""}
       <section><h2>What you'll find</h2>${list(loc.highlights)}</section>
