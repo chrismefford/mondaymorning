@@ -21,7 +21,7 @@ const OceanBeachFarmersMarket = () => (
     heroImage={obImage}
     eyebrow="Ocean Beach Local"
     h1="The Ocean Beach Farmers Market"
-    subhead="Every Wednesday, Newport Ave becomes the Ocean Beach Farmers Market. Monday Morning's non-alcoholic bottle shop is right on that block and open during it, so there is an easy, sober-friendly stop built into your stroll."
+    subhead="Every Wednesday, Newport Ave becomes the Ocean Beach Farmers Market. Monday Morning's non-alcoholic bottle shop is right on that block and open through it, so there is an easy, sober-friendly stop built into your stroll."
     tldr={`The Ocean Beach Farmers Market takes over Newport Ave every Wednesday, afternoon into the evening. Monday Morning's Ocean Beach bottle shop sits right on Newport Ave (4967) and is open every Wednesday (${obHours.wednesday}), so it is a natural stop: kava slushies, Vibations, and 300+ non-alcoholic beers, wines, and spirits, with a tasting bar. Even when Newport closes to cars for the market, we are a quick walk in.`}
     ctaPrimary={{ label: "Visit our OB shop", href: "/locations/ocean-beach" }}
     ctaSecondary={{ label: "Shop non-alcoholic drinks", href: "/shop" }}
@@ -50,7 +50,7 @@ const OceanBeachFarmersMarket = () => (
         body: (
           <>
             <p>
-              Our <strong>Ocean Beach</strong> shop is at <strong>4967 Newport Ave</strong>, right in the middle of the market, and we are open <strong>every Wednesday</strong> ({obHours.wednesday}) so you can stop in before or during your walk through the stalls.
+              Our <strong>Ocean Beach</strong> shop is at <strong>4967 Newport Ave</strong>, right in the middle of the market, and we are open <strong>every Wednesday</strong> ({obHours.wednesday}) so you can post up before, during, or after your walk through the stalls.
             </p>
             <p>
               It is the alcohol-free corner of the market: a place to grab something genuinely good to sip while you browse, with none of the next-morning cost. Kids, drivers, sober folks, pregnant friends, anyone can drink along.

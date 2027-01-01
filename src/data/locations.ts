@@ -8,10 +8,10 @@ import { siteToday } from "./twelveDays";
 const OB_MONTH = monthHours("ocean-beach", siteToday());
 export const obHours = OB_MONTH
   ? {
-      full: `Open Tuesday to Sunday 12pm to 6pm in ${OB_MONTH.month}. Closed Monday.`,
-      short: `Tue-Sun 12pm-6pm in ${OB_MONTH.month}`,
-      line: `Tue to Sun 12pm to 6pm in ${OB_MONTH.month}`,
-      wednesday: `12pm to 6pm in ${OB_MONTH.month}`,
+      full: `${OB_MONTH.month} hours: Tuesday 12pm to 6pm, Wednesday 3pm to 8pm, Thursday to Sunday 12pm to 6pm. Closed Monday.`,
+      short: `Tue 12pm-6pm, Wed 3pm-8pm, Thu-Sun 12pm-6pm in ${OB_MONTH.month}`,
+      line: `Tue 12pm to 6pm, Wed 3pm to 8pm, Thu to Sun 12pm to 6pm in ${OB_MONTH.month}`,
+      wednesday: "currently 3pm to 8pm",
     }
   : {
       full: "Open Wednesday 3pm to 8pm, Thursday to Sunday 12pm to 6pm. Closed Monday and Tuesday.",
@@ -158,7 +158,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     hoursLabel: OB_MONTH && `${OB_MONTH.month} hours`,
     hours: OB_MONTH
       ? [
-          { days: "Tue - Sun", time: OB_MONTH.time },
+          ...OB_MONTH.week.map((w) => ({ days: w.label, time: w.time })),
           { days: "Monday", time: "Closed", special: true },
         ]
       : [
@@ -167,7 +167,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
           { days: "Mon - Tue", time: "Closed", special: true },
         ],
     schemaHours: OB_MONTH
-      ? [{ days: OB_MONTH.openDays, opens: "12:00", closes: "18:00" }]
+      ? OB_MONTH.week.map(({ days, opens, closes }) => ({ days, opens, closes }))
       : [
           { days: ["Wednesday"], opens: "15:00", closes: "20:00" },
           { days: ["Thursday", "Friday", "Saturday", "Sunday"], opens: "12:00", closes: "18:00" },

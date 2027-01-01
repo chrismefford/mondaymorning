@@ -18,8 +18,8 @@ export function upcomingSpecialHours(
   const repeatsMonth = (g: SpecialDay) => {
     const m = monthHours(slug, g.date);
     if (!m) return false;
-    const open = m.openDays.includes(fmt(g.date, { weekday: "long" }));
-    return g.time === (open ? m.time : "Closed");
+    const open = m.week.find((w) => w.days.includes(fmt(g.date, { weekday: "long" })));
+    return g.time === (open ? open.time : "Closed");
   };
   const extra = fromGoogle.filter((g) => !ours.some((d) => d.date === g.date) && !repeatsMonth(g));
   return [...ours, ...extra]

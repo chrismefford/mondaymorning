@@ -37,13 +37,12 @@ export const SPECIAL_HOURS: Record<string, SpecialDay[]> = {
 
 // One month's hours for a shop, in place of its regular week (and of whatever Google's regular
 // week says) until the last day. After that the site goes back to Google's hours by itself.
-// OB January 2027 set by Zane Jan 1. February is NOT decided: ask before adding or assuming it.
+// OB January 2027 set by Zane Jan 1: Tuesdays added, Wednesday stays 3 to 8 PM. February is NOT decided: ask before adding or assuming it.
 export interface MonthHours {
   month: string;
   from: string;
   through: string;
-  openDays: string[];
-  time: string; // open days
+  week: { label: string; days: string[]; time: string; opens: string; closes: string }[]; // open days; the rest are closed
 }
 
 export const MONTH_HOURS: Record<string, MonthHours> = {
@@ -51,8 +50,11 @@ export const MONTH_HOURS: Record<string, MonthHours> = {
     month: "January",
     from: "2027-01-01",
     through: "2027-01-31",
-    openDays: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    time: "12 PM - 6 PM",
+    week: [
+      { label: "Tue", days: ["Tuesday"], time: "12 PM - 6 PM", opens: "12:00", closes: "18:00" },
+      { label: "Wed", days: ["Wednesday"], time: "3 PM - 8 PM", opens: "15:00", closes: "20:00" },
+      { label: "Thu - Sun", days: ["Thursday", "Friday", "Saturday", "Sunday"], time: "12 PM - 6 PM", opens: "12:00", closes: "18:00" },
+    ],
   },
 };
 
@@ -85,7 +87,7 @@ export function hoursNoteForChat(today: string = sanDiegoDate()): string {
   const monthly = shops.flatMap(([name, slug]) => {
     const m = monthHours(slug, today);
     return m
-      ? [`\n- ${m.month.toUpperCase()} HOURS at ${name} replace its regular hours above through ${longDay(m.through)}: open ${m.openDays[0]} to ${m.openDays[m.openDays.length - 1]}, ${m.time}, every other day closed. Don't state hours for after that date; say to check our Google listing.`]
+      ? [`\n- ${m.month.toUpperCase()} HOURS at ${name} replace its regular hours above through ${longDay(m.through)}: ${m.week.map((w) => `${w.days.join(", ")} ${w.time}`).join("; ")}; every other day closed. Don't state hours for after that date; say to check our Google listing.`]
       : [];
   }).join("");
   const head = `- Today in San Diego is ${longDay(today)}.${monthly}`;
