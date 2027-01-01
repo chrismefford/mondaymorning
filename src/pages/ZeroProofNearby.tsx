@@ -1,3 +1,4 @@
+import { obHours } from "@/data/locations";
 import { useState, useEffect } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -438,7 +439,7 @@ const ZeroProofNearby = () => {
                       <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm text-muted-foreground">Pacific Beach: Tue-Sat 11am-8pm, Sun 11am-6pm</p>
-                        <p className="text-sm text-muted-foreground">Ocean Beach: Wed 3pm-8pm, Thu-Sun 12pm-6pm</p>
+                        <p className="text-sm text-muted-foreground">Ocean Beach: {obHours.short}</p>
                         <p className="text-sm text-muted-foreground">Closed Mondays</p>
                       </div>
                     </div>

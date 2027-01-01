@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 import { siteToday } from "@/data/twelveDays";
 import { shortDate, upcomingSpecialHours } from "@/data/specialHours";
 import { useLocationHours } from "@/hooks/useLocationHours";
-import { compactHours, getLocation } from "@/data/locations";
+import { compactHours, getLocation, obHours } from "@/data/locations";
 import stampGold from "@/assets/stamp-gold.svg";
 import stampGreen from "@/assets/stamp-green.svg";
 import textureCream from "@/assets/texture-cream.webp";
@@ -28,7 +28,7 @@ const About = () => {
   const { data: liveHours } = useLocationHours();
   const liveHoursLine = (slug: string): string | null => {
     const live = liveHours?.[slug];
-    if (!live || !live.weekdayText.length) return null;
+    if (!live || !live.weekdayText.length || getLocation(slug)?.hoursLabel) return null;
     const open = compactHours(live.weekdayText).filter((h) => !h.closed);
     if (!open.length) return null;
     return open.map((h) => `${h.days} ${h.time}`).join(", ");
@@ -68,7 +68,7 @@ const About = () => {
       slug: "ocean-beach",
       blurb: "A laid-back bottle shop one block from the beach. Grab your Vibations for a beach day and a little more salt air.",
       address: "4967 Newport Ave, San Diego, CA 92107",
-      hours: "Wed 3pm to 8pm, Thu to Sun 12pm to 6pm",
+      hours: obHours.line,
       image: "/hero/beach.webp",
       href: "/locations",
     },

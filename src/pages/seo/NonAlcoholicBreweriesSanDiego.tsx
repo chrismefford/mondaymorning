@@ -1,3 +1,4 @@
+import { obHours } from "@/data/locations";
 import { Link } from "react-router-dom";
 import AuthorityPage from "@/components/seo/AuthorityPage";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
@@ -66,7 +67,7 @@ const NonAlcoholicBreweriesSanDiego = () => (
                 <strong>Pacific Beach:</strong> 1854 Garnet Ave. Tue to Sat 11am to 8pm, Sun 11am to 6pm. Closed Monday.
               </li>
               <li>
-                <strong>Ocean Beach:</strong> 4967 Newport Ave. Wed 3pm to 8pm, Thu to Sun 12pm to 6pm. Closed Monday and Tuesday.
+                <strong>Ocean Beach:</strong> 4967 Newport Ave. {obHours.full}
               </li>
             </ul>
             <p>

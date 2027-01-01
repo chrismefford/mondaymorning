@@ -35,6 +35,33 @@ export const SPECIAL_HOURS: Record<string, SpecialDay[]> = {
   ],
 };
 
+// One month's hours for a shop, in place of its regular week (and of whatever Google's regular
+// week says) until the last day. After that the site goes back to Google's hours by itself.
+// OB January 2027 set by Zane Jan 1. February is NOT decided: ask before adding or assuming it.
+export interface MonthHours {
+  month: string;
+  from: string;
+  through: string;
+  openDays: string[];
+  time: string; // open days
+}
+
+export const MONTH_HOURS: Record<string, MonthHours> = {
+  "ocean-beach": {
+    month: "January",
+    from: "2027-01-01",
+    through: "2027-01-31",
+    openDays: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    time: "12 PM - 6 PM",
+  },
+};
+
+/** This month's hours for a shop, or undefined when it keeps its regular week. */
+export function monthHours(slug: string, today: string = sanDiegoDate()): MonthHours | undefined {
+  const m = MONTH_HOURS[slug];
+  return m && today >= m.from && today <= m.through ? m : undefined;
+}
+
 const noonUTC = (iso: string) => new Date(`${iso}T12:00:00Z`);
 
 export function sanDiegoDate(now: Date = new Date()): string {
@@ -55,7 +82,13 @@ export function hoursNoteForChat(today: string = sanDiegoDate()): string {
       ? [`- ${name} holiday hours: ${days.map((d) => `${longDay(d.date)}: ${d.time}${d.note ? ` (${d.note})` : ""}`).join("; ")}`]
       : [];
   });
-  const head = `- Today in San Diego is ${longDay(today)}.`;
+  const monthly = shops.flatMap(([name, slug]) => {
+    const m = monthHours(slug, today);
+    return m
+      ? [`\n- ${m.month.toUpperCase()} HOURS at ${name} replace its regular hours above through ${longDay(m.through)}: open ${m.openDays[0]} to ${m.openDays[m.openDays.length - 1]}, ${m.time}, every other day closed. Don't state hours for after that date; say to check our Google listing.`]
+      : [];
+  }).join("");
+  const head = `- Today in San Diego is ${longDay(today)}.${monthly}`;
   return lines.length
     ? `${head}\n- HOLIDAY HOURS replace the regular hours above on these dates. Always use them for these dates:\n${lines.join("\n")}`
     : head;

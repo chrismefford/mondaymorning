@@ -30,7 +30,7 @@ const FooterHours = ({ slug }: { slug: string }) => {
     );
   }
 
-  if (live && live.weekdayText.length > 0) {
+  if (live && live.weekdayText.length > 0 && !loc?.hoursLabel) {
     return (
       <div className="space-y-1">
         {compactHours(live.weekdayText).map((h, i) => (

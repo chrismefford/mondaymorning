@@ -1,8 +1,10 @@
 import { siteToday } from "@/data/twelveDays";
 import { shortDate, specialHoursLines, upcomingSpecialHours } from "@/data/specialHours";
+import { getLocation } from "@/data/locations";
 import { useLocationHours } from "@/hooks/useLocationHours";
 
-/** Dated holiday hours for one shop, above its regular hours. Shows nothing when there are none. */
+/** Dated holiday hours for one shop, above its regular hours, plus a "January hours" title in a
+ *  month with its own hours. Shows nothing when there is neither. */
 const HolidayHours = ({
   slug,
   className = "",
@@ -17,7 +19,14 @@ const HolidayHours = ({
   const { data } = useLocationHours();
   const today = siteToday();
   const days = upcomingSpecialHours(slug, today, data?.[slug]?.specialDays);
-  if (!days.length) return null;
+  const label = getLocation(slug)?.hoursLabel;
+  if (!days.length) {
+    return label ? (
+      <div className={className}>
+        <p className={titleClass}>{label}</p>
+      </div>
+    ) : null;
+  }
   // Pre-built pages can be read days later, so only a live browser says "Today".
   const liveToday = typeof window === "undefined" ? undefined : today;
 
@@ -30,7 +39,7 @@ const HolidayHours = ({
           {l.note ? <> <span className="inline-block">({l.note})</span></> : null}
         </p>
       ))}
-      <p className={`${titleClass} pt-3`}>Regular hours</p>
+      <p className={`${titleClass} pt-3`}>{label ?? "Regular hours"}</p>
     </div>
   );
 };

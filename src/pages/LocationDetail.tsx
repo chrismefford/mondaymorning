@@ -95,7 +95,7 @@ const LocationDetail = () => {
   // Prefer live Google hours (refreshed weekly server-side); fall back to the
   // built-in hours in locations.ts if Google is unavailable.
   const live = liveHours?.[loc.slug];
-  const hasLiveHours = !!live && live.weekdayText.length > 0;
+  const hasLiveHours = !!live && live.weekdayText.length > 0 && !loc.hoursLabel;
 
   return (
     <div className="min-h-screen bg-cream brand-type">

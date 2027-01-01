@@ -1,5 +1,24 @@
 import { SITE_URL } from "@/lib/seo";
+import { monthHours } from "../../supabase/functions/_shared/specialHours";
 import { specialHoursSchema, specialHoursText, upcomingSpecialHours } from "./specialHours";
+import { siteToday } from "./twelveDays";
+
+// Ocean Beach keeps its own hours in some months (MONTH_HOURS in the shared file).
+// Every page reads OB hours from here, so nothing is typed by hand.
+const OB_MONTH = monthHours("ocean-beach", siteToday());
+export const obHours = OB_MONTH
+  ? {
+      full: `Open Tuesday to Sunday 12pm to 6pm in ${OB_MONTH.month}. Closed Monday.`,
+      short: `Tue-Sun 12pm-6pm in ${OB_MONTH.month}`,
+      line: `Tue to Sun 12pm to 6pm in ${OB_MONTH.month}`,
+      wednesday: `12pm to 6pm in ${OB_MONTH.month}`,
+    }
+  : {
+      full: "Open Wednesday 3pm to 8pm, Thursday to Sunday 12pm to 6pm. Closed Monday and Tuesday.",
+      short: "Wed 3pm-8pm, Thu-Sun 12pm-6pm",
+      line: "Wed 3pm to 8pm, Thu to Sun 12pm to 6pm",
+      wednesday: "currently 3pm to 8pm",
+    };
 
 // The three Monday Morning locations you can visit. One source of truth for the
 // Find Us hub, the per-location pages (/locations/:slug), and each location's
@@ -35,6 +54,7 @@ export interface OwnedLocation {
   mapUrl: string;
   hours: LocationHours[] | null; // display list; null = hours TBD
   hoursNote?: string;
+  hoursLabel?: string; // "January hours": set = these hours win over Google's regular week
   schemaHours: LocationSchemaHours[] | null;
   schemaType: "Store" | "Brewery";
   image: string;
@@ -135,15 +155,23 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     postalCode: "92107",
     phone: "(858) 412-3253",
     mapUrl: "https://maps.google.com/?q=4967+Newport+Ave+San+Diego+CA+92107",
-    hours: [
-      { days: "Wed", time: "3 PM - 8 PM" },
-      { days: "Thu - Sun", time: "12 PM - 6 PM" },
-      { days: "Mon - Tue", time: "Closed", special: true },
-    ],
-    schemaHours: [
-      { days: ["Wednesday"], opens: "15:00", closes: "20:00" },
-      { days: ["Thursday", "Friday", "Saturday", "Sunday"], opens: "12:00", closes: "18:00" },
-    ],
+    hoursLabel: OB_MONTH && `${OB_MONTH.month} hours`,
+    hours: OB_MONTH
+      ? [
+          { days: "Tue - Sun", time: OB_MONTH.time },
+          { days: "Monday", time: "Closed", special: true },
+        ]
+      : [
+          { days: "Wed", time: "3 PM - 8 PM" },
+          { days: "Thu - Sun", time: "12 PM - 6 PM" },
+          { days: "Mon - Tue", time: "Closed", special: true },
+        ],
+    schemaHours: OB_MONTH
+      ? [{ days: OB_MONTH.openDays, opens: "12:00", closes: "18:00" }]
+      : [
+          { days: ["Wednesday"], opens: "15:00", closes: "20:00" },
+          { days: ["Thursday", "Friday", "Saturday", "Sunday"], opens: "12:00", closes: "18:00" },
+        ],
     schemaType: "Store",
     image: "/images/ocean-beach-location.jpg",
     metaTitle: "Non-Alcoholic Bottle Shop in Ocean Beach | Monday Morning",
@@ -213,7 +241,7 @@ export function locationFaqs(loc: OwnedLocation): { q: string; a: string }[] {
     const holiday = upcomingSpecialHours(loc.slug);
     faqs.push({
       q: `What are the hours at ${place}?`,
-      a: `${loc.hours.map((h) => `${h.days}: ${h.time}`).join(". ")}. ${holiday.length ? `Holiday hours: ${specialHoursText(holiday)}.` : "Holiday hours can differ."}`,
+      a: `${loc.hoursLabel ? `${loc.hoursLabel}. ` : ""}${loc.hours.map((h) => `${h.days}: ${h.time}`).join(". ")}. ${holiday.length ? `Holiday hours: ${specialHoursText(holiday)}.` : "Holiday hours can differ."}`,
     });
   }
   faqs.push({

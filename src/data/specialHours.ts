@@ -1,4 +1,4 @@
-import { SPECIAL_HOURS, type SpecialDay } from "../../supabase/functions/_shared/specialHours";
+import { SPECIAL_HOURS, monthHours, type SpecialDay } from "../../supabase/functions/_shared/specialHours";
 import { sanDiegoToday } from "./twelveDays";
 
 // Dated holiday hours for the website. The list itself lives in
@@ -14,7 +14,14 @@ export function upcomingSpecialHours(
   fromGoogle: SpecialDay[] = []
 ): SpecialDay[] {
   const ours = SPECIAL_HOURS[slug] || [];
-  const extra = fromGoogle.filter((g) => !ours.some((d) => d.date === g.date));
+  // A Google date that only repeats this month's hours isn't a holiday: leave it out.
+  const repeatsMonth = (g: SpecialDay) => {
+    const m = monthHours(slug, g.date);
+    if (!m) return false;
+    const open = m.openDays.includes(fmt(g.date, { weekday: "long" }));
+    return g.time === (open ? m.time : "Closed");
+  };
+  const extra = fromGoogle.filter((g) => !ours.some((d) => d.date === g.date) && !repeatsMonth(g));
   return [...ours, ...extra]
     .filter((d) => d.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date));

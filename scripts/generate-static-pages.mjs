@@ -947,7 +947,7 @@ function generateLocationsBody() {
       <h2>Ocean Beach Location</h2>
       <p><strong>Address:</strong> 4967 Newport Ave, San Diego, CA 92107</p>
       ${holidayHoursText("ocean-beach")}
-      <p><strong>Hours:</strong> Wednesday 3 PM to 8 PM, Thursday to Sunday 12 PM to 6 PM. Closed Monday and Tuesday.</p>
+      <p><strong>Hours:</strong> ${escapeHTML(LOC.obHours.full)}</p>
       <a href="https://maps.google.com/?q=4967+Newport+Ave+San+Diego+CA+92107">Get Directions</a>
     </section>
     <section>
@@ -1197,7 +1197,7 @@ function generateNADrinksSanDiegoBody() {
       <h3>Ocean Beach</h3>
       <p><strong>Address:</strong> 4967 Newport Ave, San Diego, CA 92107</p>
       ${holidayHoursText("ocean-beach")}
-      <p><strong>Hours:</strong> Wed: 3 PM to 8 PM, Thu to Sun: 12 PM to 6 PM. Closed Monday and Tuesday.</p>
+      <p><strong>Hours:</strong> ${escapeHTML(LOC.obHours.full)}</p>
       <p>Both locations feature a full tasting bar. Walk in for a taste of NA spirits and functional drinks, grab a single can of any beer, or catch a wine flight night. Our staff knows every product on the shelf and will match you with something you love.</p>
       <p>We built these shops for anyone who wants better options. Athletes looking for post-workout drinks. Parents who want something special after bedtime. Professionals who refuse to sacrifice their mornings. And anyone who is simply curious about what non-alcoholic drinks can taste like in 2026.</p>
       <p>No judgment. No pressure. Just great drinks and people who care about what they are drinking.</p>
@@ -1697,9 +1697,10 @@ function renderMarkdown(md) {
 // Dated holiday hours, when there are any (one source: src/data/specialHours.ts).
 function holidayHoursHTML(slug) {
   const days = SH ? SH.upcomingSpecialHours(slug) : [];
-  if (!days.length) return "";
+  const label = LOC?.getLocation(slug)?.hoursLabel;
+  if (!days.length) return label ? `<h3>${escapeHTML(label)}</h3>` : "";
   const lines = SH.specialHoursLines(days).map((l) => `<li>${escapeHTML(l.label)}: ${escapeHTML(l.time)}${l.note ? ` (${escapeHTML(l.note)})` : ""}</li>`).join("");
-  return `<h3>Holiday hours through ${SH.shortDate(days[days.length - 1].date)}</h3><ul>${lines}</ul><h3>Regular hours</h3>`;
+  return `<h3>Holiday hours through ${SH.shortDate(days[days.length - 1].date)}</h3><ul>${lines}</ul><h3>${escapeHTML(label || "Regular hours")}</h3>`;
 }
 
 function holidayHoursText(slug) {
@@ -2575,11 +2576,13 @@ function generateHTML(route, templateHTML, allProducts, allBlogPosts) {
   let jsonLd = "";
   // Shop pages: add the dated holiday hours to the hours Google reads.
   const shopSlug = route.path.match(/^\/locations\/([^/]+)$/)?.[1];
-  const holiday = shopSlug && SH ? SH.specialHoursSchema(SH.upcomingSpecialHours(shopSlug)) : [];
-  if (holiday.length) {
+  // Weekly hours and holiday dates both come from src/data/locations.ts.
+  const shopLoc = shopSlug && LOC ? LOC.getLocation(shopSlug) : null;
+  const shopHours = shopLoc ? LOC.locationSchema(shopLoc).openingHoursSpecification : null;
+  if (shopHours) {
     route.schema = (route.schema || []).map((x) =>
       Array.isArray(x.openingHoursSpecification)
-        ? { ...x, openingHoursSpecification: [...x.openingHoursSpecification.filter((h) => !h.validFrom), ...holiday] }
+        ? { ...x, openingHoursSpecification: shopHours }
         : x
     );
   }

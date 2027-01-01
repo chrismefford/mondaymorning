@@ -1,3 +1,4 @@
+import { getLocation } from "@/data/locations";
 import HolidayHours from "@/components/HolidayHours";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -245,9 +246,9 @@ const NonAlcoholicDrinksSanDiego = () => {
                     <Clock className="h-4 w-4 text-gold mt-0.5 flex-shrink-0" />
                     <div>
                       <HolidayHours slug="ocean-beach" className="pb-1" titleClass="font-semibold text-cream" />
-                      <p>Wed: 3 PM - 8 PM</p>
-                      <p>Thu - Sun: 12 PM - 6 PM</p>
-                      <p>Mon - Tue: Closed</p>
+                      {getLocation("ocean-beach")?.hours?.map((h) => (
+                        <p key={h.days}>{h.days}: {h.time}</p>
+                      ))}
                     </div>
                   </div>
                 </div>
