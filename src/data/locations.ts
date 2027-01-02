@@ -133,7 +133,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     kind: "bottleshop",
     tagline: "Beachside bottle shop, one block from the sand",
     intro: [
-      "Ocean Beach is our beach shop, one block from the water on Newport Ave. This one leans all the way into the OB energy: chill, barefoot, alcohol-free.",
+      "Ocean Beach is our beach shop, one block from the water on Newport Ave. This one leans all the way into the OB energy: chill, barefoot, alcohol-free. We've added a TV and about 10 more seats, so stay a while.",
       "Grab a sunset kava slushie, taste a few NA spirits, and take some cans down to the sand. Drinking differently on the beach, no hangover required.",
     ],
     highlights: [
@@ -143,6 +143,7 @@ export const OWNED_LOCATIONS: OwnedLocation[] = [
     ],
     amenities: [
       "One block from the beach",
+      "TV and seats to hang out in",
       "Sunset kava slushies",
       "On the Wednesday OB Farmers Market strip",
       "Tastes of NA spirits and functional drinks",
